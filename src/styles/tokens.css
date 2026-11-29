@@ -56,13 +56,13 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #0b1014;
-  --wash: #0b1014;
-  --surface: #13191d;
+  --bg: #080c10;
+  --wash: #080c10;
+  --surface: #1d2830;
   --text: #e5ecf1;
   --muted: #acb9c3;
-  --line: #5c6871;
-  --rule: #223039;
+  --line: #6b7882;
+  --rule: #2f3d48;
   --cta: #00a6f2;
   --on-cta: #090e12;
   --cta-border: #81c8f9;

@@ -25,7 +25,7 @@ describe('the car page', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Honda Brio 2023' })).toBeInTheDocument()
     expect(screen.getByText('Automatic')).toBeInTheDocument()
     expect(screen.getByText('5 seats')).toBeInTheDocument()
-    expect(screen.getByText('Rp 350.000 / day', { selector: 'p' })).toBeInTheDocument()
+    expect(screen.getByText('Rp 350.000 / day', { selector: '.price-now' })).toBeInTheDocument()
     expect(screen.getByText('Economical automatic hatchback.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Back to the cars' })).toHaveAttribute('href', `/?from=${start}&to=${end}`)
     expect(screen.getByRole('link', { name: 'Back to the cars' })).toHaveTextContent(/^Cars$/)

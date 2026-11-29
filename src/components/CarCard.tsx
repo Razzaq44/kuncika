@@ -6,7 +6,7 @@ import { formatRupiah } from '../lib/money'
 import { photoSrcSet } from '../lib/photo'
 import { promoDiscount } from '../lib/promotion'
 import { priceOf, type RentalType } from '../lib/rental'
-import { PromoPrice } from './PromoPrice'
+import { PromoNote, PromoPrice } from './PromoPrice'
 import { Specs } from './Specs'
 
 type Props = { car: CarSummary; days: number | null; search: string; rental?: RentalType }
@@ -37,10 +37,11 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
         <div className="car-card-body">
           <h2>{title}</h2>
           <Specs car={car} />
+          {car.promotion && <PromoNote promotion={car.promotion} compact />}
         </div>
         <div className="car-card-aside">
           <div>
-            <PromoPrice dailyPrice={dailyPrice} promotion={car.promotion} days={days} />
+            <PromoPrice dailyPrice={dailyPrice} promotion={car.promotion} days={days} showNote={false} />
             {withDriver && <p className="muted">{t('catalog.driverIncluded')}</p>}
             {days !== null && (
               <p className="muted">

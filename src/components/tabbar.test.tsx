@@ -24,11 +24,11 @@ describe('the tab bar', () => {
     expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Cars', 'Help', 'Sign in'])
   })
 
-  it('offers cars, bookings, help and account to a customer, in that order', () => {
+  it('offers cars, bookings and account to a customer, with help inside the account page', () => {
     signIn()
     mockApi({})
     show('/')
-    expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Cars', 'My bookings', 'Help', 'Account'])
+    expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Cars', 'My bookings', 'Account'])
   })
 
   it('marks the current section and gives every tab an icon with a visible word', () => {

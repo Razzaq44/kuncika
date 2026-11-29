@@ -171,7 +171,7 @@ describe('signing out', () => {
     signIn()
     const calls = mockApi({ 'POST /auth/logout': json(200, { data: { message: 'ok' } }) })
     renderApp(<AccountPage />)
-    expect(screen.getByRole('heading', { level: 2, name: 'Sign out' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Help and answers about renting' })).toHaveAttribute('href', '/help')
     await userEvent.click(screen.getByRole('button', { name: 'Sign out' }))
     await waitFor(() => expect(getSession().accessToken).toBeNull())
     expect(calls.some((call) => call.path === '/auth/logout')).toBe(true)

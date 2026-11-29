@@ -34,10 +34,12 @@ export function TabBar() {
           <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
         </Tab>
       )}
-      <Tab to="/help" label={t('nav.help')}>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01" />
-      </Tab>
+      {!user && (
+        <Tab to="/help" label={t('nav.help')}>
+          <circle cx="12" cy="12" r="9" />
+          <path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17h.01" />
+        </Tab>
+      )}
       {user && (
         <Tab to="/account" label={t('nav.account')}>
           <circle cx="12" cy="7" r="3" />

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useNavigate, useSearchParams } from '~nav'
+import { Link, useNavigate, useSearchParams } from '~nav'
 import { asApiError, describeField } from '../api/errors'
 import { changePassword, resendVerification, updateMe } from '../api/queries'
 import { setUser } from '../api/session'
@@ -85,7 +85,7 @@ export function AccountPage() {
 
   if (!user) return null
   return (
-    <div className="stack-large form-narrow">
+    <div className="account">
       <h1>{t('account.title')}</h1>
       {welcome && !user.email_verified && (
         <Alert kind="success" title={t('account.welcome')}>
@@ -93,56 +93,61 @@ export function AccountPage() {
         </Alert>
       )}
 
-      <section className="stack" aria-labelledby="profile">
-        <h2 id="profile">{t('account.details')}</h2>
-        {profileMessage && <Alert kind={profileMessage.kind}>{profileMessage.text}</Alert>}
-        <form className="form-grid" onSubmit={saveProfile} noValidate>
-          <p className="muted">{t('account.email', { email: user.email })}</p>
-          <TextField label={t('account.fullName')} autoComplete="name" {...profile.bind('full_name')} />
-          <TextField label={t('account.phone')} type="tel" autoComplete="tel" inputMode="tel" optional {...profile.bind('phone')} />
-          <Button type="submit" className="btn btn-primary" busy={busy === 'profile'}>{t('account.save')}</Button>
-        </form>
-      </section>
+      <div className="account-grid">
+        <section className="panel stack" aria-labelledby="profile">
+          <h2 id="profile">{t('account.details')}</h2>
+          {profileMessage && <Alert kind={profileMessage.kind}>{profileMessage.text}</Alert>}
+          <form className="form-grid" onSubmit={saveProfile} noValidate>
+            <p className="muted">{t('account.email', { email: user.email })}</p>
+            {user.email_verified ? (
+              <p className="account-verified">{t('account.verified')}</p>
+            ) : (
+              <>
+                <Alert kind="warning" title={t('account.notVerified')}>
+                  {t('account.notVerifiedBody', { email: user.email })}
+                </Alert>
+                <div>
+                  <button type="button" className="btn" onClick={resend}>
+                    {t('panel.sendLink')}
+                  </button>
+                </div>
+                {verifyMessage && <p role="status">{verifyMessage}</p>}
+              </>
+            )}
+            <TextField label={t('account.fullName')} autoComplete="name" {...profile.bind('full_name')} />
+            <TextField label={t('account.phone')} type="tel" autoComplete="tel" inputMode="tel" optional {...profile.bind('phone')} />
+            <Button type="submit" className="btn btn-primary" busy={busy === 'profile'}>{t('account.save')}</Button>
+          </form>
+        </section>
 
-      <section className="stack" aria-labelledby="verification">
-        <h2 id="verification">{t('account.verification')}</h2>
-        {user.email_verified ? (
-          <p>{t('account.verified')}</p>
-        ) : (
-          <>
-            <Alert kind="warning" title={t('account.notVerified')}>
-              {t('account.notVerifiedBody', { email: user.email })}
-            </Alert>
-            <div>
-              <button type="button" className="btn" onClick={resend}>
-                {t('panel.sendLink')}
-              </button>
-            </div>
-            {verifyMessage && <p role="status">{verifyMessage}</p>}
-          </>
-        )}
-      </section>
+        <section className="panel stack" aria-labelledby="password">
+          <h2 id="password">{t('account.changePassword')}</h2>
+          {passwordFailure && <Alert kind="error">{passwordFailure}</Alert>}
+          <form className="form-grid" onSubmit={savePassword} noValidate>
+            <p className="muted">{t('account.changeNote')}</p>
+            <TextField label={t('account.currentPassword')} type="password" autoComplete="current-password" {...password.bind('current_password')} />
+            <TextField label={t('account.newPassword')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...password.bind('new_password')} />
+            <Button type="submit" className="btn btn-primary" busy={busy === 'password'}>{t('account.changeButton')}</Button>
+          </form>
+        </section>
 
-      <section className="stack" aria-labelledby="password">
-        <h2 id="password">{t('account.changePassword')}</h2>
-        {passwordFailure && <Alert kind="error">{passwordFailure}</Alert>}
-        <form className="form-grid" onSubmit={savePassword} noValidate>
-          <p className="muted">{t('account.changeNote')}</p>
-          <TextField label={t('account.currentPassword')} type="password" autoComplete="current-password" {...password.bind('current_password')} />
-          <TextField label={t('account.newPassword')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...password.bind('new_password')} />
-          <Button type="submit" className="btn btn-primary" busy={busy === 'password'}>{t('account.changeButton')}</Button>
-        </form>
-      </section>
-
-      <section className="stack" aria-labelledby="sign-out">
-        <h2 id="sign-out">{t('account.signOut')}</h2>
-        <p className="muted">{t('account.signOutNote')}</p>
-        <div>
-          <button type="button" className="btn" onClick={signOut}>
-            {t('account.signOut')}
-          </button>
-        </div>
-      </section>
+        <ul className="panel account-links">
+          <li>
+            <Link className="account-link" to="/help">
+              {t('account.help')}
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </li>
+          <li className="account-signout">
+            <p className="muted">{t('account.signOutNote')}</p>
+            <button type="button" className="btn" onClick={signOut}>
+              {t('account.signOut')}
+            </button>
+          </li>
+        </ul>
+      </div>
     </div>
   )
 }

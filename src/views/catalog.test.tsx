@@ -484,7 +484,8 @@ describe('promotions on the cards', () => {
     expect(screen.getByText('Rp 350.000', { selector: 's' })).toBeInTheDocument()
     expect(screen.getByText('Rp 280.000 / day')).toBeInTheDocument()
     expect(screen.getByText('−20%')).toBeInTheDocument()
-    expect(screen.getByText(/Flash sale · Until 2 Dec 2099, 23:00 WIB/)).toBeInTheDocument()
+    expect(screen.getByText('Until 2 Dec 2099, 23:00 WIB')).toBeInTheDocument()
+    expect(screen.queryByText(/Flash sale/)).not.toBeInTheDocument()
     expect(screen.getByText('Rp 840.000 for 3 days')).toBeInTheDocument()
   })
 

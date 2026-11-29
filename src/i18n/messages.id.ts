@@ -282,7 +282,7 @@ export const id: Record<MessageKey, Message> = {
   'account.phone': 'Nomor telepon',
   'account.save': 'Simpan data Anda',
   'account.saved': 'Data Anda sudah disimpan.',
-  'account.verification': 'Verifikasi email',
+  'account.help': 'Bantuan dan jawaban seputar penyewaan',
   'account.verified': 'Alamat email Anda sudah terverifikasi.',
   'account.notVerified': 'Belum terverifikasi',
   'account.notVerifiedBody': 'Anda perlu memverifikasi {email} sebelum bisa memesan mobil.',

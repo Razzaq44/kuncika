@@ -282,7 +282,7 @@ export const en = {
   'account.phone': 'Phone number',
   'account.save': 'Save your details',
   'account.saved': 'Your details are saved.',
-  'account.verification': 'Email verification',
+  'account.help': 'Help and answers about renting',
   'account.verified': 'Your email address is verified.',
   'account.notVerified': 'Not verified yet',
   'account.notVerifiedBody': 'You need to verify {email} before you can book a car.',
