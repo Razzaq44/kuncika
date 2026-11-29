@@ -6,7 +6,7 @@ import { BookingPanel } from '../components/BookingPanel'
 import { Gallery } from '../components/Gallery'
 import { PromoPrice } from '../components/PromoPrice'
 import { Specs } from '../components/Specs'
-import { Steps } from '../components/Steps'
+import { PageHead } from '../components/PageHead'
 import { ErrorState, LoadingState } from '../components/States'
 import { useT } from '../i18n/I18nContext'
 import { addDays, today } from '../lib/dates'
@@ -41,10 +41,7 @@ export function CarPage({ initial }: { initial?: Initial }) {
   const unavailable = availability.state.status === 'ready' ? availability.state.data.data.unavailable : []
   return (
     <div className="stack-large">
-      <nav className="crumbs" aria-label={t('car.breadcrumb')}>
-        <Link to={`/${params.toString() ? `?${params.toString()}` : ''}`}>{t('car.back')}</Link>
-      </nav>
-      <Steps current={1} />
+      <PageHead to={`/${params.toString() ? `?${params.toString()}` : ''}`} label={t('nav.cars')} backLabel={t('car.back')} step={1} />
       <div className="detail">
         <div className="stack">
           <div className="stack-small">

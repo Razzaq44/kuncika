@@ -25,10 +25,28 @@ describe('my bookings', () => {
     expect(within(rows[0]).getByText(/20 Dec 2026 to 23 Dec 2026 · 3 days/)).toBeInTheDocument()
     expect(within(rows[0]).getByText('Waiting for payment')).toBeInTheDocument()
     expect(within(rows[0]).getByText(/^Pay before \d\d:\d\d WIB or the car is released\.$/)).toBeInTheDocument()
-    expect(within(rows[0]).getByRole('link', { name: 'View booking RC-20261128-ABMLHR' })).toHaveAttribute('href', '/bookings/b1')
+    const pay = within(rows[0]).getByRole('link', { name: /^Pay .* for booking RC-20261128-ABMLHR$/ })
+    expect(pay).toHaveAttribute('href', '/bookings/b1')
+    expect(pay).toHaveClass('btn-primary')
+    expect(within(rows[0]).queryByRole('link', { name: /View booking/ })).not.toBeInTheDocument()
+    expect(within(rows[1]).getByRole('link', { name: 'View booking RC-20261101-XXXXXX' })).not.toHaveClass('btn-primary')
     expect(within(rows[1]).getByText('Confirmed')).toBeInTheDocument()
     expect(within(rows[1]).queryByText(/Pay before/)).not.toBeInTheDocument()
     expect(within(rows[1]).getByText('Rp 700.000')).toBeInTheDocument()
+  })
+
+  it('shows the car photo on a row that has one and leaves the column out when there is none', async () => {
+    signIn()
+    mockApi({
+      'GET /bookings': list([
+        booking({ car: { slug: 'honda-brio-2023', brand: 'Honda', model: 'Brio', thumbnail_url: 'https://img.example/brio.jpg' } }),
+        booking({ id: 'b2', code: 'RC-20261101-XXXXXX', car: { slug: 'toyota-agya-2023', brand: 'Toyota', model: 'Agya', thumbnail_url: null } }),
+      ]),
+    })
+    renderApp(<BookingsPage />)
+    const rows = await screen.findAllByRole('listitem')
+    expect(rows[0].querySelector('img')).toHaveAttribute('src', 'https://img.example/brio.jpg')
+    expect(rows[1].querySelector('.booking-photo')).toBeEmptyDOMElement()
   })
 
   it('sends the chosen status and page to the API', async () => {
@@ -38,7 +56,8 @@ describe('my bookings', () => {
     await screen.findByText('RC-20261128-ABMLHR')
     expect(calls[0].search).toContain('status=confirmed')
     expect(calls[0].search).toContain('page=2')
-    expect(screen.getByLabelText('Show')).toHaveValue('confirmed')
+    expect(screen.getByRole('button', { name: 'Confirmed' })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: 'All bookings' })).toHaveAttribute('aria-pressed', 'false')
   })
 
   it('filters by status and goes back to the first page', async () => {
@@ -46,7 +65,7 @@ describe('my bookings', () => {
     const calls = mockApi({ 'GET /bookings': list([booking()], { total: 25, per_page: 10 }) })
     renderApp(<BookingsPage />, { route: '/bookings?page=2' })
     await screen.findByText('RC-20261128-ABMLHR')
-    await userEvent.selectOptions(screen.getByLabelText('Show'), 'cancelled')
+    await userEvent.click(within(screen.getByRole('group', { name: 'Booking status' })).getByRole('button', { name: 'Cancelled' }))
     await waitFor(() => expect(calls.at(-1)?.search).toContain('status=cancelled'))
     expect(calls.at(-1)?.search).not.toContain('page=2')
   })
@@ -65,7 +84,7 @@ describe('my bookings', () => {
     renderApp(<BookingsPage />, { route: '/bookings?status=expired' })
     expect(await screen.findByRole('heading', { name: 'No bookings with this status' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Show all bookings' }))
-    await waitFor(() => expect(screen.getByLabelText('Show')).toHaveValue(''))
+    await waitFor(() => expect(screen.getByRole('button', { name: 'All bookings' })).toHaveAttribute('aria-pressed', 'true'))
   })
 
   it('shows what failed and offers to try again', async () => {

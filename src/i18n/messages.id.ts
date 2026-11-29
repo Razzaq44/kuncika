@@ -257,7 +257,7 @@ export const id: Record<MessageKey, Message> = {
   'booking.outcomeNoRefund': 'Pesanan dibatalkan. Tidak ada pengembalian dana karena sudah terlalu dekat dengan tanggal pengambilan.',
 
   'bookings.title': 'Pesanan saya',
-  'bookings.show': 'Tampilkan',
+  'bookings.statusGroup': 'Status pemesanan',
   'bookings.all': 'Semua pesanan',
   'bookings.loading': 'Memuat pesanan Anda',
   'bookings.loadError': 'Kami tidak bisa memuat pesanan Anda',
@@ -270,6 +270,7 @@ export const id: Record<MessageKey, Message> = {
   'bookings.payBefore': 'Bayar sebelum {time} atau mobil dilepas.',
   'bookings.view': 'Lihat pesanan',
   'bookings.viewLabel': 'Lihat pesanan {code}',
+  'bookings.payLabel': 'Bayar {amount} untuk pesanan {code}',
 
   'account.title': 'Akun Anda',
   'account.tab': 'Akun',

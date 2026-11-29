@@ -47,7 +47,7 @@ export function LoginPage() {
   })
 
   return (
-    <div className="stack form-narrow">
+    <div className="stack form-narrow auth-card">
       <h1>{t('auth.signInTitle')}</h1>
       {notice && <Alert kind="success">{notice}</Alert>}
       {failure && <Alert kind="error">{failure}</Alert>}
@@ -55,12 +55,12 @@ export function LoginPage() {
         <p className="muted">{t('auth.required')}</p>
         <TextField label={t('auth.email')} type="email" autoComplete="email" inputMode="email" {...form.bind('email')} />
         <TextField label={t('auth.password')} type="password" autoComplete="current-password" {...form.bind('password')} />
+        <Link className="auth-forgot" to="/forgot-password">
+          {t('auth.forgot')}
+        </Link>
         <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.signInTitle')}</Button>
       </form>
-      <p>
-        <Link to="/forgot-password">{t('auth.forgot')}</Link>
-      </p>
-      <p>
+      <p className="auth-foot">
         <Rich text={t('auth.newHere')} />
       </p>
     </div>

@@ -38,7 +38,7 @@ export function VerifyEmailPage() {
   }, [token])
 
   return (
-    <div className="stack">
+    <div className="stack form-narrow auth-card">
       <h1>{t('auth.verifyTitle')}</h1>
       {outcome.status === 'verifying' && <LoadingState label={t('auth.verifyChecking')} />}
       {outcome.status === 'done' && (

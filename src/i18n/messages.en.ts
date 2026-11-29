@@ -257,7 +257,7 @@ export const en = {
   'booking.outcomeNoRefund': 'The booking is cancelled. No refund applies this close to the pickup date.',
 
   'bookings.title': 'My bookings',
-  'bookings.show': 'Show',
+  'bookings.statusGroup': 'Booking status',
   'bookings.all': 'All bookings',
   'bookings.loading': 'Loading your bookings',
   'bookings.loadError': 'We could not load your bookings',
@@ -270,6 +270,7 @@ export const en = {
   'bookings.payBefore': 'Pay before {time} or the car is released.',
   'bookings.view': 'View booking',
   'bookings.viewLabel': 'View booking {code}',
+  'bookings.payLabel': 'Pay {amount} for booking {code}',
 
   'account.title': 'Your account',
   'account.tab': 'Account',

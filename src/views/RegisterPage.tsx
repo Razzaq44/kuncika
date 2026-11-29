@@ -48,7 +48,7 @@ export function RegisterPage() {
   })
 
   return (
-    <div className="stack form-narrow">
+    <div className="stack form-narrow auth-card">
       <h1>{t('auth.registerTitle')}</h1>
       {failure && <Alert kind="error">{failure}</Alert>}
       <form className="form-grid" onSubmit={submit} noValidate>
@@ -59,7 +59,7 @@ export function RegisterPage() {
         <TextField label={t('auth.password')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...form.bind('password')} />
         <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.createButton')}</Button>
       </form>
-      <p>
+      <p className="auth-foot">
         <Rich text={t('auth.haveAccount')} />
       </p>
     </div>

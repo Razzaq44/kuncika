@@ -3,10 +3,10 @@
 import { Link, useSearchParams } from '~nav'
 import { listBookings, type BookingQuery } from '../api/queries'
 import { Pager } from '../components/Pager'
-import { SelectField } from '../components/TextField'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import { StatusLabel, statusText } from '../components/StatusLabel'
 import { useLocale, useT } from '../i18n/I18nContext'
+import { photoSrcSet } from '../lib/photo'
 import { formatClock, formatDate, formatDays } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
 import { useResource } from '../lib/useResource'
@@ -34,16 +34,14 @@ export function BookingsPage() {
   }
 
   return (
-    <div className="stack-large">
+    <div className="stack">
       <h1>{t('bookings.title')}</h1>
-      <div className="form-narrow">
-        <SelectField
-          label={t('bookings.show')}
-          name="status"
-          value={status}
-          options={[{ value: '', label: t('bookings.all') }, ...statuses.map((value) => ({ value, label: t(`status.${value as keyof typeof statusText}`) }))]}
-          onChange={(value) => change('status', value)}
-        />
+      <div className="chips" role="group" aria-label={t('bookings.statusGroup')}>
+        {['', ...statuses].map((value) => (
+          <button key={value} type="button" className="chip" aria-pressed={status === value} onClick={() => change('status', value)}>
+            {value === '' ? t('bookings.all') : t(`status.${value as keyof typeof statusText}`)}
+          </button>
+        ))}
       </div>
       {state.status === 'loading' && <LoadingState label={t('bookings.loading')} />}
       {state.status === 'error' && <ErrorState title={t('bookings.loadError')} error={state.error} onRetry={reload} />}
@@ -70,25 +68,34 @@ export function BookingsPage() {
           <ul className="booking-list">
             {state.data.data.map((booking) => (
               <li key={booking.id} className="booking-row">
-                <div className="slip">
-                  <span className="mono">{booking.code}</span>
-                  <span>
+                <div className="booking-photo" aria-hidden="true">
+                  {booking.car.thumbnail_url && <img className="photo" src={booking.car.thumbnail_url} srcSet={photoSrcSet(booking.car.thumbnail_url, [250, 500])} sizes="(min-width: 600px) 168px, 100vw" alt="" width="168" height="126" loading="lazy" />}
+                </div>
+                <div className="booking-body">
+                  <div className="booking-top">
+                    <StatusLabel status={booking.status} />
+                    <span className="mono">{booking.code}</span>
+                  </div>
+                  <h2>
+                    {booking.car.brand} {booking.car.model}
+                  </h2>
+                  <p className="booking-dates">
                     {t('bookings.dates', { from: formatDate(booking.start_date, locale), to: formatDate(booking.end_date, locale), days: formatDays(booking.days, locale) })}
-                  </span>
+                  </p>
+                  {booking.status === 'held' && booking.hold_expires_at && <p className="booking-note">{t('bookings.payBefore', { time: formatClock(booking.hold_expires_at) })}</p>}
+                  <div className="booking-foot">
+                    <span className="booking-total">{formatRupiah(booking.total_amount)}</span>
+                    {booking.status === 'held' ? (
+                      <Link className="btn btn-primary" to={`/bookings/${booking.id}`} aria-label={t('bookings.payLabel', { amount: formatRupiah(booking.total_amount), code: booking.code })}>
+                        {t('booking.pay', { amount: formatRupiah(booking.total_amount) })}
+                      </Link>
+                    ) : (
+                      <Link className="btn" to={`/bookings/${booking.id}`} aria-label={t('bookings.viewLabel', { code: booking.code })}>
+                        {t('bookings.view')}
+                      </Link>
+                    )}
+                  </div>
                 </div>
-                <h2>
-                  {booking.car.brand} {booking.car.model}
-                </h2>
-                <div className="row">
-                  <StatusLabel status={booking.status} />
-                  <span>{formatRupiah(booking.total_amount)}</span>
-                </div>
-                {booking.status === 'held' && booking.hold_expires_at && <p>{t('bookings.payBefore', { time: formatClock(booking.hold_expires_at) })}</p>}
-                <p>
-                  <Link className="btn" to={`/bookings/${booking.id}`} aria-label={t('bookings.viewLabel', { code: booking.code })}>
-                    {t('bookings.view')}
-                  </Link>
-                </p>
               </li>
             ))}
           </ul>

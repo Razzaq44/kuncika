@@ -28,6 +28,7 @@ describe('the car page', () => {
     expect(screen.getByText('Rp 350.000 / day', { selector: 'p' })).toBeInTheDocument()
     expect(screen.getByText('Economical automatic hatchback.')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Back to the cars' })).toHaveAttribute('href', `/?from=${start}&to=${end}`)
+    expect(screen.getByRole('link', { name: 'Back to the cars' })).toHaveTextContent(/^Cars$/)
   })
 
   it('shows the price as the sum it is, and says the return day is free', async () => {

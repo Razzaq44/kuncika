@@ -40,10 +40,10 @@ export function ResetPasswordPage() {
 
   if (!token) {
     return (
-      <div className="stack form-narrow">
+      <div className="stack form-narrow auth-card">
         <h1>{t('auth.resetTitle')}</h1>
         <Alert kind="error">{t('auth.resetIncomplete')}</Alert>
-        <p>
+        <p className="auth-foot">
           <Link to="/forgot-password">{t('auth.newLink')}</Link>
         </p>
       </div>
@@ -51,7 +51,7 @@ export function ResetPasswordPage() {
   }
 
   return (
-    <div className="stack form-narrow">
+    <div className="stack form-narrow auth-card">
       <h1>{t('auth.resetTitle')}</h1>
       {failure && (
         <Alert kind="error">

@@ -9,7 +9,7 @@ import { Button } from '../components/Button'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { HoldClock } from '../components/HoldClock'
 import { PriceSummary } from '../components/PriceSummary'
-import { Steps } from '../components/Steps'
+import { PageHead } from '../components/PageHead'
 import { ErrorState, LoadingState } from '../components/States'
 import { StatusLabel, statusText } from '../components/StatusLabel'
 import { useLocale, useT } from '../i18n/I18nContext'
@@ -93,10 +93,7 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
 
   return (
     <div className="stack-large">
-      <p>
-        <Link to="/bookings">{t('booking.back')}</Link>
-      </p>
-      {(booking.status === 'held' || booking.status === 'confirmed') && <Steps current={booking.status === 'held' ? 2 : 4} />}
+      <PageHead to="/bookings" label={t('nav.bookings')} backLabel={t('booking.back')} step={booking.status === 'held' ? 2 : booking.status === 'confirmed' ? 4 : undefined} />
       <div className="stack">
         <div className="slip">
           <span className="mono">{booking.code}</span>

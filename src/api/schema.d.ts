@@ -3036,6 +3036,8 @@ export interface components {
             slug: string;
             brand: string;
             model: string;
+            /** @description The car's first photo, or null when it has none. */
+            thumbnail_url: string | null;
         };
         BookingListItem: components["schemas"]["Booking"] & {
             car: components["schemas"]["CarBrief"];

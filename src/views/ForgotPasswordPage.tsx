@@ -37,7 +37,7 @@ export function ForgotPasswordPage() {
   })
 
   return (
-    <div className="stack form-narrow">
+    <div className="stack form-narrow auth-card">
       <h1>{t('auth.forgotTitle')}</h1>
       {sentTo ? (
         <Alert kind="success">
@@ -53,7 +53,7 @@ export function ForgotPasswordPage() {
           </form>
         </>
       )}
-      <p>
+      <p className="auth-foot">
         <Link to="/login">{t('auth.backToSignIn')}</Link>
       </p>
     </div>
