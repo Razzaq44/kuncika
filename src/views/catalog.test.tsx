@@ -114,6 +114,25 @@ describe('the catalog', () => {
     expect(document.getElementById('filter-body')).toHaveAttribute('data-open', 'false')
   })
 
+  it('lists the active panel filters as chips and removes one without touching the others', async () => {
+    const calls = mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />, { route: '/?transmission=manual&seats_min=7&price_min=300000&price_max=500000&sort=price_asc' })
+    const chips = within(await screen.findByRole('list', { name: 'Active filters' }))
+    expect(chips.getAllByRole('button').map((chip) => chip.textContent)).toEqual(['Manual', '7+ seats', 'Rp 300.000 to Rp 500.000'])
+    await userEvent.click(chips.getByRole('button', { name: 'Remove filter: Rp 300.000 to Rp 500.000' }))
+    await waitFor(() => expect(calls.at(-1)?.search).not.toMatch(/price_(min|max)/))
+    expect(calls.at(-1)?.search).toContain('transmission=manual')
+    expect(calls.at(-1)?.search).toContain('seats_min=7')
+    expect(calls.at(-1)?.search).toContain('sort=price_asc')
+  })
+
+  it('shows no chip list when no panel filter is active', async () => {
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    expect(screen.queryByRole('list', { name: 'Active filters' })).not.toBeInTheDocument()
+  })
+
   it('shows how many panel filters are active on the toggle', async () => {
     mockApi({ 'GET /cars': list([car()]) })
     renderApp(<CatalogPage />, { route: '/?category=suv&transmission=manual&seats_min=7&sort=price_asc' })
@@ -417,5 +436,40 @@ describe('the catalog', () => {
     await screen.findByText('1–48 of 100 cars')
     expect(calls.at(-1)?.search).toContain('per_page=48')
     expect(calls.at(-1)?.search).toContain('page=1')
+  })
+})
+
+describe('the filter sheet on a narrow screen', () => {
+  beforeEach(() => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener: () => undefined, removeEventListener: () => undefined }))
+  })
+
+  const carsByTotal = (request: Request) => {
+    const search = new URL(request.url).searchParams
+    const total = search.get('transmission') === 'manual' ? 4 : 9
+    return new Response(JSON.stringify(list([car()], { total, per_page: Number(search.get('per_page') ?? 12) })), { status: 200 })
+  }
+
+  it('opens from the toggle, shows a live count on the button and applies the draft', async () => {
+    const calls = mockApi({ 'GET /cars': carsByTotal })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    await userEvent.click(screen.getByRole('button', { name: 'Filters' }))
+    const sheet = within(screen.getByRole('dialog', { name: 'Filters' }))
+    expect(await sheet.findByRole('button', { name: 'Show 9 cars' })).toBeInTheDocument()
+    await userEvent.selectOptions(sheet.getByLabelText('Transmission'), 'manual')
+    const apply = await sheet.findByRole('button', { name: 'Show 4 cars' })
+    expect(calls.at(-1)?.search).toContain('per_page=1')
+    await userEvent.click(apply)
+    await waitFor(() => expect(calls.at(-1)?.search).toContain('transmission=manual'))
+    expect(screen.queryByRole('dialog', { name: 'Filters' })).not.toBeInTheDocument()
+  })
+
+  it('says why it cannot apply when no car matches', async () => {
+    mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([], { total: new URL(request.url).searchParams.get('per_page') === '1' ? 0 : 1 })), { status: 200 }) })
+    renderApp(<CatalogPage />)
+    await userEvent.click(await screen.findByRole('button', { name: 'Filters' }))
+    const none = await within(screen.getByRole('dialog', { name: 'Filters' })).findByRole('button', { name: 'No cars match these filters' })
+    expect(none).toBeDisabled()
   })
 })

@@ -50,3 +50,7 @@ export const changePassword = (currentPassword: string, newPassword: string) =>
   unwrap(api.POST('/me/password', { body: { current_password: currentPassword, new_password: newPassword } }))
 
 export const getStorefront = (signal?: AbortSignal) => unwrap(api.GET('/storefront', { signal }))
+
+export type CategoryCountsQuery = NonNullable<paths['/cars/category-counts']['get']['parameters']['query']>
+
+export const getCategoryCounts = (query: CategoryCountsQuery, signal?: AbortSignal) => unwrap(api.GET('/cars/category-counts', { params: { query }, signal }))

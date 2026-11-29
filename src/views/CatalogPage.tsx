@@ -10,6 +10,7 @@ import { Highlights } from '../components/Highlights'
 import { PromoBanner, type Banner } from '../components/PromoBanner'
 import { PageSize, Pager } from '../components/Pager'
 import { SelectField, TextField } from '../components/TextField'
+import { FilterSheet, type SheetValues } from '../components/FilterSheet'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import { categories, pageSizes, parseCatalog, transmissions } from '../lib/catalog'
 import type { CatalogSummary } from '../lib/catalogSummary'
@@ -18,6 +19,7 @@ import { formatDays, formatShortDate, validateRange } from '../lib/dates'
 import { useLocale, useT } from '../i18n/I18nContext'
 import { categoryLabel, transmissionLabel } from '../lib/labels'
 import { useForm } from '../lib/useForm'
+import { useNarrow } from '../lib/useNarrow'
 import { useResource } from '../lib/useResource'
 import { useTitle } from '../lib/useTitle'
 
@@ -51,6 +53,18 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
   })
 
   const activeFilters = [transmission, seatsMin, priceMin, priceMax, sort !== 'newest'].filter(Boolean).length
+  const activeChips = [
+    transmission && { names: ['transmission'], label: t(`transmission.${transmission as keyof typeof transmissionLabel}`) },
+    seatsMin && { names: ['seats_min'], label: t('catalog.activeSeats', { count: seatsMin }) },
+    (priceMin || priceMax) && {
+      names: ['price_min', 'price_max'],
+      label: priceMin && priceMax ? t('catalog.priceBetween', { from: formatRupiah(priceMin), to: formatRupiah(priceMax) }) : priceMin ? t('catalog.priceFrom', { price: formatRupiah(priceMin) }) : t('catalog.priceUpTo', { price: formatRupiah(priceMax!) }),
+    },
+  ].filter((chip): chip is { names: string[]; label: string } => Boolean(chip))
+  const narrow = useNarrow()
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const { transmission: _transmission, seats_min: _seatsMin, price_min: _priceMin, price_max: _priceMax, sort: _sort, page: _page, per_page: _perPage, ...sheetBase } = query
+  const sheetValues: SheetValues = { transmission, seats_min: seatsMin ? String(seatsMin) : '', price_min: priceMin ? String(priceMin) : '', price_max: priceMax ? String(priceMax) : '', sort }
   const [filtersOpen, setFiltersOpen] = useState(Boolean(category || transmission || seatsMin || priceMax || priceMin || sort !== 'newest'))
   const carParams = new URLSearchParams()
   if (hasDates) {
@@ -90,6 +104,28 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
     if (value && !(name === 'sort' && value === 'newest')) updated.set(name, value)
     else updated.delete(name)
     form.setValue(name, value)
+    setParams(updated)
+  }
+
+  const removeFilters = (names: string[]) => {
+    const updated = new URLSearchParams(params)
+    updated.delete('page')
+    for (const name of names) {
+      updated.delete(name)
+      form.setValue(name as 'transmission' | 'seats_min' | 'price_min' | 'price_max', '')
+    }
+    setParams(updated)
+  }
+
+  const applySheet = (values: SheetValues) => {
+    const updated = new URLSearchParams(params)
+    updated.delete('page')
+    for (const [name, value] of Object.entries(values)) {
+      if (value !== '' && !(name === 'sort' && value === 'newest')) updated.set(name, value)
+      else updated.delete(name)
+      form.setValue(name as keyof typeof form.values, value)
+    }
+    setSheetOpen(false)
     setParams(updated)
   }
 
@@ -180,14 +216,41 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
         )}
       </div>
 
+      {activeChips.length > 0 && (
+        <ul className="active-filters" aria-label={t('catalog.activeFilters')}>
+          {activeChips.map((chip) => (
+            <li key={chip.names.join()}>
+              <button type="button" className="chip chip-removable" aria-label={t('catalog.removeFilter', { name: chip.label })} onClick={() => removeFilters(chip.names)}>
+                {chip.label}
+                <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6 6l12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
       <div className="catalog-layout">
         <aside className="filter-panel" aria-label={t('catalog.filters')}>
-          <button type="button" className="btn btn-plain filter-toggle" aria-expanded={filtersOpen} aria-controls="filter-body" onClick={() => setFiltersOpen(!filtersOpen)}>
-            {filtersOpen ? t('catalog.hideFilters') : t('catalog.showFilters')}
+          <button
+            type="button"
+            className="btn btn-plain filter-toggle"
+            {...(narrow ? { 'aria-haspopup': 'dialog' as const } : { 'aria-expanded': filtersOpen, 'aria-controls': 'filter-body' })}
+            onClick={() => (narrow ? setSheetOpen(true) : setFiltersOpen(!filtersOpen))}
+          >
+            {narrow ? t('catalog.filters') : filtersOpen ? t('catalog.hideFilters') : t('catalog.showFilters')}
             {activeFilters > 0 && ` (${activeFilters})`}
-            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-              <path d="m6 9 6 6 6-6" />
-            </svg>
+            {narrow ? (
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+                <circle cx="15" cy="7" r="2" />
+                <circle cx="9" cy="17" r="2" />
+              </svg>
+            ) : (
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            )}
           </button>
           <form id="filter-body" className="filter-body" data-open={filtersOpen} onSubmit={apply} noValidate>
             <SelectField
@@ -222,6 +285,7 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
               </button>
             </div>
           </form>
+        {narrow && <FilterSheet open={sheetOpen} values={sheetValues} base={sheetBase} onApply={applySheet} onClose={() => setSheetOpen(false)} />}
         </aside>
 
         <section aria-labelledby="results">

@@ -56,6 +56,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/cars/category-counts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Count active cars per category
+         * @description Takes the same filters as `GET /cars` (the `category`, `sort`, `page` and `per_page` parameters are ignored) and returns how many cars each category would have, so a client needs one call instead of one per category. A category with no car is left out.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    transmission?: components["schemas"]["Transmission"];
+                    seats_min?: number;
+                    price_max?: number;
+                    price_min?: number;
+                    /** @description Must be sent together with `to`. */
+                    from?: string;
+                    to?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Counts per category */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            data: {
+                                [key: string]: number;
+                            };
+                        };
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/storefront": {
         parameters: {
             query?: never;
