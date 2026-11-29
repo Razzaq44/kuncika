@@ -69,6 +69,17 @@
   background: var(--neutral-tint);
 }
 
+.nav a.nav-signin {
+  color: var(--cta);
+  font-weight: 600;
+  border: var(--line-width) solid var(--cta);
+}
+
+.nav a.nav-signin:hover,
+.nav a.nav-signin[aria-current='page'] {
+  background: color-mix(in srgb, var(--cta) 10%, var(--surface));
+}
+
 .page {
   flex: 1 0 auto;
   width: 100%;

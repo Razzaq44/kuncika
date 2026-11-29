@@ -7,7 +7,6 @@ export const id: Record<MessageKey, Message> = {
   'nav.bookings': 'Pesanan saya',
   'nav.account': 'Akun',
   'nav.signIn': 'Masuk',
-  'nav.createAccount': 'Daftar',
   'nav.help': 'Bantuan',
   'nav.tabs': 'Bagian',
   'footer.note': 'Harga dalam rupiah. Waktu dalam WIB (Waktu Indonesia Barat).',

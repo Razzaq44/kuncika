@@ -69,10 +69,9 @@ export function Layout({ children }: { children: ReactNode }) {
                 </NavItem>
               )}
               {!user && !restoring && (
-                <>
-                  <NavItem to="/login">{t('nav.signIn')}</NavItem>
-                  <NavItem to="/register">{t('nav.createAccount')}</NavItem>
-                </>
+                <Link to="/login" className="nav-signin" aria-current={location.pathname === '/login' ? 'page' : undefined}>
+                  {t('nav.signIn')}
+                </Link>
               )}
             </div>
           </nav>

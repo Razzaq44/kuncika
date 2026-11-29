@@ -7,7 +7,6 @@ export const en = {
   'nav.bookings': 'My bookings',
   'nav.account': 'Account',
   'nav.signIn': 'Sign in',
-  'nav.createAccount': 'Create account',
   'nav.help': 'Help',
   'nav.tabs': 'Sections',
   'footer.note': 'Prices are in Indonesian rupiah. Times are in WIB (Western Indonesia Time).',

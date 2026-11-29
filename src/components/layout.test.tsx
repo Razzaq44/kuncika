@@ -31,11 +31,13 @@ describe('the header', () => {
     expect(account).toHaveAttribute('href', '/account')
   })
 
-  it('shows sign in and create account at the end for a visitor', () => {
+  it('shows one sign in link at the end for a visitor and leaves creating an account to the sign in page', () => {
     mockApi({})
     const nav = show()
     const links = nav.getAllByRole('link').map((link) => link.textContent)
-    expect(links.slice(-2)).toEqual(['Sign in', 'Create account'])
+    expect(links.at(-1)).toBe('Sign in')
+    expect(nav.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
+    expect(nav.queryByRole('link', { name: 'Create account' })).not.toBeInTheDocument()
     expect(nav.queryByRole('link', { name: 'Account' })).not.toBeInTheDocument()
   })
 })
