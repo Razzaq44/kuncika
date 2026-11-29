@@ -1,0 +1,54 @@
+# go-rent-web
+
+The customer storefront of the rent-car product: browse and filter cars, pick dates, book, pay through Midtrans, and manage bookings and the account. It is a Next.js (App Router) app in TypeScript. The API lives in its own repository, [go-rent](https://github.com/Razzaq44/go-rent); this repository has no backend code.
+
+The look is written down in [`DESIGN.md`](DESIGN.md) (Corporate Functional, one orange accent, light theme only) and every value in the CSS comes from it. The rules behind it are the `ui-ux-rules` skill.
+
+## Run it
+
+Requirements: Node 22 and a running API (by default `http://localhost:8080`).
+
+```bash
+npm ci
+npm run dev        # http://localhost:3000, forwards /api to API_URL
+npm test           # Vitest + Testing Library against a stubbed fetch
+npm run build      # type-check, then the production build (no API needed)
+npm run api:types  # regenerate src/api/schema.d.ts from the API contract
+```
+
+## Settings (read when the server runs, so one image serves every partner)
+
+| Variable | Default | What it does |
+|---|---|---|
+| `API_URL` | `http://localhost:8080` | where the server reaches the API; the browser always calls `/api/...` on the same origin and Next forwards it |
+| `SITE_URL` | `http://localhost:3000` | the public address, used in canonical links and the sitemap |
+| `BRAND_NAME` | `Car rental` | the name in the header and the page titles |
+
+The destination of the `/api` forward is fixed when the image is built (`--build-arg API_URL=...`, default `http://api:8080`, the service name in the API repository's compose files).
+
+## The API contract
+
+`src/api/schema.d.ts` is generated from the API's `openapi.yaml`, and CI fails when the committed file differs from what the pinned API version produces.
+
+- **Pinned version:** `.api-version` holds the commit or tag of the API repository this app is built against. CI fetches `api/docs/openapi.yaml` at that ref with a read-only token stored in the repository secret `API_REPO_TOKEN` (needed because the API repository is private).
+- **Locally:** the script reads `../go-rent/api/docs/openapi.yaml`, so clone the API repository next to this one, or set `OPENAPI_PATH` to the file.
+- **When the API changes:** run `npm run api:types`, commit the new `schema.d.ts`, and update `.api-version` to the API tag or commit that includes the change.
+
+## What is server-rendered
+
+The catalog (`/`) and each car (`/cars/<slug>`) are rendered on the server from the API, so the HTML already holds the cars, the title, the description, Open Graph tags, a canonical link and `schema.org/Product` data. An unknown car answers a real 404. `/sitemap.xml` lists every car and `/robots.txt` keeps the account, booking and sign-in pages out of the index. A filtered catalog is `noindex`. Sign-in, bookings and the account are client pages because they need the customer's token.
+
+## Sessions
+
+The access token stays in memory. The single-use refresh token is kept in `localStorage` so a reload keeps the customer signed in; the cost is that a script injected into the page could read it. Serve the app with a strict `Content-Security-Policy` and no third-party scripts. A refresh that fails with 429, a server error or no network keeps the session; only a rejected token ends it.
+
+## Release
+
+A tag `vX.Y.Z` builds the image `ghcr.io/<owner>/rentcar-web:vX.Y.Z` (see `.github/workflows/release.yml`). The release workflow requires a green CI on the commit, never overwrites a published version, and starts the image once to check that it serves the login page. A manual run with publishing off builds and checks the image without pushing it.
+
+## Known limits
+
+- **The release workflow and the image build have not run on GitHub yet.** Docker is not installed on the machine this was written on.
+- **There is no end-to-end browser test.** The page and component tests run against a stubbed API.
+- **The back office and superadmin screens are not built.** The API already exposes what they need (admin, reports, settings, commission).
+- **Car photos** come from the API; without them rows show a "No photo yet" box.

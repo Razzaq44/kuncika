@@ -1,0 +1,97 @@
+name: release
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to build, for example v0.0.0-test
+        required: true
+      publish:
+        description: Push the image to GHCR
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  packages: write
+  checks: read
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: decide what to build
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.version }}
+          INPUT_PUBLISH: ${{ github.event.inputs.publish }}
+        run: |
+          set -euo pipefail
+          if [ "$GITHUB_EVENT_NAME" = push ]; then
+            version="$GITHUB_REF_NAME"
+            publish=true
+          else
+            version="$INPUT_VERSION"
+            publish="$INPUT_PUBLISH"
+          fi
+          if ! [[ $version =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "$version is not a version like v1.2.3"
+            exit 1
+          fi
+          {
+            echo "VERSION=$version"
+            echo "PUBLISH=$publish"
+            echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/rentcar-web:$version"
+          } >> "$GITHUB_ENV"
+      - name: require a green CI on this commit
+        if: env.PUBLISH == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" > "$RUNNER_TEMP/checks.json"
+          python3 - "$RUNNER_TEMP/checks.json" <<'PY'
+          import json, sys
+          runs = [run for run in json.load(open(sys.argv[1]))["check_runs"] if run["name"] != "image"]
+          bad = [(run["name"], run["conclusion"]) for run in runs if run["conclusion"] != "success"]
+          assert runs, "no CI run found for this commit"
+          assert not bad, "CI is not green on this commit: %s" % bad
+          print("CI is green on this commit: %d jobs" % len(runs))
+          PY
+      - name: log in and make sure the version is new
+        if: env.PUBLISH == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$GITHUB_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          if docker manifest inspect "$IMAGE" > /dev/null 2>&1; then
+            echo "$IMAGE is already published; a version is never overwritten"
+            exit 1
+          fi
+      - name: build the image
+        run: docker build -t "$IMAGE" .
+      - name: the image serves the storefront
+        run: |
+          set -euo pipefail
+          docker run -d --name web-check -p 13000:3000 -e API_URL=http://127.0.0.1:1 "$IMAGE"
+          for _ in $(seq 1 30); do
+            if curl -fsS -o /dev/null http://127.0.0.1:13000/login; then ok=1; break; fi
+            sleep 1
+          done
+          docker logs web-check || true
+          docker rm -f web-check
+          test "${ok:-0}" = 1
+      - name: publish the image
+        if: env.PUBLISH == 'true'
+        run: |
+          set -euo pipefail
+          docker push "$IMAGE"
+          {
+            echo "Published \`$IMAGE\`."
+            echo
+            echo "The API version it was built against is in \`.api-version\`."
+          } >> "$GITHUB_STEP_SUMMARY"
