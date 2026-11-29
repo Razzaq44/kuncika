@@ -234,19 +234,20 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
         <aside className="filter-panel" aria-label={t('catalog.filters')}>
           <button
             type="button"
-            className="btn btn-plain filter-toggle"
+            className="btn filter-toggle"
             {...(narrow ? { 'aria-haspopup': 'dialog' as const } : { 'aria-expanded': filtersOpen, 'aria-controls': 'filter-body' })}
             onClick={() => (narrow ? setSheetOpen(true) : setFiltersOpen(!filtersOpen))}
           >
-            {narrow ? t('catalog.filters') : filtersOpen ? t('catalog.hideFilters') : t('catalog.showFilters')}
-            {activeFilters > 0 && ` (${activeFilters})`}
-            {narrow ? (
+            {narrow && (
               <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
                 <circle cx="15" cy="7" r="2" />
                 <circle cx="9" cy="17" r="2" />
               </svg>
-            ) : (
+            )}
+            {narrow ? t('catalog.filters') : filtersOpen ? t('catalog.hideFilters') : t('catalog.showFilters')}
+            {activeFilters > 0 && ` (${activeFilters})`}
+            {!narrow && (
               <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                 <path d="m6 9 6 6 6-6" />
               </svg>
