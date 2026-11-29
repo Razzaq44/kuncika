@@ -3,6 +3,7 @@ import type { CarSummary } from '../api/queries'
 import { useLocale, useT } from '../i18n/I18nContext'
 import { formatDays } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
+import { photoSrcSet } from '../lib/photo'
 import { priceOf, type RentalType } from '../lib/rental'
 import { Specs } from './Specs'
 
@@ -19,7 +20,7 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
       <Link className="car-card-link" to={`/cars/${car.slug}${search}`}>
         <div className="car-photo">
           {car.thumbnail_url ? (
-            <img className="photo" src={car.thumbnail_url} alt="" width="640" height="480" loading="lazy" />
+            <img className="photo" src={car.thumbnail_url} srcSet={photoSrcSet(car.thumbnail_url, [500])} sizes="(min-width: 960px) calc((100vw - 400px) / 2), (min-width: 600px) 45vw, 100vw" alt="" width="640" height="480" loading="lazy" />
           ) : (
             <div className="photo-empty">
               <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

@@ -32,7 +32,14 @@ The destination of the `/api` forward is fixed when the image is built (`--build
 
 - **Pinned version:** `.api-version` holds the commit or tag of the API repository this app is built against. CI fetches `api/docs/openapi.yaml` at that ref with a read-only token stored in the repository secret `API_REPO_TOKEN` (needed because the API repository is private).
 - **Locally:** the script reads `../go-rent/api/docs/openapi.yaml`, so clone the API repository next to this one, or set `OPENAPI_PATH` to the file.
-- **When the API changes:** run `npm run api:types`, commit the new `schema.d.ts`, and update `.api-version` to the API tag or commit that includes the change.
+- **When the API changes:** run `npm run api:types`, commit the new `schema.d.ts`, and update `.api-version` to the API tag or commit that includes the change. Forgetting the last step makes CI regenerate the types from the old contract and fail.
+
+## Code layout
+
+- `app/` holds the routes (thin files that load data on the server and render a view); `src/views/` holds the pages, `src/components/` the shared parts, `src/lib/` the helpers, `src/i18n/` the English and Indonesian messages and `src/api/` the client and the generated types.
+- **Styles are plain CSS.** `src/styles/tokens.css` and `base.css` are global; the component rules live in one file per area under `src/styles/components/` (shell, buttons, forms, feedback, catalog, filter, catalog-info, car-card, pager, detail, promo, faq), imported in a fixed order by `src/styles/components.css` so the cascade is predictable. A new rule goes into the file of its area. The decision not to use Tailwind or shadcn, and when to revisit it, is in `DESIGN.md`.
+- **Catalog filters** live in the URL (`?category=&transmission=&seats_min=&price_min=&price_max=&sort=&per_page=&page=`). Below 960px the filter button opens a modal sheet (the native `dialog` element) whose button shows the live count.
+- **API calls are kept few.** A catalog render makes one call for the list and two for the summary (`GET /cars` for the cheapest car and `GET /cars/category-counts` for the chip counts); the summary and the storefront banner are cached in server memory for 30 and 60 seconds (`src/lib/ttlCache.ts`), so paging, sorting or changing the page size costs one call.
 
 ## What is server-rendered
 
@@ -51,4 +58,4 @@ A tag `vX.Y.Z` builds the image `ghcr.io/<owner>/rentcar-web:vX.Y.Z` (see `.gith
 - **The release workflow and the image build have not run on GitHub yet.** Docker is not installed on the machine this was written on.
 - **There is no end-to-end browser test.** The page and component tests run against a stubbed API.
 - **The back office and superadmin screens are not built.** The API already exposes what they need (admin, reports, settings, commission).
-- **Car photos** come from the API; without them rows show a "No photo yet" box.
+- **Car photos** come from the API; a car without one keeps a neutral "No photo yet" block of the same size so the grid rows stay level. The sample photos in the development database are from Wikimedia Commons and show the model, not the listed car.

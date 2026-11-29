@@ -10,6 +10,7 @@ export function NotFoundPage() {
   useTitle(t('notFound.title'))
   return (
     <EmptyState
+      heading="h1"
       title={t('notFound.heading')}
       action={
         <Link className="btn btn-primary" to="/">

@@ -41,10 +41,10 @@ export function ErrorState({ title, error, onRetry }: { title: string; error: Ap
   )
 }
 
-export function EmptyState({ title, children, action }: { title: string; children: ReactNode; action?: ReactNode }) {
+export function EmptyState({ title, children, action, heading: Heading = 'h2' }: { title: string; children: ReactNode; action?: ReactNode; heading?: 'h1' | 'h2' }) {
   return (
     <div className="state">
-      <h2>{title}</h2>
+      <Heading>{title}</Heading>
       <p>{children}</p>
       {action}
     </div>
