@@ -160,7 +160,7 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
               </p>
             )}
           </div>
-          {summary && summary.total > 0 && <Highlights cheapest={summary.cheapest} search={search} rental={rental} />}
+          {summary && summary.total > 0 && <Highlights cheapest={summary.cheapest} search={search} rental={rental} days={days} />}
           </div>
         <form onSubmit={apply} noValidate className="search-card">
           <p className="muted">{t('catalog.bothOrNeither')}</p>

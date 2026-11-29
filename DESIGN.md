@@ -116,11 +116,23 @@ Status badges are a 12% tint of their hue over `surface` with the full hue as te
 
 ## Catalog content (M-08, W-04)
 
-Everything on the catalog is either data from the API or a statement about how this system works. There are no promotions, ratings, "best seller" labels or free-cancellation badges, because the API has none.
+Everything on the catalog is either data from the API or a statement about how this system works. Promotions appear only when the API returns one (see Promotions below). There are no ratings, "best seller" labels or free-cancellation badges, because the API has none.
 
 - **Type chips** with a count per type (one API call per type with `per_page=1`, counted from `meta.total`, made on the server) filter in one click and keep the chosen dates. Types with no car are hidden unless selected [CONV].
 - **"From" price and car count** come from the cheapest car in the same results. The highlight tile shows only the lowest daily rate, because "newest car" changes nothing the customer does next [U-04].
 - **Before you book** shows the product instead of adjectives [M-10]: the real price sum for the cheapest car and the chosen dates (labelled "Example" with 3 days when no dates are chosen; the return day is not charged), beside the three real booking statuses with their own labels (Waiting for payment, Confirmed, Cancelled). The hold length is a partner setting, so no number is printed, and a refund is described only as depending on the days left before pickup.
+
+## Promotions (W-04, W-05, I-11, F-10)
+
+Discounts come from the API only and the storefront never invents one. A running automatic promotion arrives on the car (`promotion`); a voucher is typed by the customer. The rules the interface follows:
+
+- **One promotion per booking, the largest discount wins.** The booking panel asks the API for a quote (`GET /cars/{slug}/quote`) whenever the dates, the rental type or the code change, so the discount line and the total are the server's numbers; the client estimate (same rounding) is only used while there is no quote. When the code is not the better offer, the panel says so in words ("Code X was not used: <name> already gives a bigger discount") instead of silently ignoring it.
+- **The voucher field is optional and quiet.** A labelled field with an "Apply code" button under the rental type, never a prompt or a pop-up before the customer has chosen dates (I-18). Enter applies the code and does not book. A bad code shows the server's reason under the field and the price falls back to the full price (F-10).
+- **The price shows the discount as its own line before the total** (`Discount: <name>  −Rp 105.000`, with a minus sign and a success-coloured text, not colour alone, G-07), on the car page, in the booking panel and on the booking page. The pay button and the booking list show the amount to pay.
+- **Cards show what the promotion is worth.** A percentage discount shows the regular daily price struck out (with the words "Regular price" for screen readers) next to the discounted one; a fixed discount, which is taken off the whole rental, shows only the tag. The tag is a tinted success badge with the value (`−15%`, `−Rp 50.000`), the name and, when there is one, `Until <date, time> WIB` and the minimum number of days. With dates chosen, the total on the card already includes the discount.
+- **No countdown clock.** A flash sale shows its real end as a date and time, not a ticking timer, so it cannot reset on reload or pressure the customer (W-05). The "regular price" is the car's own daily rate, which the API does not inflate.
+- **Every price shown as "lowest" or "from", the price order and the price filters use the daily price after a percentage promotion that applies** (the API computes the order and the filters; the tile and the "from" line apply the same rule). A promotion with a minimum number of days counts only once the dates are long enough, and a fixed or voucher discount, which comes off the whole rental, never changes a daily price. The tile and the cards show the regular price struck out only when the percentage applies.
+- **Commission** is taken by the API on the discounted amount; nothing in the storefront depends on it.
 
 ## Promotion banner (M-08, W-04)
 

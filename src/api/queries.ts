@@ -54,3 +54,7 @@ export const getStorefront = (signal?: AbortSignal) => unwrap(api.GET('/storefro
 export type CategoryCountsQuery = NonNullable<paths['/cars/category-counts']['get']['parameters']['query']>
 
 export const getCategoryCounts = (query: CategoryCountsQuery, signal?: AbortSignal) => unwrap(api.GET('/cars/category-counts', { params: { query }, signal }))
+
+export type QuoteQuery = NonNullable<paths['/cars/{slug}/quote']['get']['parameters']['query']>
+
+export const getQuote = (slug: string, query: QuoteQuery, signal?: AbortSignal) => unwrap(api.GET('/cars/{slug}/quote', { params: { path: { slug }, query }, signal }))

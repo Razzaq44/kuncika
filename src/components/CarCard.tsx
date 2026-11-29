@@ -4,7 +4,9 @@ import { useLocale, useT } from '../i18n/I18nContext'
 import { formatDays } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
 import { photoSrcSet } from '../lib/photo'
+import { promoDiscount } from '../lib/promotion'
 import { priceOf, type RentalType } from '../lib/rental'
+import { PromoPrice } from './PromoPrice'
 import { Specs } from './Specs'
 
 type Props = { car: CarSummary; days: number | null; search: string; rental?: RentalType }
@@ -38,11 +40,11 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
         </div>
         <div className="car-card-aside">
           <div>
-            <p className="price-day">{t('common.perDay', { price: formatRupiah(dailyPrice) })}</p>
+            <PromoPrice dailyPrice={dailyPrice} promotion={car.promotion} days={days} />
             {withDriver && <p className="muted">{t('catalog.driverIncluded')}</p>}
             {days !== null && (
               <p className="muted">
-                {t('catalog.totalFor', { total: formatRupiah(dailyPrice * days), days: formatDays(days, locale) })}
+                {t('catalog.totalFor', { total: formatRupiah(dailyPrice * days - promoDiscount(car.promotion, dailyPrice * days, days)), days: formatDays(days, locale) })}
               </p>
             )}
           </div>

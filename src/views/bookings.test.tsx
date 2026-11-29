@@ -286,6 +286,14 @@ describe('a booking in other states', () => {
     expect(screen.queryByText(/Held for you/)).not.toBeInTheDocument()
   })
 
+  it('shows the discount and the promotion name before the total, and pays the discounted total', async () => {
+    openBooking(booking({ subtotal_amount: 1050000, discount_amount: 105000, total_amount: 945000, promotion: { name: 'Flash sale', code: null } }))
+    await screen.findByRole('heading', { level: 1 })
+    expect(screen.getByLabelText('Price')).toHaveTextContent('Discount: Flash sale−Rp 105.000')
+    expect(screen.getByLabelText('Price')).toHaveTextContent('TotalRp 945.000')
+    expect(screen.getByRole('button', { name: 'Pay Rp 945.000' })).toBeEnabled()
+  })
+
   it('explains an expired hold', async () => {
     openBooking(booking({ status: 'expired', hold_expires_at: null }))
     expect(await screen.findByText(/payment window ended, so the car was released/)).toBeInTheDocument()

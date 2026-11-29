@@ -4,12 +4,12 @@ import { Link, useParams, useSearchParams } from '~nav'
 import { getAvailability, getCar } from '../api/queries'
 import { BookingPanel } from '../components/BookingPanel'
 import { Gallery } from '../components/Gallery'
+import { PromoPrice } from '../components/PromoPrice'
 import { Specs } from '../components/Specs'
 import { Steps } from '../components/Steps'
 import { ErrorState, LoadingState } from '../components/States'
 import { useT } from '../i18n/I18nContext'
 import { addDays, today } from '../lib/dates'
-import { formatRupiah } from '../lib/money'
 import { useResource } from '../lib/useResource'
 import { useTitle } from '../lib/useTitle'
 
@@ -52,7 +52,7 @@ export function CarPage({ initial }: { initial?: Initial }) {
               {item.brand} {item.model} {item.year}
             </h1>
             <Specs car={item} />
-            <p className="price-day">{t('common.perDay', { price: formatRupiah(item.daily_rate) })}</p>
+            <PromoPrice dailyPrice={item.daily_rate} promotion={item.promotion} />
           </div>
           <Gallery car={item} />
           {item.description && <p className="measure">{item.description}</p>}

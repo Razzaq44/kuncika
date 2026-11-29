@@ -21,7 +21,9 @@ export interface paths {
                     category?: components["schemas"]["CarCategory"];
                     transmission?: components["schemas"]["Transmission"];
                     seats_min?: number;
+                    /** @description Compared with the daily price after the percentage promotions that apply. */
                     price_max?: number;
+                    /** @description Compared with the daily price after the percentage promotions that apply. */
                     price_min?: number;
                     /** @description Must be sent together with `to`. */
                     from?: string;
@@ -177,6 +179,54 @@ export interface paths {
                         "application/json": components["schemas"]["CarDetailResponse"];
                     };
                 };
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/cars/{slug}/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Price a rental before booking
+         * @description Returns the days, the subtotal, the discount and the total for a car, dates and rental type, with the promotion that would apply. One promotion applies per booking: the one with the largest discount among the automatic promotions and a valid `voucher_code`; `voucher_applied` says whether the code was the one used. An invalid code answers 400 with the reason under `details.voucher_code`. The quote is not a reservation; the booking is priced again when it is created.
+         */
+        get: {
+            parameters: {
+                query: {
+                    start_date: string;
+                    end_date: string;
+                    rental_type?: components["schemas"]["RentalType"];
+                    voucher_code?: string;
+                };
+                header?: never;
+                path: {
+                    slug: components["parameters"]["Slug"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The price */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["QuoteResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
                 404: components["responses"]["NotFound"];
             };
         };
@@ -2856,6 +2906,46 @@ export interface components {
             /** Format: int64 */
             driver_daily_fee: number;
             thumbnail_url: string | null;
+            /** @description The automatic promotion running now with the largest discount for this car, if any. */
+            promotion?: components["schemas"]["Promotion"] | null;
+        };
+        Promotion: {
+            name: string;
+            /** @description Null for an automatic promotion. */
+            code: string | null;
+            /** @enum {string} */
+            discount_type: "percent" | "fixed";
+            /**
+             * Format: int64
+             * @description A percentage from 1 to 100, or an amount in rupiah off the whole rental.
+             */
+            discount_value: number;
+            /** Format: date-time */
+            ends_at: string | null;
+            min_days: number | null;
+        };
+        Quote: {
+            days: number;
+            /** Format: int64 */
+            daily_rate: number;
+            /** Format: int64 */
+            driver_daily_fee: number;
+            /** Format: int64 */
+            subtotal_amount: number;
+            /** Format: int64 */
+            discount_amount: number;
+            /** Format: int64 */
+            total_amount: number;
+            promotion: components["schemas"]["Promotion"] | null;
+            /** @description True when the code in the request is the promotion that applies; false when no code was sent or when an automatic promotion gives a larger discount. */
+            voucher_applied: boolean;
+        };
+        QuoteResponse: {
+            data: components["schemas"]["Quote"];
+        };
+        BookingPromotion: {
+            name: string;
+            code: string | null;
         };
         PublicPhoto: {
             url: string;
@@ -2900,6 +2990,8 @@ export interface components {
             rental_type: components["schemas"]["RentalType"];
             start_date: components["schemas"]["Date"];
             end_date: components["schemas"]["Date"];
+            /** @description Optional. A valid code is used when it gives a larger discount than an automatic promotion; an invalid one answers 400 under `details.voucher_code`. */
+            voucher_code?: string;
         };
         Booking: {
             /** Format: uuid */
@@ -2919,8 +3011,19 @@ export interface components {
             daily_rate: number;
             /** Format: int64 */
             driver_daily_fee: number;
+            /**
+             * Format: int64
+             * @description Days times the daily rate and the driver fee, before any discount.
+             */
+            subtotal_amount: number;
             /** Format: int64 */
+            discount_amount: number;
+            /**
+             * Format: int64
+             * @description The amount to pay, after the discount; payments, refunds, commission and reports start from it.
+             */
             total_amount: number;
+            promotion: components["schemas"]["BookingPromotion"] | null;
             /** Format: date-time */
             hold_expires_at: string | null;
             /** Format: date-time */

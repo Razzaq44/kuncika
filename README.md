@@ -58,4 +58,5 @@ A tag `vX.Y.Z` builds the image `ghcr.io/<owner>/rentcar-web:vX.Y.Z` (see `.gith
 - **The release workflow and the image build have not run on GitHub yet.** Docker is not installed on the machine this was written on.
 - **There is no end-to-end browser test.** The page and component tests run against a stubbed API.
 - **The back office and superadmin screens are not built.** The API already exposes what they need (admin, reports, settings, commission).
+- **Promotions** (vouchers and automatic discounts such as flash sales) are shown and priced by the API, but nothing in the storefront or the API can create or edit one yet; they are managed in the database until the back office exists.
 - **Car photos** come from the API; a car without one keeps a neutral "No photo yet" block of the same size so the grid rows stay level. The sample photos in the development database are from Wikimedia Commons and show the model, not the listed car.

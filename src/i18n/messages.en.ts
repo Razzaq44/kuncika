@@ -74,6 +74,16 @@ export const en = {
   'payment.expired': 'Expired',
   'payment.refunded': 'Refunded',
 
+  'price.discount': 'Discount: {name}',
+  'promo.percentTag': '−{value}%',
+  'promo.fixedTag': '−{amount}',
+  'promo.was': 'Regular price',
+  'promo.until': 'Until {when}',
+  'promo.minDays': '{days}+ days',
+  'voucher.label': 'Voucher code',
+  'voucher.apply': 'Apply code',
+  'voucher.applied': 'Code {code} applied.',
+  'voucher.notUsed': 'Code {code} was not used: {name} already gives a bigger discount.',
   'price.carDays': '{days} × {rate}',
   'price.driverDays': 'Driver, {days} × {fee}',
 

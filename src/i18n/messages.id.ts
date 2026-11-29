@@ -74,6 +74,16 @@ export const id: Record<MessageKey, Message> = {
   'payment.expired': 'Kedaluwarsa',
   'payment.refunded': 'Dikembalikan',
 
+  'price.discount': 'Diskon: {name}',
+  'promo.percentTag': '−{value}%',
+  'promo.fixedTag': '−{amount}',
+  'promo.was': 'Harga normal',
+  'promo.until': 'Sampai {when}',
+  'promo.minDays': '{days}+ hari',
+  'voucher.label': 'Kode voucher',
+  'voucher.apply': 'Pakai kode',
+  'voucher.applied': 'Kode {code} dipakai.',
+  'voucher.notUsed': 'Kode {code} tidak dipakai: {name} sudah memberi diskon lebih besar.',
   'price.carDays': '{days} × {rate}',
   'price.driverDays': 'Sopir, {days} × {fee}',
 

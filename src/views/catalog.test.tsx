@@ -473,3 +473,47 @@ describe('the filter sheet on a narrow screen', () => {
     expect(none).toBeDisabled()
   })
 })
+
+describe('promotions on the cards', () => {
+  const flash = { name: 'Flash sale', code: null, discount_type: 'percent' as const, discount_value: 20, ends_at: '2099-12-02T16:00:00Z', min_days: null }
+
+  it('shows the regular price struck out, the tag, the end time and the discounted total', async () => {
+    mockApi({ 'GET /cars': list([car({ promotion: flash })]) })
+    renderApp(<CatalogPage />, { route: `/?from=${start}&to=${end}` })
+    await screen.findByRole('heading', { name: 'Honda Brio 2023' })
+    expect(screen.getByText('Rp 350.000', { selector: 's' })).toBeInTheDocument()
+    expect(screen.getByText('Rp 280.000 / day')).toBeInTheDocument()
+    expect(screen.getByText('−20%')).toBeInTheDocument()
+    expect(screen.getByText(/Flash sale · Until 2 Dec 2099, 23:00 WIB/)).toBeInTheDocument()
+    expect(screen.getByText('Rp 840.000 for 3 days')).toBeInTheDocument()
+  })
+
+  it('shows a fixed discount as a tag and leaves the daily price alone', async () => {
+    mockApi({ 'GET /cars': list([car({ promotion: { ...flash, discount_type: 'fixed', discount_value: 50000, ends_at: null } })]) })
+    renderApp(<CatalogPage />)
+    await screen.findByRole('heading', { name: 'Honda Brio 2023' })
+    expect(screen.getByText('−Rp 50.000')).toBeInTheDocument()
+    expect(screen.getByText('Rp 350.000 / day')).toBeInTheDocument()
+    expect(document.querySelector('s')).toBeNull()
+  })
+
+  it('shows nothing extra when a car has no promotion', async () => {
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByRole('heading', { name: 'Honda Brio 2023' })
+    expect(document.querySelector('.promo-tag')).toBeNull()
+  })
+})
+
+describe('the lowest rate tile', () => {
+  const sale = { name: 'Flash sale', code: null, discount_type: 'percent' as const, discount_value: 15, ends_at: null, min_days: null }
+
+  it('shows the price after the discount with the regular price struck out', async () => {
+    const cheapest = car({ slug: 'toyota-agya-2023', brand: 'Toyota', model: 'Agya', daily_rate: 300000, promotion: sale })
+    mockApi({ 'GET /cars': list([cheapest]) })
+    renderApp(<CatalogPage summary={{ total: 1, fromPrice: 255000, categoryCounts: {}, cheapest }} />)
+    const tile = await screen.findByRole('list', { name: 'Highlights' })
+    expect(within(tile).getByText('Rp 300.000', { selector: 's' })).toBeInTheDocument()
+    expect(tile).toHaveTextContent('Rp 255.000 / day')
+  })
+})

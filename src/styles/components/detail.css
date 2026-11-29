@@ -239,3 +239,18 @@
     white-space: nowrap;
   }
 }
+
+.sum-discount {
+  color: var(--success);
+}
+
+.voucher-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
+  align-items: start;
+}
+
+.voucher-row .btn {
+  margin-top: calc(1.5rem + var(--space-1));
+}
