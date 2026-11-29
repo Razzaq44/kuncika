@@ -1,0 +1,127 @@
+.car-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+}
+
+@media (min-width: 600px) {
+  .car-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.car-card {
+  display: flex;
+  background: var(--surface);
+  border: var(--line-width) solid var(--rule);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  transition: box-shadow var(--fade), transform var(--fade);
+}
+
+.car-card:hover {
+  box-shadow: var(--shadow-2);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .car-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .car-card:hover .photo {
+    transform: scale(1.04);
+  }
+}
+
+.car-card-link {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.car-photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--wash);
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease-out;
+}
+
+.photo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  color: var(--muted);
+}
+
+.car-photo .photo-empty {
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+}
+
+.car-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-3) var(--space-2);
+}
+
+.car-card h2 {
+  font-size: var(--text-lead);
+}
+
+.car-card-aside {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+  margin-top: auto;
+  padding: var(--space-3);
+  border-top: var(--line-width) solid var(--rule);
+}
+
+.specs {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  color: var(--muted);
+}
+
+.specs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.price {
+  font-weight: 600;
+}
+
+.price-day {
+  font-size: var(--text-lead);
+  font-weight: 600;
+  color: var(--text);
+}

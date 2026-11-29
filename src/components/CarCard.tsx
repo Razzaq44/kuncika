@@ -15,10 +15,21 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
   const dailyPrice = priceOf(1, car.daily_rate, car.driver_daily_fee, rental).total
   const withDriver = rental === 'with_driver'
   return (
-    <li className="car-card">
+    <li className="car-card" data-photo={car.thumbnail_url ? 'yes' : 'no'}>
       <Link className="car-card-link" to={`/cars/${car.slug}${search}`}>
         <div className="car-photo">
-          {car.thumbnail_url ? <img className="photo" src={car.thumbnail_url} alt="" width="640" height="480" loading="lazy" /> : <div className="photo-empty">{t('common.noPhoto')}</div>}
+          {car.thumbnail_url ? (
+            <img className="photo" src={car.thumbnail_url} alt="" width="640" height="480" loading="lazy" />
+          ) : (
+            <div className="photo-empty">
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <circle cx="9" cy="10" r="1.5" />
+                <path d="m21 16-5-5-8 8" />
+              </svg>
+              <span>{t('common.noPhoto')}</span>
+            </div>
+          )}
         </div>
         <div className="car-card-body">
           <h2>{title}</h2>

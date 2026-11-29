@@ -1,0 +1,230 @@
+.shell-header {
+  border-bottom: var(--line-width) solid var(--rule);
+  background: var(--surface);
+}
+
+.shell-bar {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  font-size: var(--text-lead);
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.nav-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.nav a .icon {
+  margin-right: var(--space-2);
+}
+
+.nav a,
+.nav button {
+  min-height: var(--control-height);
+  padding: var(--space-2) var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  color: var(--text);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  font: inherit;
+  cursor: pointer;
+}
+
+.nav a:hover,
+.nav button:hover {
+  background: var(--neutral-tint);
+}
+
+.nav a[aria-current='page'] {
+  font-weight: 600;
+  background: var(--neutral-tint);
+}
+
+.page {
+  flex: 1 0 auto;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3) var(--space-7);
+}
+
+@media (min-width: 768px) {
+  .shell-bar,
+  .page {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
+
+@media (min-width: 1280px) {
+  .shell-bar,
+  .page {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+}
+
+.stack > * + * {
+  margin-top: var(--space-4);
+}
+
+.stack-large > * + * {
+  margin-top: var(--space-6);
+}
+
+.stack-small > * + * {
+  margin-top: var(--space-2);
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.measure {
+  max-width: var(--measure);
+}
+
+.footer {
+  margin-top: var(--space-7);
+  background: var(--ink);
+  color: var(--on-ink);
+}
+
+.footer-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-3);
+}
+
+@media (min-width: 768px) {
+  .footer-inner {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+  }
+}
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: var(--on-ink);
+  text-underline-offset: 4px;
+}
+
+.footer button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--on-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.tabbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    flex: 0 0 auto;
+  }
+
+  .nav .nav-group:first-child,
+  .nav .nav-group a {
+    display: none;
+  }
+
+  .tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: var(--line-width) solid var(--rule);
+  }
+
+  .tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-badge);
+    text-decoration: none;
+    border-top: var(--focus-width) solid transparent;
+  }
+
+  .tab .icon {
+    margin: 0;
+  }
+
+  .tab[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    border-top-color: currentColor;
+  }
+
+  .footer[data-tabs] .footer-inner {
+    padding-bottom: calc(var(--space-5) + var(--control-height) + var(--space-4) + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: calc(var(--control-height) + var(--space-3) * 2 + var(--line-width));
+  }
+
+  .shell-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}

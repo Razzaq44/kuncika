@@ -1,0 +1,110 @@
+.btn {
+  min-height: var(--control-height);
+  min-width: var(--control-height);
+  padding: var(--space-2) var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity var(--fade);
+}
+
+.btn:hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--text);
+}
+
+.btn:active:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  color: var(--muted);
+  border-style: dashed;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--cta);
+  border-color: var(--cta-border);
+  color: var(--on-cta);
+}
+
+.btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
+  border-color: var(--cta-border);
+  color: var(--on-cta);
+  opacity: 0.92;
+}
+
+.btn-primary:disabled,
+.btn-primary[aria-disabled='true'] {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.btn-danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.spinner-text {
+  color: var(--muted);
+}
+
+.btn-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.btn[aria-busy='true'] {
+  position: relative;
+  cursor: progress;
+}
+
+.btn[aria-busy='true'] .btn-label {
+  visibility: hidden;
+}
+
+.btn-spinner {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 20px;
+  height: 20px;
+  border: var(--focus-width) solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-spinner {
+    border-style: dotted;
+  }
+}
+
+.btn-plain {
+  background: none;
+  border-color: transparent;
+}
+
+.btn-plain:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--neutral-tint);
+  border-color: transparent;
+}

@@ -5,6 +5,7 @@ import { translate } from '../src/i18n/translate'
 import { parseCatalog } from '../src/lib/catalog'
 import { siteName } from '../src/lib/site'
 import { loadCatalogSummary } from '../src/lib/catalogSummary'
+import { cached } from '../src/lib/ttlCache'
 import { toSearchParams } from '../src/lib/serverData'
 import { CatalogPage } from '../src/views/CatalogPage'
 
@@ -23,6 +24,6 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function Page({ searchParams }: Props) {
   const params = toSearchParams(await searchParams)
   const { query } = parseCatalog(params)
-  const [initial, summary, storefront] = await Promise.all([listCars(query).catch(() => undefined), loadCatalogSummary(query), getStorefront().catch(() => undefined)])
+  const [initial, summary, storefront] = await Promise.all([listCars(query).catch(() => undefined), loadCatalogSummary(query), cached('storefront', 60_000, () => getStorefront()).catch(() => undefined)])
   return <CatalogPage key={params.toString()} initial={initial} summary={summary} banner={storefront?.data.banner} />
 }

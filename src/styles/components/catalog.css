@@ -1,0 +1,123 @@
+.band {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.band-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.band-title .arrow {
+  font-weight: 400;
+}
+
+.band-top {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .band-top {
+    grid-template-columns: 1.1fr 1fr;
+    gap: var(--space-5);
+  }
+}
+
+.tiles {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+.tile {
+  display: flex;
+  gap: var(--space-3);
+  align-items: stretch;
+  min-height: var(--control-height);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  text-decoration: none;
+  transition: box-shadow var(--fade);
+}
+
+.tile:hover {
+  box-shadow: var(--shadow-2);
+}
+
+.tile-photo {
+  flex: none;
+  width: 120px;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--wash);
+  color: var(--muted);
+  text-align: center;
+}
+
+.tile-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-3) var(--space-3) 0;
+}
+
+.tile-label {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.tile-name {
+  font-weight: 600;
+}
+
+.tile-price {
+  color: var(--muted);
+}
+
+.band-lead {
+  max-width: var(--measure);
+}
+
+.band-fact {
+  font-weight: 600;
+}
+
+.search-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-1);
+}
+
+.search-card .filters {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .search-card .filters {
+    grid-template-columns: 1fr 1fr 1fr auto;
+  }
+
+  .search-card .filters .btn {
+    margin-top: calc(var(--space-4) + var(--space-1));
+  }
+}

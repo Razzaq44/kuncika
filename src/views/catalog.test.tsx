@@ -18,7 +18,8 @@ describe('the catalog', () => {
     expect(screen.getByText('Rp 350.000 / day')).toBeInTheDocument()
     expect(screen.getByText('2 cars')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Honda Brio 2023/ })).toHaveAttribute('href', '/cars/honda-brio-2023')
-    expect(screen.getByText('No photo yet')).toBeInTheDocument()
+    expect(screen.getAllByText('No photo yet')).toHaveLength(1)
+    expect(document.querySelectorAll('.car-photo')).toHaveLength(2)
     expect(document.querySelector('img[src="https://img.example/agya.jpg"]')).toHaveAttribute('alt', '')
   })
 
@@ -88,16 +89,16 @@ describe('the catalog', () => {
     mockApi({ 'GET /cars': list([car()]) })
     renderApp(<CatalogPage />)
     await screen.findByText('Honda Brio 2023')
-    expect(screen.getByRole('button', { name: /^(Show|Hide) filters$/ })).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.getByRole('button', { name: /^(Show|Hide) filters( \(\d+\))?$/ })).toHaveAttribute('aria-expanded', 'false')
     expect(document.getElementById('filter-body')).toHaveAttribute('data-open', 'false')
   })
 
   it('opens the filters when one is set in the address and sends it to the API', async () => {
     const calls = mockApi({ 'GET /cars': list([car()]) })
-    renderApp(<CatalogPage />, { route: '/?category=suv&transmission=manual&seats_min=7&price_max=900000&sort=price_asc' })
+    renderApp(<CatalogPage />, { route: '/?category=suv&transmission=manual&seats_min=7&price_min=300000&price_max=900000&sort=price_asc' })
     await screen.findByText('Honda Brio 2023')
-    expect(screen.getByRole('button', { name: /^(Show|Hide) filters$/ })).toHaveAttribute('aria-expanded', 'true')
-    for (const part of ['category=suv', 'transmission=manual', 'seats_min=7', 'price_max=900000', 'sort=price_asc']) expect(calls[0].search).toContain(part)
+    expect(screen.getByRole('button', { name: /^(Show|Hide) filters( \(\d+\))?$/ })).toHaveAttribute('aria-expanded', 'true')
+    for (const part of ['category=suv', 'transmission=manual', 'seats_min=7', 'price_min=300000', 'price_max=900000', 'sort=price_asc']) expect(calls[0].search).toContain(part)
     expect(screen.getByRole('button', { name: 'SUV' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getByLabelText('Seats, at least')).toHaveValue(7)
   })
@@ -106,11 +107,17 @@ describe('the catalog', () => {
     mockApi({ 'GET /cars': list([car()]) })
     renderApp(<CatalogPage />)
     await screen.findByText('Honda Brio 2023')
-    await userEvent.click(screen.getByRole('button', { name: /^(Show|Hide) filters$/ }))
-    expect(screen.getByRole('button', { name: /^(Show|Hide) filters$/ })).toHaveAttribute('aria-expanded', 'true')
+    await userEvent.click(screen.getByRole('button', { name: /^(Show|Hide) filters( \(\d+\))?$/ }))
+    expect(screen.getByRole('button', { name: /^(Show|Hide) filters( \(\d+\))?$/ })).toHaveAttribute('aria-expanded', 'true')
     expect(document.getElementById('filter-body')).toHaveAttribute('data-open', 'true')
-    await userEvent.click(screen.getByRole('button', { name: /^(Show|Hide) filters$/ }))
+    await userEvent.click(screen.getByRole('button', { name: /^(Show|Hide) filters( \(\d+\))?$/ }))
     expect(document.getElementById('filter-body')).toHaveAttribute('data-open', 'false')
+  })
+
+  it('shows how many panel filters are active on the toggle', async () => {
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />, { route: '/?category=suv&transmission=manual&seats_min=7&sort=price_asc' })
+    expect(await screen.findByRole('button', { name: 'Hide filters (3)' })).toBeInTheDocument()
   })
 
   it('applies the filters together with the dates from either form', async () => {
@@ -118,8 +125,15 @@ describe('the catalog', () => {
     renderApp(<CatalogPage />)
     await screen.findByText('Honda Brio 2023')
     await userEvent.selectOptions(screen.getByLabelText('Transmission'), 'manual')
-    await userEvent.click(screen.getByRole('button', { name: 'Apply filters' }))
     await waitFor(() => expect(calls.at(-1)?.search).toContain('transmission=manual'))
+  })
+
+  it('applies the order as soon as it is chosen', async () => {
+    const calls = mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    await userEvent.selectOptions(screen.getByLabelText('Order by'), 'price_asc')
+    await waitFor(() => expect(calls.at(-1)?.search).toContain('sort=price_asc'))
   })
 
   describe('with the summary the server loads', () => {
@@ -332,7 +346,7 @@ describe('the catalog', () => {
     const calls = mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 30, page: new URL(request.url).searchParams.get('page') === '2' ? 2 : 1 })), { status: 200 }) })
     renderApp(<CatalogPage />)
     await screen.findByText('Page 1 of 3')
-    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Previous page' })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
     await screen.findByText('Page 2 of 3')
     expect(calls.at(-1)?.search).toContain('page=2')
@@ -372,5 +386,36 @@ describe('the catalog', () => {
     expect(await screen.findByText('5 cars')).toBeInTheDocument()
     expect(screen.queryByText(/from Rp/)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Lowest daily rate/ })).toHaveTextContent('Rp 450.000 / day, driver included')
+  })
+
+  it('says which cars are on the page when the results run to several pages, beside the type chips', async () => {
+    mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 30, page: new URL(request.url).searchParams.get('page') === '2' ? 2 : 1 })), { status: 200 }) })
+    renderApp(<CatalogPage />)
+    expect(await screen.findByText('1–10 of 30 cars')).toBeInTheDocument()
+    expect(screen.getByText('1–10 of 30 cars').closest('.results-head')).toContainElement(screen.getByRole('group', { name: 'Type of car' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
+    expect(await screen.findByText('11–20 of 30 cars')).toBeInTheDocument()
+  })
+
+  it('offers numbered pages and jumps to the one clicked', async () => {
+    const calls = mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 100, page: Number(new URL(request.url).searchParams.get('page') ?? 1) })), { status: 200 }) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('1–10 of 100 cars')
+    const pager = within(screen.getByRole('navigation', { name: 'Pages' }))
+    expect([...pager.getByRole('list').querySelectorAll('li')].map((item) => item.textContent)).toEqual(['1', '2', '3', '4', '5', '…', '10'])
+    await userEvent.click(pager.getByRole('button', { name: 'Page 3' }))
+    await screen.findByText('21–30 of 100 cars')
+    expect(calls.at(-1)?.search).toContain('page=3')
+    expect(within(screen.getByRole('navigation', { name: 'Pages' })).getByRole('button', { name: 'Page 3' })).toHaveAttribute('aria-current', 'page')
+  })
+
+  it('lets the visitor choose how many cars to show and starts again from the first page', async () => {
+    const calls = mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 100, page: Number(new URL(request.url).searchParams.get('page') ?? 1), per_page: Number(new URL(request.url).searchParams.get('per_page') ?? 12) })), { status: 200 }) })
+    renderApp(<CatalogPage />, { route: '/?page=3' })
+    await screen.findByText('25–36 of 100 cars')
+    await userEvent.selectOptions(screen.getByLabelText('Per page'), '48')
+    await screen.findByText('1–48 of 100 cars')
+    expect(calls.at(-1)?.search).toContain('per_page=48')
+    expect(calls.at(-1)?.search).toContain('page=1')
   })
 })

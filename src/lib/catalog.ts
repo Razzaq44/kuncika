@@ -4,6 +4,7 @@ import { categoryLabel, transmissionLabel } from './labels'
 import type { RentalType } from './rental'
 
 export const perPage = 12
+export const pageSizes = [12, 24, 48, 96]
 export const categories = Object.keys(categoryLabel)
 export const transmissions = Object.keys(transmissionLabel)
 export const sorts = ['newest', 'price_asc', 'price_desc']
@@ -26,6 +27,9 @@ export function parseCatalog(params: Reader) {
   const sort = sorts.includes(params.get('sort') ?? '') ? params.get('sort')! : 'newest'
   const seatsMin = positive(params.get('seats_min'))
   const priceMax = positive(params.get('price_max'))
+  const priceMin = positive(params.get('price_min'))
+  const sizeParam = Number(params.get('per_page'))
+  const pageSize = pageSizes.includes(sizeParam) ? sizeParam : perPage
   const rental: RentalType = params.get('rental') === 'with_driver' ? 'with_driver' : 'self_drive'
   const query: CarQuery = {
     ...(hasDates ? { from, to } : {}),
@@ -33,9 +37,10 @@ export function parseCatalog(params: Reader) {
     ...(transmission ? { transmission: transmission as CarQuery['transmission'] } : {}),
     ...(seatsMin ? { seats_min: seatsMin } : {}),
     ...(priceMax ? { price_max: priceMax } : {}),
+    ...(priceMin ? { price_min: priceMin } : {}),
     sort: sort as CarQuery['sort'],
     page,
-    per_page: perPage,
+    per_page: pageSize,
   }
-  return { from, to, hasDates, days, page, category, transmission, sort, seatsMin, priceMax, rental, query }
+  return { from, to, hasDates, days, page, category, transmission, sort, seatsMin, priceMax, priceMin, rental, pageSize, query }
 }

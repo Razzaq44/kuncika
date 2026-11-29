@@ -29,7 +29,7 @@ export function useSearchParams(): [URLSearchParams, (next: URLSearchParams) => 
   const set = useCallback(
     (next: URLSearchParams) => {
       const query = next.toString()
-      router.push(query ? `${pathname}?${query}` : pathname)
+      router.push(query ? `${pathname}?${query}` : pathname, { scroll: false })
     },
     [pathname, router],
   )

@@ -1,0 +1,20 @@
+.faq {
+  border-top: var(--line-width) solid var(--rule);
+}
+
+.faq details {
+  border-bottom: var(--line-width) solid var(--rule);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: var(--space-2) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq details p {
+  padding-bottom: var(--space-3);
+}

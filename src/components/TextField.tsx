@@ -74,13 +74,15 @@ export function SelectField({ label, name, value, options, onChange, onBlur }: S
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
-      <select id={id} name={name} className="select" value={value} onChange={(event) => onChange(event.target.value)} onBlur={onBlur}>
-        {options.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <div className="select-wrap">
+        <select id={id} name={name} className="select" value={value} onChange={(event) => onChange(event.target.value)} onBlur={onBlur}>
+          {options.map((option) => (
+            <option key={option.value} value={option.value}>
+              {option.label}
+            </option>
+          ))}
+        </select>
+      </div>
     </div>
   )
 }

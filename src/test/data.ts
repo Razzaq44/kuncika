@@ -15,7 +15,7 @@ export function carDetail(overrides: Partial<Schemas['CarDetail']> = {}): Schema
 }
 
 export function list<T>(data: T[], meta: Partial<Schemas['Meta']> = {}) {
-  return { data, meta: { page: 1, per_page: 12, total: data.length, ...meta } }
+  return { data, meta: { page: 1, per_page: 10, total: data.length, ...meta } }
 }
 
 export function booking(overrides: Partial<Schemas['BookingDetail']> = {}): Schemas['BookingDetail'] {

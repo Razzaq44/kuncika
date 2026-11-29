@@ -1,0 +1,241 @@
+.detail {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .detail {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .detail-aside {
+    position: sticky;
+    top: var(--space-3);
+  }
+
+  .detail-aside .panel {
+    box-shadow: var(--shadow-2);
+  }
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+}
+
+.gallery-main {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-box);
+  background: var(--surface);
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.thumb {
+  padding: 0;
+  width: var(--control-height);
+  min-width: var(--control-height);
+  height: var(--control-height);
+  overflow: hidden;
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.thumb[aria-pressed='true'] {
+  outline: var(--focus-width) solid var(--text);
+  outline-offset: 0;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.panel {
+  padding: var(--space-4);
+  background: var(--surface);
+  border: var(--line-width) solid var(--rule);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-1);
+}
+
+.sum {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.sum-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.sum-total {
+  padding-top: var(--space-2);
+  border-top: var(--line-width) solid var(--rule);
+  font-weight: 600;
+}
+
+.booking-list {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.booking-row {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: var(--line-width) solid var(--rule);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-1);
+}
+
+.booking-row .row {
+  justify-content: space-between;
+}
+
+.slip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+
+.slip .mono {
+  font-weight: 600;
+}
+
+.facts {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .facts {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+}
+
+.step + .step::before {
+  content: '';
+  flex: none;
+  width: var(--space-4);
+  border-top: var(--line-width) solid var(--line);
+}
+
+.step[data-state='current'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.step-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.step[data-state='current'] .step-mark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.step[data-state='done'] .step-mark {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.book-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.book-total {
+  display: grid;
+}
+
+.book-amount {
+  font-size: var(--text-lead);
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .book-bar {
+    position: sticky;
+    bottom: 0;
+    padding-top: var(--space-3);
+    background: var(--surface);
+    border-top: var(--line-width) solid var(--rule);
+  }
+}
+
+@media (max-width: 479px) {
+  .step:not([data-state='current']) .step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

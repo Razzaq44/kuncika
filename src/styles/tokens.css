@@ -27,21 +27,21 @@
 
   --fade: 150ms;
 
-  --bg: #f2f6fc;
-  --wash: #f2f6fc;
+  --bg: #eef6fd;
+  --wash: #eef6fd;
   --surface: #ffffff;
-  --text: #1b2a41;
-  --muted: #46536a;
-  --line: #7388a3;
-  --rule: #dce4ef;
-  --cta: #0868cc;
+  --text: #162631;
+  --muted: #425460;
+  --line: #808d96;
+  --rule: #dce6ee;
+  --cta: #0275ac;
   --on-cta: #ffffff;
-  --cta-border: #064f9e;
-  --ink: #12213f;
-  --on-ink: #f2f6fc;
-  --success: #05603a;
-  --warning: #7a4204;
-  --danger: #9b2316;
+  --cta-border: #025884;
+  --ink: #00243a;
+  --on-ink: #eef6fd;
+  --success: #016035;
+  --warning: #6c4701;
+  --danger: #892a24;
   --focus: var(--text);
 
   --success-tint: color-mix(in srgb, var(--success) 12%, var(--surface));
@@ -49,28 +49,28 @@
   --danger-tint: color-mix(in srgb, var(--danger) 12%, var(--surface));
   --neutral-tint: color-mix(in srgb, var(--muted) 12%, var(--surface));
 
-  --shadow-1: 0 1px 2px rgb(27 42 65 / 0.08), 0 2px 8px rgb(27 42 65 / 0.06);
-  --shadow-2: 0 1px 2px rgb(27 42 65 / 0.1), 0 8px 24px rgb(27 42 65 / 0.12);
+  --shadow-1: 0 1px 2px rgb(22 38 49 / 0.08), 0 2px 8px rgb(22 38 49 / 0.06);
+  --shadow-2: 0 1px 2px rgb(22 38 49 / 0.1), 0 8px 24px rgb(22 38 49 / 0.12);
 
   color-scheme: light;
 }
 
 :root[data-theme='dark'] {
-  --bg: #0d1424;
-  --wash: #0d1424;
-  --surface: #141d31;
-  --text: #e6ecf7;
-  --muted: #a8b5cb;
-  --line: #7b8ca8;
-  --rule: #27344d;
-  --cta: #4ba3f5;
-  --on-cta: #0a1020;
-  --cta-border: #9ccbfa;
-  --ink: #070c18;
-  --on-ink: #e6ecf7;
-  --success: #4ade9a;
-  --warning: #f2b056;
-  --danger: #ff8f80;
+  --bg: #0b1014;
+  --wash: #0b1014;
+  --surface: #13191d;
+  --text: #e5ecf1;
+  --muted: #acb9c3;
+  --line: #5c6871;
+  --rule: #223039;
+  --cta: #00a6f2;
+  --on-cta: #090e12;
+  --cta-border: #81c8f9;
+  --ink: #02080e;
+  --on-ink: #e5ecf1;
+  --success: #72d699;
+  --warning: #e7b369;
+  --danger: #ffa194;
 
   --shadow-1: 0 1px 2px rgb(3 7 18 / 0.4), 0 2px 8px rgb(3 7 18 / 0.3);
   --shadow-2: 0 1px 2px rgb(3 7 18 / 0.5), 0 8px 24px rgb(3 7 18 / 0.5);

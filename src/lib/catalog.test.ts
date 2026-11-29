@@ -51,3 +51,10 @@ describe('toSearchParams', () => {
     expect(params.toString()).toBe('a=1&b=3')
   })
 })
+
+describe('parseCatalog page size', () => {
+  it('accepts 12, 24, 48 and 96 and falls back to 12 for anything else', () => {
+    for (const size of [12, 24, 48, 96]) expect(parseCatalog(new URLSearchParams(`per_page=${size}`)).query.per_page).toBe(size)
+    for (const size of ['10', '7', '1000', 'x', '']) expect(parseCatalog(new URLSearchParams(`per_page=${size}`)).query.per_page).toBe(12)
+  })
+})

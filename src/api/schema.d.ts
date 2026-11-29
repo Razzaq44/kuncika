@@ -22,6 +22,7 @@ export interface paths {
                     transmission?: components["schemas"]["Transmission"];
                     seats_min?: number;
                     price_max?: number;
+                    price_min?: number;
                     /** @description Must be sent together with `to`. */
                     from?: string;
                     to?: string;

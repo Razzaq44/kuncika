@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { Button } from './Button'
 import { ConfirmDialog } from './ConfirmDialog'
 import { HoldClock, formatCountdown } from './HoldClock'
-import { Pager } from './Pager'
+import { Pager, pageItems } from './Pager'
 import { LoadingState } from './States'
 import { StatusLabel, statusText } from './StatusLabel'
 
@@ -131,17 +131,24 @@ describe('Pager', () => {
     expect(container).toBeEmptyDOMElement()
   })
 
-  it('shows where the customer is and disables Previous on the first page', () => {
+  it('shows where the customer is and leaves Previous out on the first page', () => {
     render(<Pager page={1} perPage={10} total={25} onPage={() => undefined} />)
     expect(screen.getByText('Page 1 of 3')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Previous page' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Previous page' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Next page' })).toBeEnabled()
   })
 
-  it('disables Next on the last page', () => {
+  it('leaves Next out on the last page', () => {
     render(<Pager page={3} perPage={10} total={25} onPage={() => undefined} />)
-    expect(screen.getByRole('button', { name: 'Next page' })).toBeDisabled()
+    expect(screen.queryByRole('button', { name: 'Next page' })).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Previous page' })).toBeEnabled()
+  })
+
+  it('never lists a thousand pages: first, last, the current one and its neighbours', () => {
+    expect(pageItems(1, 1000)).toEqual([1, 2, 3, 4, 5, 'gap', 1000])
+    expect(pageItems(500, 1000)).toEqual([1, 'gap', 499, 500, 501, 'gap', 1000])
+    expect(pageItems(1000, 1000)).toEqual([1, 'gap', 996, 997, 998, 999, 1000])
+    expect(pageItems(3, 6)).toEqual([1, 2, 3, 4, 5, 6])
   })
 
   it('asks for the neighbouring page', async () => {
@@ -226,11 +233,10 @@ describe('StatusLabel icons', () => {
   })
 })
 
-describe('Pager disabled buttons', () => {
-  it('point at the page counter that explains why they are disabled', () => {
+describe('Pager buttons', () => {
+  it('point at the page counter that says where the customer is', () => {
     render(<Pager page={1} perPage={10} total={25} onPage={() => undefined} />)
-    const previous = screen.getByRole('button', { name: 'Previous page' })
-    expect(previous).toBeDisabled()
-    expect(document.getElementById(previous.getAttribute('aria-describedby') ?? '')).toHaveTextContent('Page 1 of 3')
+    const next = screen.getByRole('button', { name: 'Next page' })
+    expect(document.getElementById(next.getAttribute('aria-describedby') ?? '')).toHaveTextContent('Page 1 of 3')
   })
 })
