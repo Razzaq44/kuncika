@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react'
 import type { ApiError } from '../api/errors'
+import { useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 
 export function LoadingState({ label, shape = 'detail' }: { label: string; shape?: 'list' | 'detail' }) {
   const rows = shape === 'list' ? 3 : 1
@@ -24,13 +26,15 @@ export function LoadingState({ label, shape = 'detail' }: { label: string; shape
 }
 
 export function ErrorState({ title, error, onRetry }: { title: string; error: ApiError; onRetry?: () => void }) {
+  const t = useT()
+  const errorText = useErrorText()
   return (
     <div className="state" role="alert">
       <h2>{title}</h2>
-      <p>{error.message}</p>
+      <p>{errorText(error)}</p>
       {onRetry && (
         <button type="button" className="btn" onClick={onRetry}>
-          Try again
+          {t('common.tryAgain')}
         </button>
       )}
     </div>

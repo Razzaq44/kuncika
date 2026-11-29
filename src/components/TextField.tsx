@@ -1,6 +1,7 @@
 'use client'
 
 import { useId, type HTMLInputTypeAttribute } from 'react'
+import { useT } from '../i18n/I18nContext'
 
 type Props = {
   label: string
@@ -20,6 +21,7 @@ type Props = {
 
 export function TextField({ label, name, value, error, hint, optional, type = 'text', autoComplete, inputMode, min, max, onChange, onBlur }: Props) {
   const id = useId()
+  const t = useT()
   const hintId = `${id}-hint`
   const errorId = `${id}-error`
   const described = [hint ? hintId : '', error ? errorId : ''].filter(Boolean).join(' ') || undefined
@@ -27,7 +29,7 @@ export function TextField({ label, name, value, error, hint, optional, type = 't
     <div className="field">
       <label htmlFor={id}>
         {label}
-        {optional && <span className="muted"> (optional)</span>}
+        {optional && <span className="muted"> {t('common.optional')}</span>}
       </label>
       <input
         id={id}

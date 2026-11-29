@@ -1,6 +1,8 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Rich } from '../i18n/Rich'
+import { useT } from '../i18n/I18nContext'
 import { formatClock } from '../lib/dates'
 
 function remaining(until: string, now: number): number {
@@ -16,6 +18,7 @@ export function HoldClock({ until, onExpire }: { until: string; onExpire: () => 
   const [now, setNow] = useState(() => Date.now())
   const fired = useRef(false)
   const left = remaining(until, now)
+  const t = useT()
 
   useEffect(() => {
     const timer = setInterval(() => setNow(Date.now()), 1000)
@@ -31,11 +34,11 @@ export function HoldClock({ until, onExpire }: { until: string; onExpire: () => 
 
   return (
     <p>
-      Held for you until <strong>{formatClock(until)}</strong>
+      <Rich text={t('hold.until', { time: formatClock(until) })} />
       {left > 0 && (
         <>
           {' '}
-          · <span role="timer">{formatCountdown(left)} left</span>
+          · <span role="timer">{t('hold.left', { countdown: formatCountdown(left) })}</span>
         </>
       )}
     </p>

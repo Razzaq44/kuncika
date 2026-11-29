@@ -1,9 +1,13 @@
 'use client'
 
 import { useEffect, useRef, type ReactNode } from 'react'
-import { Link, useLocation, useNavigate } from '~nav'
+import { Link, useLocation } from '~nav'
 import { useAuth } from '../auth/AuthContext'
+import { useT } from '../i18n/I18nContext'
 import { useBrand } from '../lib/BrandContext'
+import { LanguageSwitch } from './LanguageSwitch'
+import { TabBar, showsTabBar } from './TabBar'
+import { ThemeToggle } from './ThemeToggle'
 
 function NavItem({ to, end, children }: { to: string; end?: boolean; children: ReactNode }) {
   const { pathname } = useLocation()
@@ -17,9 +21,9 @@ function NavItem({ to, end, children }: { to: string; end?: boolean; children: R
 
 export function Layout({ children }: { children: ReactNode }) {
   const brandName = useBrand()
-  const { user, restoring, logout } = useAuth()
+  const { user, restoring } = useAuth()
   const location = useLocation()
-  const navigate = useNavigate()
+  const t = useT()
   const first = useRef(true)
 
   useEffect(() => {
@@ -37,49 +41,58 @@ export function Layout({ children }: { children: ReactNode }) {
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to the content
+        {t('nav.skip')}
       </a>
       <header className="shell-header">
         <div className="shell-bar">
           <Link className="brand" to="/">
             {brandName}
           </Link>
-          <nav className="nav" aria-label="Main">
-            <NavItem to="/" end>
-              Cars
-            </NavItem>
-            {user && (
-              <>
-                <NavItem to="/bookings">My bookings</NavItem>
-                <NavItem to="/account">Account</NavItem>
-                <button
-                  type="button"
-                  onClick={async () => {
-                    await logout()
-                    navigate('/')
-                  }}
-                >
-                  Sign out
-                </button>
-              </>
-            )}
-            {!user && !restoring && (
-              <>
-                <NavItem to="/login">Sign in</NavItem>
-                <NavItem to="/register">Create account</NavItem>
-              </>
-            )}
+          <nav className="nav" aria-label={t('nav.main')}>
+            <div className="nav-group">
+              <NavItem to="/" end>
+                {t('nav.cars')}
+              </NavItem>
+              {user && <NavItem to="/bookings">{t('nav.bookings')}</NavItem>}
+              <NavItem to="/help">{t('nav.help')}</NavItem>
+            </div>
+            <div className="nav-group">
+              <LanguageSwitch short />
+              <ThemeToggle />
+              {user && (
+                <NavItem to="/account">
+                  <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <circle cx="12" cy="7" r="3" />
+                    <path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2" />
+                  </svg>
+                  <span className="nav-label">{t('nav.account')}</span>
+                </NavItem>
+              )}
+              {!user && !restoring && (
+                <>
+                  <NavItem to="/login">{t('nav.signIn')}</NavItem>
+                  <NavItem to="/register">{t('nav.createAccount')}</NavItem>
+                </>
+              )}
+            </div>
           </nav>
         </div>
       </header>
       <main id="main" className="page">
         {children}
       </main>
-      <footer className="footer">
+      <footer className="footer" data-tabs={showsTabBar(location.pathname) || undefined}>
         <div className="footer-inner">
-          <p>Prices are in Indonesian rupiah. Times are in WIB (Western Indonesia Time).</p>
+          <p>{t('footer.note')}</p>
+          <p>
+            <Link to="/help">{t('footer.help')}</Link>
+          </p>
+          <p>
+            <LanguageSwitch />
+          </p>
         </div>
       </footer>
+      <TabBar />
     </>
   )
 }

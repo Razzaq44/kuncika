@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Route } from 'react-router-dom'
 import { addDays, today } from '../lib/dates'
@@ -254,5 +254,22 @@ describe('the car page', () => {
       await screen.findByRole('heading', { level: 1 })
       expect(screen.getByText('No photo yet')).toBeInTheDocument()
     })
+  })
+
+  it('starts with a driver when the visitor chose one in the search', async () => {
+    show({}, `${route}&rental=with_driver`)
+    await screen.findByRole('heading', { level: 1 })
+    expect(screen.getByRole('radio', { name: /With a driver/ })).toBeChecked()
+    expect(screen.getByLabelText('Price')).toHaveTextContent('TotalRp 1.500.000')
+  })
+
+  it('shows the first step of the booking and keeps the total next to the booking button', async () => {
+    show()
+    await screen.findByRole('heading', { level: 1 })
+    const steps = screen.getByRole('list', { name: 'Booking steps' })
+    expect(within(steps).getByText('Choose a car').closest('li')).toHaveAttribute('aria-current', 'step')
+    const bar = document.querySelector('.book-bar') as HTMLElement
+    expect(within(bar).getByText('Rp 1.050.000')).toBeInTheDocument()
+    expect(within(bar).getByRole('link', { name: 'Sign in to book' })).toBeInTheDocument()
   })
 })

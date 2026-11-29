@@ -1,6 +1,7 @@
 import type { CarQuery } from '../api/queries'
 import { daysBetween, validateRange } from './dates'
 import { categoryLabel, transmissionLabel } from './labels'
+import type { RentalType } from './rental'
 
 export const perPage = 12
 export const categories = Object.keys(categoryLabel)
@@ -25,6 +26,7 @@ export function parseCatalog(params: Reader) {
   const sort = sorts.includes(params.get('sort') ?? '') ? params.get('sort')! : 'newest'
   const seatsMin = positive(params.get('seats_min'))
   const priceMax = positive(params.get('price_max'))
+  const rental: RentalType = params.get('rental') === 'with_driver' ? 'with_driver' : 'self_drive'
   const query: CarQuery = {
     ...(hasDates ? { from, to } : {}),
     ...(category ? { category: category as CarQuery['category'] } : {}),
@@ -35,5 +37,5 @@ export function parseCatalog(params: Reader) {
     page,
     per_page: perPage,
   }
-  return { from, to, hasDates, days, page, category, transmission, sort, seatsMin, priceMax, query }
+  return { from, to, hasDates, days, page, category, transmission, sort, seatsMin, priceMax, rental, query }
 }

@@ -203,15 +203,69 @@ describe('the catalog', () => {
     await waitFor(() => expect(calls.at(-1)?.search).not.toContain('category='))
   })
 
-  it('explains how booking works and why to book, without numbers it cannot back up', async () => {
-    mockApi({ 'GET /cars': list([car()]) })
-    renderApp(<CatalogPage />)
-    await screen.findByText('Honda Brio 2023')
-    expect(screen.getByRole('heading', { name: 'How it works' })).toBeInTheDocument()
-    expect(screen.getAllByRole('listitem').some((item) => item.textContent?.includes('Choose your dates'))).toBe(true)
-    expect(screen.getByRole('heading', { name: 'Why book here' })).toBeInTheDocument()
-    expect(screen.getByText('The return day is not charged.', { exact: false })).toBeInTheDocument()
-    expect(screen.queryByText(/\d+ minutes/)).not.toBeInTheDocument()
+  describe('the section before you book', () => {
+    const cheapest = car({ id: 'c9', slug: 'toyota-agya-2023', brand: 'Toyota', model: 'Agya', daily_rate: 300000 })
+    const summary = { total: 1, fromPrice: 300000, categoryCounts: {}, cheapest }
+
+    it('prices the cheapest car for the chosen dates as the sum it is', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage summary={summary} />, { route: `/?from=${start}&to=${end}` })
+      await screen.findByText('Honda Brio 2023')
+      const price = within(screen.getByLabelText('Price'))
+      expect(price.getByText('3 days × Rp 300.000')).toBeInTheDocument()
+      expect(price.getByText('Rp 900.000', { selector: '.sum-total span:last-child' })).toBeInTheDocument()
+      expect(screen.getByText('Your dates: Toyota Agya 2023, 3 days')).toBeInTheDocument()
+      expect(screen.getByText('The return day is not charged.')).toBeInTheDocument()
+    })
+
+    it('uses the length of the chosen rental, not the example length', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage summary={summary} />, { route: `/?from=${start}&to=${addDays(start, 5)}` })
+      await screen.findByText('Honda Brio 2023')
+      const price = within(screen.getByLabelText('Price'))
+      expect(price.getByText('5 days × Rp 300.000')).toBeInTheDocument()
+      expect(price.getByText('Rp 1.500.000', { selector: '.sum-total span:last-child' })).toBeInTheDocument()
+    })
+
+    it('labels the price as an example when no dates are chosen', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage summary={summary} />)
+      await screen.findByText('Honda Brio 2023')
+      expect(screen.getByText('Example: Toyota Agya 2023, 3 days')).toBeInTheDocument()
+      expect(within(screen.getByLabelText('Price')).getByText('3 days × Rp 300.000')).toBeInTheDocument()
+    })
+
+    it('shows no price at all when there is no car to price', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage />)
+      await screen.findByText('Honda Brio 2023')
+      expect(screen.queryByLabelText('Price')).not.toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'Before you book' })).toBeInTheDocument()
+    })
+
+    it('shows what happens after booking with the real status labels', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage />)
+      await screen.findByText('Honda Brio 2023')
+      const path = within(screen.getByRole('list', { name: 'What happens after you book' }))
+      expect(path.getAllByRole('listitem')).toHaveLength(3)
+      for (const label of ['Waiting for payment', 'Confirmed', 'Cancelled']) expect(path.getByText(label)).toBeInTheDocument()
+      expect(path.getByText(/depends on how many days are left before pickup/)).toBeInTheDocument()
+    })
+
+    it('does not print a hold length, because the partner sets it', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage summary={summary} />)
+      await screen.findByText('Honda Brio 2023')
+      expect(screen.queryByText(/\d+ minutes/)).not.toBeInTheDocument()
+    })
+
+    it('no longer shows feature cards with one-word claims', async () => {
+      mockApi({ 'GET /cars': list([car()]) })
+      renderApp(<CatalogPage summary={summary} />)
+      await screen.findByText('Honda Brio 2023')
+      for (const heading of ['Why book here', 'How it works', 'Clear prices', 'Pay online', 'Cancel online']) expect(screen.queryByRole('heading', { name: heading })).not.toBeInTheDocument()
+    })
   })
 
   it('gives each car its specifications with a text label for every icon', async () => {
@@ -290,5 +344,33 @@ describe('the catalog', () => {
     renderApp(<CatalogPage />)
     await screen.findByText('Honda Brio 2023')
     expect(screen.queryByRole('navigation', { name: 'Pages' })).not.toBeInTheDocument()
+  })
+
+  it('prices every car with the driver when the visitor asks for one and passes the choice on to the car page', async () => {
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />, { route: `/?from=${start}&to=${end}&rental=with_driver` })
+    expect(await screen.findByText('Rp 500.000 / day')).toBeInTheDocument()
+    expect(screen.getByText('Driver included')).toBeInTheDocument()
+    expect(screen.getByText('Rp 1.500.000 for 3 days')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Honda Brio/ })).toHaveAttribute('href', `/cars/honda-brio-2023?from=${start}&to=${end}&rental=with_driver`)
+  })
+
+  it('asks for the rental type first and switches the prices when it changes', async () => {
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Rp 350.000 / day')
+    expect(screen.queryByText('Driver included')).not.toBeInTheDocument()
+    await userEvent.selectOptions(screen.getByLabelText('Rental'), 'with_driver')
+    await userEvent.click(screen.getByRole('button', { name: 'Search cars' }))
+    expect(await screen.findByText('Rp 500.000 / day')).toBeInTheDocument()
+  })
+
+  it('does not claim a lowest price for a rental with a driver, and shows the driver price on the highlight', async () => {
+    const cheapest = car({ id: 'c9', slug: 'toyota-agya-2023', brand: 'Toyota', model: 'Agya', daily_rate: 300000 })
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage summary={{ total: 5, fromPrice: 300000, categoryCounts: {}, cheapest }} />, { route: '/?rental=with_driver' })
+    expect(await screen.findByText('5 cars')).toBeInTheDocument()
+    expect(screen.queryByText(/from Rp/)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Lowest daily rate/ })).toHaveTextContent('Rp 450.000 / day, driver included')
   })
 })

@@ -1,85 +1,44 @@
-import type { ReactNode } from 'react'
+import type { CarSummary } from '../api/queries'
+import { useLocale, useT } from '../i18n/I18nContext'
+import { formatDays } from '../lib/dates'
+import { priceOf } from '../lib/rental'
+import { PriceSummary } from './PriceSummary'
+import { StatusLabel } from './StatusLabel'
 
-function Icon({ children }: { children: ReactNode }) {
+const exampleDays = 3
+
+const path = [
+  { status: 'held', text: 'info.held' },
+  { status: 'confirmed', text: 'info.confirmed' },
+  { status: 'cancelled', text: 'info.cancelled' },
+] as const
+
+export function CatalogInfo({ car, days }: { car: CarSummary | null; days: number | null }) {
+  const t = useT()
+  const locale = useLocale()
+  const rentalDays = days ?? exampleDays
   return (
-    <svg className="icon icon-large" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      {children}
-    </svg>
-  )
-}
-
-const reasons = [
-  {
-    title: 'Clear prices',
-    text: 'You see days × the daily rate before you book. The return day is not charged.',
-    icon: <path d="M4 7h16M4 12h16M4 17h10" />,
-  },
-  {
-    title: 'The car is held while you pay',
-    text: 'Once you book, the car is kept for you for a limited time, shown as a clock on your booking.',
-    icon: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 7v5l3 2" />
-      </>
-    ),
-  },
-  {
-    title: 'Pay online',
-    text: 'Pay through Midtrans. Your booking is confirmed as soon as the payment arrives.',
-    icon: (
-      <>
-        <rect x="3" y="6" width="18" height="12" rx="2" />
-        <path d="M3 10h18" />
-      </>
-    ),
-  },
-  {
-    title: 'Cancel online',
-    text: 'Cancel from My bookings. A refund, if one applies, depends on how close the pickup date is.',
-    icon: <path d="M6 6l12 12M18 6L6 18" />,
-  },
-]
-
-const steps = [
-  { title: 'Choose your dates', text: 'Pick a pickup and a return date to see only the cars that are free.' },
-  { title: 'Book a car', text: 'Create an account, verify your email, and book. The car is held for you.' },
-  { title: 'Pay and pick up', text: 'Pay online and keep your booking code. You show it at pickup.' },
-]
-
-export function CatalogInfo() {
-  return (
-    <div className="stack-large">
-      <section className="stack" aria-labelledby="how">
-        <h2 id="how">How it works</h2>
-        <ol className="steps">
-          {steps.map((step, index) => (
-            <li key={step.title} className="step">
-              <span className="step-number" aria-hidden="true">
-                {index + 1}
-              </span>
-              <div className="stack-small">
-                <h3>{step.title}</h3>
-                <p className="muted">{step.text}</p>
-              </div>
+    <section className="stack" aria-labelledby="before-you-book">
+      <h2 id="before-you-book">{t('info.title')}</h2>
+      <div className="preview">
+        {car && (
+          <div className="panel stack-small">
+            <p className="muted">
+              {t('info.line', { label: days !== null ? t('info.yourDates') : t('info.example'), car: `${car.brand} ${car.model} ${car.year}`, days: formatDays(rentalDays, locale) })}
+            </p>
+            <PriceSummary price={priceOf(rentalDays, car.daily_rate, car.driver_daily_fee, 'self_drive')} dailyRate={car.daily_rate} driverDailyFee={car.driver_daily_fee} rentalType="self_drive" />
+            <p className="muted">{t('common.returnDayFree')}</p>
+          </div>
+        )}
+        <ol className="path" aria-label={t('info.pathLabel')}>
+          {path.map((step) => (
+            <li key={step.status}>
+              <StatusLabel status={step.status} />
+              <p>{t(step.text)}</p>
             </li>
           ))}
         </ol>
-      </section>
-      <section className="stack" aria-labelledby="why">
-        <h2 id="why">Why book here</h2>
-        <ul className="reasons">
-          {reasons.map((reason) => (
-            <li key={reason.title} className="reason">
-              <Icon>{reason.icon}</Icon>
-              <div className="stack-small">
-                <h3>{reason.title}</h3>
-                <p className="muted">{reason.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+      </div>
+    </section>
   )
 }

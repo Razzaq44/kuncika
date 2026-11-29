@@ -7,16 +7,20 @@ import { verifyEmail } from '../api/queries'
 import { useAuth } from '../auth/AuthContext'
 import { Alert } from '../components/Alert'
 import { LoadingState } from '../components/States'
+import { useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 import { useTitle } from '../lib/useTitle'
 
 type Outcome = { status: 'verifying' } | { status: 'done' } | { status: 'failed'; message: string }
 
 export function VerifyEmailPage() {
-  useTitle('Verify your email')
+  const t = useT()
+  const errorText = useErrorText()
+  useTitle(t('auth.verifyTitle'))
   const [params] = useSearchParams()
   const token = params.get('token') ?? ''
   const { user, reloadUser } = useAuth()
-  const [outcome, setOutcome] = useState<Outcome>(token ? { status: 'verifying' } : { status: 'failed', message: 'This link is incomplete. Open the link from the email again.' })
+  const [outcome, setOutcome] = useState<Outcome>(token ? { status: 'verifying' } : { status: 'failed', message: t('auth.verifyIncomplete') })
   const started = useRef(false)
 
   useEffect(() => {
@@ -27,7 +31,7 @@ export function VerifyEmailPage() {
         if (user) await reloadUser().catch(() => undefined)
         setOutcome({ status: 'done' })
       },
-      (error: unknown) => setOutcome({ status: 'failed', message: asApiError(error).message }),
+      (error: unknown) => setOutcome({ status: 'failed', message: errorText(asApiError(error)) }),
     )
     // The link works once, so it must run once even if the page renders again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -35,14 +39,14 @@ export function VerifyEmailPage() {
 
   return (
     <div className="stack">
-      <h1>Verify your email</h1>
-      {outcome.status === 'verifying' && <LoadingState label="Confirming your email address" />}
+      <h1>{t('auth.verifyTitle')}</h1>
+      {outcome.status === 'verifying' && <LoadingState label={t('auth.verifyChecking')} />}
       {outcome.status === 'done' && (
         <>
-          <Alert kind="success">Your email address is verified. You can book a car now.</Alert>
+          <Alert kind="success">{t('auth.verifyDone')}</Alert>
           <p>
             <Link className="btn btn-primary" to="/">
-              Find a car
+              {t('common.findCar')}
             </Link>
           </p>
         </>
@@ -50,7 +54,7 @@ export function VerifyEmailPage() {
       {outcome.status === 'failed' && (
         <>
           <Alert kind="error">{outcome.message}</Alert>
-          <p>{user ? <Link to="/account">Go to your account to get a new link</Link> : <Link to="/login?next=/account">Sign in to get a new link</Link>}</p>
+          <p>{user ? <Link to="/account">{t('auth.verifyAccount')}</Link> : <Link to="/login?next=/account">{t('auth.verifySignIn')}</Link>}</p>
         </>
       )}
     </div>

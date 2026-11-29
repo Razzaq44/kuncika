@@ -2,20 +2,22 @@
 
 import { Link } from '~nav'
 import { EmptyState } from '../components/States'
+import { useT } from '../i18n/I18nContext'
 import { useTitle } from '../lib/useTitle'
 
 export function NotFoundPage() {
-  useTitle('Page not found')
+  const t = useT()
+  useTitle(t('notFound.title'))
   return (
     <EmptyState
-      title="We could not find that page"
+      title={t('notFound.heading')}
       action={
         <Link className="btn btn-primary" to="/">
-          Find a car
+          {t('common.findCar')}
         </Link>
       }
     >
-      The address may be mistyped or the page may have moved.
+      {t('notFound.body')}
     </EmptyState>
   )
 }

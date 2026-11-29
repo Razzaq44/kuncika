@@ -9,12 +9,17 @@ import { useAuth } from '../auth/AuthContext'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
+import { useLocale, useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 import { useForm } from '../lib/useForm'
 import { useTitle } from '../lib/useTitle'
 import { newPasswordProblem, requiredText } from '../lib/validation'
 
 export function AccountPage() {
-  useTitle('Account')
+  const t = useT()
+  const locale = useLocale()
+  const errorText = useErrorText()
+  useTitle(t('account.tab'))
   const { user, logout } = useAuth()
   const [params] = useSearchParams()
   const navigate = useNavigate()
@@ -24,10 +29,10 @@ export function AccountPage() {
   const [passwordFailure, setPasswordFailure] = useState<string | null>(null)
   const [busy, setBusy] = useState<'profile' | 'password' | null>(null)
 
-  const profile = useForm({ full_name: user?.full_name ?? '', phone: user?.phone ?? '' }, (values) => ({ full_name: requiredText(values.full_name, 'Enter your full name.') }))
+  const profile = useForm({ full_name: user?.full_name ?? '', phone: user?.phone ?? '' }, (values) => ({ full_name: requiredText(values.full_name, t('check.nameMissing')) }))
   const password = useForm({ current_password: '', new_password: '' }, (values) => ({
-    current_password: requiredText(values.current_password, 'Enter your current password.'),
-    new_password: newPasswordProblem(values.new_password),
+    current_password: requiredText(values.current_password, t('check.currentPasswordMissing')),
+    new_password: newPasswordProblem(values.new_password, locale),
   }))
 
   const saveProfile = profile.submit(async (values) => {
@@ -36,12 +41,12 @@ export function AccountPage() {
     try {
       const result = await updateMe({ full_name: values.full_name.trim(), phone: values.phone.trim() })
       setUser(result.data)
-      setProfileMessage({ kind: 'success', text: 'Your details are saved.' })
+      setProfileMessage({ kind: 'success', text: t('account.saved') })
     } catch (error) {
       const problem = asApiError(error)
       if (problem.fields.full_name || problem.fields.phone) {
-        profile.setServerErrors({ full_name: problem.fields.full_name && describeField(problem.fields.full_name), phone: problem.fields.phone && describeField(problem.fields.phone) })
-      } else setProfileMessage({ kind: 'error', text: problem.message })
+        profile.setServerErrors({ full_name: problem.fields.full_name && describeField(problem.fields.full_name, locale), phone: problem.fields.phone && describeField(problem.fields.phone, locale) })
+      } else setProfileMessage({ kind: 'error', text: errorText(problem) })
     } finally {
       setBusy(null)
     }
@@ -56,8 +61,8 @@ export function AccountPage() {
       navigate('/login?notice=signed-out-everywhere', { replace: true })
     } catch (error) {
       const problem = asApiError(error)
-      if (problem.status === 401 || problem.code === 'unauthorized') password.setServerErrors({ current_password: 'That is not your current password.' })
-      else setPasswordFailure(problem.message)
+      if (problem.status === 401 || problem.code === 'unauthorized') password.setServerErrors({ current_password: t('account.wrongPassword') })
+      else setPasswordFailure(errorText(problem))
     } finally {
       setBusy(null)
     }
@@ -67,45 +72,50 @@ export function AccountPage() {
     setVerifyMessage(null)
     try {
       await resendVerification()
-      setVerifyMessage('We sent the link again. It can take a minute to arrive.')
+      setVerifyMessage(t('panel.linkSent'))
     } catch (error) {
-      setVerifyMessage(asApiError(error).message)
+      setVerifyMessage(errorText(asApiError(error)))
     }
+  }
+
+  const signOut = async () => {
+    await logout()
+    navigate('/')
   }
 
   if (!user) return null
   return (
     <div className="stack-large form-narrow">
-      <h1>Your account</h1>
+      <h1>{t('account.title')}</h1>
       {welcome && !user.email_verified && (
-        <Alert kind="success" title="Welcome">
-          Your account is ready. We sent a link to {user.email}; open it to verify your address before you book.
+        <Alert kind="success" title={t('account.welcome')}>
+          {t('account.welcomeBody', { email: user.email })}
         </Alert>
       )}
 
       <section className="stack" aria-labelledby="profile">
-        <h2 id="profile">Your details</h2>
+        <h2 id="profile">{t('account.details')}</h2>
         {profileMessage && <Alert kind={profileMessage.kind}>{profileMessage.text}</Alert>}
         <form className="form-grid" onSubmit={saveProfile} noValidate>
-          <p className="muted">Your email address is {user.email}.</p>
-          <TextField label="Full name" autoComplete="name" {...profile.bind('full_name')} />
-          <TextField label="Phone number" type="tel" autoComplete="tel" inputMode="tel" optional {...profile.bind('phone')} />
-          <Button type="submit" className="btn btn-primary" busy={busy === 'profile'}>Save your details</Button>
+          <p className="muted">{t('account.email', { email: user.email })}</p>
+          <TextField label={t('account.fullName')} autoComplete="name" {...profile.bind('full_name')} />
+          <TextField label={t('account.phone')} type="tel" autoComplete="tel" inputMode="tel" optional {...profile.bind('phone')} />
+          <Button type="submit" className="btn btn-primary" busy={busy === 'profile'}>{t('account.save')}</Button>
         </form>
       </section>
 
       <section className="stack" aria-labelledby="verification">
-        <h2 id="verification">Email verification</h2>
+        <h2 id="verification">{t('account.verification')}</h2>
         {user.email_verified ? (
-          <p>Your email address is verified.</p>
+          <p>{t('account.verified')}</p>
         ) : (
           <>
-            <Alert kind="warning" title="Not verified yet">
-              You need to verify {user.email} before you can book a car.
+            <Alert kind="warning" title={t('account.notVerified')}>
+              {t('account.notVerifiedBody', { email: user.email })}
             </Alert>
             <div>
               <button type="button" className="btn" onClick={resend}>
-                Send the link again
+                {t('panel.sendLink')}
               </button>
             </div>
             {verifyMessage && <p role="status">{verifyMessage}</p>}
@@ -114,14 +124,24 @@ export function AccountPage() {
       </section>
 
       <section className="stack" aria-labelledby="password">
-        <h2 id="password">Change your password</h2>
+        <h2 id="password">{t('account.changePassword')}</h2>
         {passwordFailure && <Alert kind="error">{passwordFailure}</Alert>}
         <form className="form-grid" onSubmit={savePassword} noValidate>
-          <p className="muted">After you change it, you are signed out on every device.</p>
-          <TextField label="Current password" type="password" autoComplete="current-password" {...password.bind('current_password')} />
-          <TextField label="New password" type="password" autoComplete="new-password" hint="Use 8 to 72 characters." {...password.bind('new_password')} />
-          <Button type="submit" className="btn btn-primary" busy={busy === 'password'}>Change the password</Button>
+          <p className="muted">{t('account.changeNote')}</p>
+          <TextField label={t('account.currentPassword')} type="password" autoComplete="current-password" {...password.bind('current_password')} />
+          <TextField label={t('account.newPassword')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...password.bind('new_password')} />
+          <Button type="submit" className="btn btn-primary" busy={busy === 'password'}>{t('account.changeButton')}</Button>
         </form>
+      </section>
+
+      <section className="stack" aria-labelledby="sign-out">
+        <h2 id="sign-out">{t('account.signOut')}</h2>
+        <p className="muted">{t('account.signOutNote')}</p>
+        <div>
+          <button type="button" className="btn" onClick={signOut}>
+            {t('account.signOut')}
+          </button>
+        </div>
       </section>
     </div>
   )

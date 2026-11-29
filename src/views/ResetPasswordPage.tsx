@@ -7,18 +7,23 @@ import { resetPassword } from '../api/queries'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
+import { useLocale, useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 import { useForm } from '../lib/useForm'
 import { useTitle } from '../lib/useTitle'
 import { newPasswordProblem } from '../lib/validation'
 
 export function ResetPasswordPage() {
-  useTitle('Choose a new password')
+  const t = useT()
+  const locale = useLocale()
+  const errorText = useErrorText()
+  useTitle(t('auth.resetTitle'))
   const [params] = useSearchParams()
   const token = params.get('token') ?? ''
   const navigate = useNavigate()
   const [failure, setFailure] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const form = useForm({ new_password: '' }, (values) => ({ new_password: newPasswordProblem(values.new_password) }))
+  const form = useForm({ new_password: '' }, (values) => ({ new_password: newPasswordProblem(values.new_password, locale) }))
 
   const submit = form.submit(async (values) => {
     setBusy(true)
@@ -27,7 +32,7 @@ export function ResetPasswordPage() {
       await resetPassword(token, values.new_password)
       navigate('/login?notice=password-reset', { replace: true })
     } catch (error) {
-      setFailure(asApiError(error).message)
+      setFailure(errorText(asApiError(error)))
     } finally {
       setBusy(false)
     }
@@ -36,10 +41,10 @@ export function ResetPasswordPage() {
   if (!token) {
     return (
       <div className="stack form-narrow">
-        <h1>Choose a new password</h1>
-        <Alert kind="error">This link is incomplete. Open the link from the email again, or ask for a new one.</Alert>
+        <h1>{t('auth.resetTitle')}</h1>
+        <Alert kind="error">{t('auth.resetIncomplete')}</Alert>
         <p>
-          <Link to="/forgot-password">Send me a new link</Link>
+          <Link to="/forgot-password">{t('auth.newLink')}</Link>
         </p>
       </div>
     )
@@ -47,15 +52,15 @@ export function ResetPasswordPage() {
 
   return (
     <div className="stack form-narrow">
-      <h1>Choose a new password</h1>
+      <h1>{t('auth.resetTitle')}</h1>
       {failure && (
         <Alert kind="error">
-          {failure} <Link to="/forgot-password">Send me a new link</Link>
+          {failure} <Link to="/forgot-password">{t('auth.newLink')}</Link>
         </Alert>
       )}
       <form className="form-grid" onSubmit={submit} noValidate>
-        <TextField label="New password" type="password" autoComplete="new-password" hint="Use 8 to 72 characters." {...form.bind('new_password')} />
-        <Button type="submit" className="btn btn-primary" busy={busy}>Save the new password</Button>
+        <TextField label={t('account.newPassword')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...form.bind('new_password')} />
+        <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.resetSave')}</Button>
       </form>
     </div>
   )

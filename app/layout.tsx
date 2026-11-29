@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
+import { getLocale } from '../src/i18n/server'
+import { translate } from '../src/i18n/translate'
 import { siteName, siteUrl } from '../src/lib/site'
 import '@fontsource/barlow/latin-400.css'
 import '@fontsource/barlow/latin-600.css'
@@ -8,22 +10,33 @@ import '../src/styles/base.css'
 import '../src/styles/components.css'
 import { Providers } from './providers'
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: { default: siteName, template: `%s · ${siteName}` },
-  description: `Rent a car from ${siteName}: pick your dates, see which cars are free, and book online.`,
-  openGraph: { siteName, type: 'website', locale: 'en_ID' },
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale()
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: siteName, template: `%s · ${siteName}` },
+    description: translate(locale, 'meta.description', { brand: siteName }),
+    openGraph: { siteName, type: 'website', locale: locale === 'id' ? 'id_ID' : 'en_ID' },
+  }
 }
 
 export const dynamic = 'force-dynamic'
 
+const themeScript = `try{var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){}`
+
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
 
-export default function RootLayout({ children }: { children: ReactNode }) {
+export default async function RootLayout({ children }: { children: ReactNode }) {
+  const locale = await getLocale()
   return (
-    <html lang="en">
+    <html lang={locale} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>
-        <Providers brand={siteName}>{children}</Providers>
+        <Providers brand={siteName} locale={locale}>
+          {children}
+        </Providers>
       </body>
     </html>
   )

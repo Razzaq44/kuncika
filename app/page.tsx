@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import { getStorefront, listCars } from '../src/api/queries'
+import { getLocale } from '../src/i18n/server'
+import { translate } from '../src/i18n/translate'
 import { parseCatalog } from '../src/lib/catalog'
 import { siteName } from '../src/lib/site'
 import { loadCatalogSummary } from '../src/lib/catalogSummary'
@@ -10,8 +12,9 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const filtered = toSearchParams(await searchParams).size > 0
+  const locale = await getLocale()
   return {
-    title: { absolute: `Find a car · ${siteName}` },
+    title: { absolute: `${translate(locale, 'catalog.title')} · ${siteName}` },
     alternates: { canonical: '/' },
     robots: filtered ? { index: false, follow: true } : undefined,
   }

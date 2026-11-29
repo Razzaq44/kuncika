@@ -26,9 +26,22 @@
 
 .nav {
   display: flex;
+  flex: 1 1 24rem;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.nav-group {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
+}
+
+.nav a .icon {
+  margin-right: var(--space-2);
 }
 
 .nav a,
@@ -370,7 +383,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--bg);
+  background: var(--wash);
   color: var(--muted);
   text-align: center;
 }
@@ -424,7 +437,7 @@
 
 @media (min-width: 768px) {
   .search-card .filters {
-    grid-template-columns: 1fr 1fr auto;
+    grid-template-columns: 1fr 1fr 1fr auto;
   }
 
   .search-card .filters .btn {
@@ -475,63 +488,34 @@
   font-weight: 600;
 }
 
-.steps,
-.reasons {
+.preview {
   display: grid;
-  gap: var(--space-3);
+  gap: var(--space-4);
   grid-template-columns: 1fr;
+  align-items: start;
 }
 
 @media (min-width: 768px) {
-  .steps {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .reasons {
-    grid-template-columns: repeat(2, 1fr);
+  .preview {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
-@media (min-width: 1024px) {
-  .reasons {
-    grid-template-columns: repeat(4, 1fr);
-  }
+.path {
+  display: grid;
 }
 
-.step,
-.reason {
-  display: flex;
-  gap: var(--space-3);
-  align-items: flex-start;
-  padding: var(--space-4);
-  background: var(--surface);
-  border: var(--line-width) solid var(--rule);
-  border-radius: var(--radius-box);
-  box-shadow: var(--shadow-1);
+.path li {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-3) 0;
+  border-top: var(--line-width) solid var(--rule);
 }
 
-.reason {
-  flex-direction: column;
-}
-
-.step-number {
-  flex: none;
-  width: var(--control-height);
-  height: var(--control-height);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--text);
-  color: var(--surface);
-  border-radius: var(--radius-control);
-  font-size: var(--text-lead);
-  font-weight: 600;
-}
-
-.icon-large {
-  width: 32px;
-  height: 32px;
-  color: var(--text);
+.path li:first-child {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .filter-panel {
@@ -599,7 +583,7 @@
 
 .car-photo {
   aspect-ratio: 4 / 3;
-  background: var(--bg);
+  background: var(--wash);
 }
 
 @media (min-width: 720px) {
@@ -1027,4 +1011,210 @@ dialog::backdrop {
 
 .skeleton-photo {
   min-height: 120px;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+}
+
+.step + .step::before {
+  content: '';
+  flex: none;
+  width: var(--space-4);
+  border-top: var(--line-width) solid var(--line);
+}
+
+.step[data-state='current'] {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.step-mark {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-5);
+  height: var(--space-5);
+  border: var(--line-width) solid var(--line);
+  border-radius: var(--radius-control);
+}
+
+.step[data-state='current'] .step-mark {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--on-ink);
+}
+
+.step[data-state='done'] .step-mark {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--success);
+  font-weight: 600;
+}
+
+.book-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-3);
+}
+
+.book-total {
+  display: grid;
+}
+
+.book-amount {
+  font-size: var(--text-lead);
+  font-weight: 600;
+}
+
+@media (max-width: 1023px) {
+  .book-bar {
+    position: sticky;
+    bottom: 0;
+    padding-top: var(--space-3);
+    background: var(--surface);
+    border-top: var(--line-width) solid var(--rule);
+  }
+}
+
+@media (max-width: 479px) {
+  .step:not([data-state='current']) .step-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+
+.footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  color: var(--on-ink);
+  text-underline-offset: 4px;
+}
+
+.faq {
+  border-top: var(--line-width) solid var(--rule);
+}
+
+.faq details {
+  border-bottom: var(--line-width) solid var(--rule);
+}
+
+.faq summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: var(--space-2) 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.faq details p {
+  padding-bottom: var(--space-3);
+}
+
+
+.footer button {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--on-ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: calc(var(--control-height) + var(--space-3) * 2 + var(--line-width));
+  }
+
+  .shell-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+}
+
+.tabbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .nav {
+    flex: 0 0 auto;
+  }
+
+  .nav .nav-group:first-child,
+  .nav .nav-group a {
+    display: none;
+  }
+
+  .tabbar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--surface);
+    border-top: var(--line-width) solid var(--rule);
+  }
+
+  .tab {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-1);
+    min-height: var(--control-height);
+    padding: var(--space-2) var(--space-1);
+    color: var(--muted);
+    font-size: var(--text-badge);
+    text-decoration: none;
+    border-top: var(--focus-width) solid transparent;
+  }
+
+  .tab .icon {
+    margin: 0;
+  }
+
+  .tab[aria-current='page'] {
+    color: var(--text);
+    font-weight: 600;
+    border-top-color: currentColor;
+  }
+
+  .footer[data-tabs] .footer-inner {
+    padding-bottom: calc(var(--space-5) + var(--control-height) + var(--space-4) + env(safe-area-inset-bottom));
+  }
 }

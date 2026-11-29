@@ -9,21 +9,22 @@ import { Button } from '../components/Button'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { HoldClock } from '../components/HoldClock'
 import { PriceSummary } from '../components/PriceSummary'
+import { Steps } from '../components/Steps'
 import { ErrorState, LoadingState } from '../components/States'
 import { StatusLabel, statusText } from '../components/StatusLabel'
+import { useLocale, useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 import { formatDate, formatDateTime, formatDays } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
 import { priceOf } from '../lib/rental'
-import { rentalTypeLabel } from '../lib/rental'
 import { useResource } from '../lib/useResource'
 import { useTitle } from '../lib/useTitle'
 
-const paymentText = { pending: 'Not paid yet', paid: 'Paid', failed: 'Failed', expired: 'Expired', refunded: 'Refunded' } as const
-
 export function BookingPage() {
   const { id = '' } = useParams()
+  const t = useT()
   const { state, reload, refresh } = useResource((signal) => getBooking(id, signal), [id])
-  useTitle(state.status === 'ready' ? `Booking ${state.data.data.code}` : 'Booking')
+  useTitle(state.status === 'ready' ? t('booking.title', { code: state.data.data.code }) : t('booking.titleShort'))
 
   const held = state.status === 'ready' && state.data.data.status === 'held'
   useEffect(() => {
@@ -32,13 +33,13 @@ export function BookingPage() {
     return () => clearInterval(timer)
   }, [held, refresh])
 
-  if (state.status === 'loading') return <LoadingState label="Loading your booking" />
+  if (state.status === 'loading') return <LoadingState label={t('booking.loading')} />
   if (state.status === 'error') {
     return (
       <div className="stack">
-        <ErrorState title={state.error.status === 404 ? 'We could not find that booking' : 'We could not load the booking'} error={state.error} onRetry={state.error.status === 404 ? undefined : reload} />
+        <ErrorState title={state.error.status === 404 ? t('booking.notFound') : t('booking.loadError')} error={state.error} onRetry={state.error.status === 404 ? undefined : reload} />
         <p>
-          <Link to="/bookings">Back to my bookings</Link>
+          <Link to="/bookings">{t('booking.back')}</Link>
         </p>
       </div>
     )
@@ -47,6 +48,9 @@ export function BookingPage() {
 }
 
 function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refresh: () => void }) {
+  const t = useT()
+  const locale = useLocale()
+  const errorText = useErrorText()
   const [working, setWorking] = useState<'pay' | 'cancel' | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
   const [confirming, setConfirming] = useState(false)
@@ -62,7 +66,7 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
       const result = await payBooking(booking.id)
       window.location.assign(result.data.redirect_url)
     } catch (error) {
-      setFailure(asApiError(error).message)
+      setFailure(errorText(asApiError(error)))
       setWorking(null)
       refresh()
     }
@@ -74,13 +78,13 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
     try {
       const result = await cancelBooking(booking.id)
       const refund = result.data.refund_amount
-      if (!paid) setOutcome('The booking is cancelled. Nothing was charged.')
-      else if (refund > 0) setOutcome(`The booking is cancelled. Your refund is ${formatRupiah(refund)}. Our team will process it.`)
-      else setOutcome('The booking is cancelled. No refund applies this close to the pickup date.')
+      if (!paid) setOutcome(t('booking.outcomeUnpaid'))
+      else if (refund > 0) setOutcome(t('booking.outcomeRefund', { amount: formatRupiah(refund) }))
+      else setOutcome(t('booking.outcomeNoRefund'))
       setConfirming(false)
       refresh()
     } catch (error) {
-      setFailure(asApiError(error).message)
+      setFailure(errorText(asApiError(error)))
       setConfirming(false)
     } finally {
       setWorking(null)
@@ -90,13 +94,14 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
   return (
     <div className="stack-large">
       <p>
-        <Link to="/bookings">Back to my bookings</Link>
+        <Link to="/bookings">{t('booking.back')}</Link>
       </p>
+      {(booking.status === 'held' || booking.status === 'confirmed') && <Steps current={booking.status === 'held' ? 2 : 4} />}
       <div className="stack">
         <div className="slip">
           <span className="mono">{booking.code}</span>
           <span>
-            Pickup {formatDate(booking.start_date)} · Return {formatDate(booking.end_date)}
+            {t('booking.dates', { from: formatDate(booking.start_date, locale), to: formatDate(booking.end_date, locale) })}
           </span>
         </div>
         <h1>
@@ -112,42 +117,46 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
 
       {booking.status === 'held' && booking.hold_expires_at && (
         <div className="panel stack">
-          <h2>Pay to keep this car</h2>
+          <h2>{t('booking.payTitle')}</h2>
           <HoldClock until={booking.hold_expires_at} onExpire={refresh} />
-          <p className="muted">After the time above the car is released to other customers.</p>
+          <p className="muted">{t('booking.released')}</p>
           <div>
             <Button type="button" className="btn btn-primary" onClick={pay} busy={working === 'pay'} disabled={working !== null}>
-              Pay {formatRupiah(booking.total_amount)}
+              {t('booking.pay', { amount: formatRupiah(booking.total_amount) })}
             </Button>
           </div>
         </div>
       )}
-      {booking.status === 'confirmed' && <Alert kind="success" title="Payment received">Your car is booked. Bring your booking code {booking.code} when you pick it up.</Alert>}
+      {booking.status === 'confirmed' && (
+        <Alert kind="success" title={t('booking.receivedTitle')}>
+          {t('booking.received', { code: booking.code })}
+        </Alert>
+      )}
       {(booking.status === 'cancelled' || booking.status === 'expired') && !outcome && (
-        <Alert kind="warning" title={statusText[booking.status]}>
-          {booking.status === 'expired' ? 'The payment window ended, so the car was released.' : 'This booking was cancelled.'}
+        <Alert kind="warning" title={t(`status.${booking.status}`)}>
+          {booking.status === 'expired' ? t('booking.expiredNote') : t('booking.cancelledNote')}
         </Alert>
       )}
 
       <section className="stack" aria-labelledby="details">
-        <h2 id="details">Details</h2>
+        <h2 id="details">{t('booking.details')}</h2>
         <dl className="facts">
           <div>
-            <dt>Rental</dt>
+            <dt>{t('booking.rental')}</dt>
             <dd>
-              {rentalTypeLabel[booking.rental_type]}, {formatDays(booking.days)}
+              {t('booking.rentalValue', { type: t(`rental.${booking.rental_type}`), days: formatDays(booking.days, locale) })}
             </dd>
           </div>
           <div>
-            <dt>Payment</dt>
+            <dt>{t('booking.payment')}</dt>
             <dd>
-              {booking.payment ? paymentText[booking.payment.status] : 'No payment started'}
-              {booking.payment && booking.payment.refund_amount > 0 && ` · refund ${formatRupiah(booking.payment.refund_amount)}`}
+              {booking.payment ? t(`payment.${booking.payment.status}`) : t('booking.noPayment')}
+              {booking.payment && booking.payment.refund_amount > 0 && t('booking.refundSuffix', { amount: formatRupiah(booking.payment.refund_amount) })}
             </dd>
           </div>
           {booking.driver && (
             <div>
-              <dt>Your driver</dt>
+              <dt>{t('booking.driver')}</dt>
               <dd>
                 {booking.driver.full_name}, {booking.driver.phone}
               </dd>
@@ -161,11 +170,11 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
 
       {booking.events.length > 0 && (
         <section className="stack-small" aria-labelledby="history">
-          <h2 id="history">History</h2>
+          <h2 id="history">{t('booking.history')}</h2>
           <ul>
             {booking.events.map((event) => (
               <li key={`${event.created_at}-${event.to_status}`}>
-                {formatDateTime(event.created_at)} · {event.to_status in statusText ? statusText[event.to_status as keyof typeof statusText] : event.to_status}
+                {formatDateTime(event.created_at, locale)} · {event.to_status in statusText ? t(`status.${event.to_status as keyof typeof statusText}`) : event.to_status}
                 {event.note ? ` · ${event.note}` : ''}
               </li>
             ))}
@@ -176,14 +185,12 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
       {cancellable && (
         <div>
           <button type="button" className="btn btn-danger" onClick={() => setConfirming(true)} disabled={working !== null}>
-            Cancel this booking
+            {t('booking.cancel')}
           </button>
         </div>
       )}
-      <ConfirmDialog open={confirming} title={`Cancel booking ${booking.code}?`} confirmLabel="Cancel the booking" keepLabel="Keep the booking" busy={working === 'cancel'} onConfirm={cancel} onClose={() => !working && setConfirming(false)}>
-        {paid
-          ? 'You have paid for this booking. Your refund depends on how many days are left before pickup, and we show the amount as soon as you cancel.'
-          : 'You have not paid yet, so nothing is charged. The car is released for other customers.'}
+      <ConfirmDialog open={confirming} title={t('booking.cancelTitle', { code: booking.code })} confirmLabel={t('booking.cancelConfirm')} keepLabel={t('booking.cancelKeep')} busy={working === 'cancel'} onConfirm={cancel} onClose={() => !working && setConfirming(false)}>
+        {paid ? t('booking.cancelPaid') : t('booking.cancelUnpaid')}
       </ConfirmDialog>
     </div>
   )

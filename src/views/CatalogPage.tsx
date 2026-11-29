@@ -15,6 +15,7 @@ import { categories, parseCatalog, transmissions } from '../lib/catalog'
 import type { CatalogSummary } from '../lib/catalogSummary'
 import { formatRupiah } from '../lib/money'
 import { formatDays, formatShortDate, validateRange } from '../lib/dates'
+import { useLocale, useT } from '../i18n/I18nContext'
 import { categoryLabel, transmissionLabel } from '../lib/labels'
 import { useForm } from '../lib/useForm'
 import { useResource } from '../lib/useResource'
@@ -24,17 +25,19 @@ type Initial = Awaited<ReturnType<typeof listCars>>
 
 export function CatalogPage({ initial, summary, banner }: { initial?: Initial; summary?: CatalogSummary; banner?: Banner | null }) {
   const [params, setParams] = useSearchParams()
-  const { from, to, hasDates, days, category, transmission, sort, seatsMin, priceMax, query } = parseCatalog(params)
+  const t = useT()
+  const locale = useLocale()
+  const { from, to, hasDates, days, category, transmission, sort, seatsMin, priceMax, rental, query } = parseCatalog(params)
 
-  useTitle(hasDates ? `Cars free ${formatShortDate(from)} to ${formatShortDate(to)}` : 'Find a car')
+  useTitle(hasDates ? t('catalog.titleDates', { from: formatShortDate(from, locale), to: formatShortDate(to, locale) }) : t('catalog.title'))
 
   const { state, reload } = useResource((signal) => listCars(query, signal), [params.toString()], initial)
 
   const form = useForm(
-    { from, to, category, transmission, seats_min: seatsMin ? String(seatsMin) : '', price_max: priceMax ? String(priceMax) : '', sort },
+    { from, to, rental, category, transmission, seats_min: seatsMin ? String(seatsMin) : '', price_max: priceMax ? String(priceMax) : '', sort },
     (values) => {
       if (values.from === '' && values.to === '') return {}
-      const problems = validateRange({ start: values.from, end: values.to })
+      const problems = validateRange({ start: values.from, end: values.to }, new Date(), locale)
       return { from: problems.start, to: problems.end }
     },
   )
@@ -42,13 +45,19 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
   const apply = form.submit((values) => {
     const next = new URLSearchParams()
     for (const [name, value] of Object.entries(values)) {
-      if (value !== '' && !(name === 'sort' && value === 'newest')) next.set(name, value)
+      if (value !== '' && !(name === 'sort' && value === 'newest') && !(name === 'rental' && value === 'self_drive')) next.set(name, value)
     }
     setParams(next)
   })
 
   const [filtersOpen, setFiltersOpen] = useState(Boolean(category || transmission || seatsMin || priceMax || sort !== 'newest'))
-  const search = hasDates ? `?from=${from}&to=${to}` : ''
+  const carParams = new URLSearchParams()
+  if (hasDates) {
+    carParams.set('from', from)
+    carParams.set('to', to)
+  }
+  if (rental === 'with_driver') carParams.set('rental', rental)
+  const search = carParams.size > 0 ? `?${carParams.toString()}` : ''
   const goToPage = (next: number) => {
     const updated = new URLSearchParams(params)
     if (next > 1) updated.set('page', String(next))
@@ -72,77 +81,88 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
         <div className="band-top">
           <div className="stack-small">
             {hasDates ? (
-              <h1 id="search-title" className="band-title" aria-label={`Cars free from ${from} to ${to}`}>
-                <span>{formatShortDate(from)}</span>
+              <h1 id="search-title" className="band-title" aria-label={t('catalog.headlineLabel', { from, to })}>
+                <span>{formatShortDate(from, locale)}</span>
                 <span className="arrow" aria-hidden="true">
                   →
                 </span>
-                <span>{formatShortDate(to)}</span>
+                <span>{formatShortDate(to, locale)}</span>
               </h1>
             ) : (
               <h1 id="search-title" className="band-title">
-                Choose your dates
+                {t('catalog.headlineNoDates')}
               </h1>
             )}
             <p className="band-lead">
               {hasDates && days !== null
-                ? `${formatDays(days)}. These cars are free for the whole rental.`
-                : 'Pick a pickup and a return date to see the cars that are free. Until then every car is listed, and availability is checked when you choose dates.'}
+                ? t('catalog.leadDates', { days: formatDays(days, locale) })
+                : t('catalog.leadNoDates')}
             </p>
             {summary && summary.total > 0 && summary.fromPrice !== null && (
               <p className="band-fact">
-                {summary.total} {summary.total === 1 ? 'car' : 'cars'} from {formatRupiah(summary.fromPrice)} / day
+                {t('catalog.count', { count: summary.total })}
+                {rental === 'self_drive' && t('catalog.fromPrice', { price: formatRupiah(summary.fromPrice) })}
               </p>
             )}
           </div>
-          {summary && summary.total > 0 && <Highlights cheapest={summary.cheapest} search={search} />}
+          {summary && summary.total > 0 && <Highlights cheapest={summary.cheapest} search={search} rental={rental} />}
           </div>
         <form onSubmit={apply} noValidate className="search-card">
-          <p className="muted">Choose both dates or neither.</p>
+          <p className="muted">{t('catalog.bothOrNeither')}</p>
           <div className="filters">
-            <TextField label="Pickup date" type="date" autoComplete="off" {...form.bind('from')} />
-            <TextField label="Return date" type="date" autoComplete="off" {...form.bind('to')} />
+            <SelectField
+              label={t('catalog.rental')}
+              name="rental"
+              value={form.values.rental}
+              options={[
+                { value: 'self_drive', label: t('rental.self_drive') },
+                { value: 'with_driver', label: t('rental.with_driver') },
+              ]}
+              onChange={(value) => form.setValue('rental', value)}
+            />
+            <TextField label={t('catalog.pickup')} type="date" autoComplete="off" {...form.bind('from')} />
+            <TextField label={t('catalog.return')} type="date" autoComplete="off" {...form.bind('to')} />
             <button type="submit" className="btn btn-primary">
-              Search cars
+              {t('catalog.search')}
             </button>
           </div>
         </form>
       </section>
 
-      {params.get('from') && !hasDates && <Alert kind="warning">The dates in the address are not a valid rental period, so they are ignored.</Alert>}
+      {params.get('from') && !hasDates && <Alert kind="warning">{t('catalog.badDates')}</Alert>}
 
       <div className="catalog-layout">
-        <aside className="filter-panel" aria-label="Filters">
+        <aside className="filter-panel" aria-label={t('catalog.filters')}>
           <button type="button" className="btn filter-toggle" aria-expanded={filtersOpen} aria-controls="filter-body" onClick={() => setFiltersOpen(!filtersOpen)}>
-            {filtersOpen ? 'Hide filters' : 'Show filters'}
+            {filtersOpen ? t('catalog.hideFilters') : t('catalog.showFilters')}
           </button>
           <form id="filter-body" className="filter-body" data-open={filtersOpen} onSubmit={apply} noValidate>
             <SelectField
-              label="Transmission"
+              label={t('catalog.transmission')}
               name="transmission"
               value={form.values.transmission}
-              options={[{ value: '', label: 'Any transmission' }, ...transmissions.map((value) => ({ value, label: transmissionLabel[value as keyof typeof transmissionLabel] }))]}
+              options={[{ value: '', label: t('catalog.anyTransmission') }, ...transmissions.map((value) => ({ value, label: t(`transmission.${value as keyof typeof transmissionLabel}`) }))]}
               onChange={(value) => form.setValue('transmission', value)}
             />
-            <TextField label="Seats, at least" type="number" inputMode="numeric" min="1" {...form.bind('seats_min')} />
-            <TextField label="Price per day, at most (Rp)" type="number" inputMode="numeric" min="1" {...form.bind('price_max')} />
+            <TextField label={t('catalog.seatsMin')} type="number" inputMode="numeric" min="1" {...form.bind('seats_min')} />
+            <TextField label={t('catalog.priceMax')} type="number" inputMode="numeric" min="1" {...form.bind('price_max')} />
             <SelectField
-              label="Order by"
+              label={t('catalog.orderBy')}
               name="sort"
               value={form.values.sort}
               options={[
-                { value: 'newest', label: 'Newest first' },
-                { value: 'price_asc', label: 'Price, lowest first' },
-                { value: 'price_desc', label: 'Price, highest first' },
+                { value: 'newest', label: t('catalog.orderNewest') },
+                { value: 'price_asc', label: t('catalog.orderPriceAsc') },
+                { value: 'price_desc', label: t('catalog.orderPriceDesc') },
               ]}
               onChange={(value) => form.setValue('sort', value)}
             />
             <div className="row">
               <button type="submit" className="btn">
-                Apply filters
+                {t('catalog.apply')}
               </button>
               <button type="button" className="btn" onClick={() => setParams(new URLSearchParams())}>
-                Clear filters
+                {t('catalog.clear')}
               </button>
             </div>
           </form>
@@ -150,44 +170,44 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
 
         <section aria-labelledby="results">
           <h2 id="results" className="visually-hidden">
-            Cars
+            {t('catalog.cars')}
           </h2>
-          <div className="chips" role="group" aria-label="Type of car">
+          <div className="chips" role="group" aria-label={t('catalog.typeGroup')}>
             <button type="button" className="chip" aria-pressed={category === ''} onClick={() => chooseCategory('')}>
-              All types
+              {t('catalog.allTypes')}
             </button>
             {categories
               .filter((value) => !summary || summary.categoryCounts[value] > 0 || value === category)
               .map((value) => (
                 <button key={value} type="button" className="chip" aria-pressed={category === value} onClick={() => chooseCategory(value)}>
-                  {categoryLabel[value as keyof typeof categoryLabel]}
+                  {t(`category.${value as keyof typeof categoryLabel}`)}
                   {summary ? ` (${summary.categoryCounts[value]})` : ''}
                 </button>
               ))}
           </div>
-          {state.status === 'loading' && <LoadingState label="Looking for cars" shape="list" />}
-          {state.status === 'error' && <ErrorState title="We could not load the cars" error={state.error} onRetry={reload} />}
+          {state.status === 'loading' && <LoadingState label={t('catalog.loading')} shape="list" />}
+          {state.status === 'error' && <ErrorState title={t('catalog.loadError')} error={state.error} onRetry={reload} />}
           {state.status === 'ready' && state.data.data.length === 0 && (
             <EmptyState
-              title={hasDates ? 'No car is free on these dates' : 'No car matches these filters'}
+              title={hasDates ? t('catalog.emptyDates') : t('catalog.emptyFilters')}
               action={
                 <button type="button" className="btn" onClick={() => setParams(new URLSearchParams())}>
-                  Clear the filters
+                  {t('catalog.clearAll')}
                 </button>
               }
             >
-              {hasDates ? 'Try other dates, or loosen the filters so more cars qualify.' : 'Loosen a filter, or clear them all to see every car.'}
+              {hasDates ? t('catalog.emptyDatesHint') : t('catalog.emptyFiltersHint')}
             </EmptyState>
           )}
           {state.status === 'ready' && state.data.data.length > 0 && (
             <div className="stack">
               <p role="status">
-                {state.data.meta.total} {state.data.meta.total === 1 ? 'car' : 'cars'}
-                {hasDates ? ' free for these dates' : ''}
+                {t('catalog.count', { count: state.data.meta.total })}
+                {hasDates ? t('catalog.countFree') : ''}
               </p>
               <ul className="car-list">
                 {state.data.data.map((car) => (
-                  <CarCard key={car.id} car={car} days={days} search={search} />
+                  <CarCard key={car.id} car={car} days={days} search={search} rental={rental} />
                 ))}
               </ul>
               <Pager page={state.data.meta.page} perPage={state.data.meta.per_page} total={state.data.meta.total} onPage={goToPage} />
@@ -195,7 +215,7 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
           )}
         </section>
       </div>
-      <CatalogInfo />
+      <CatalogInfo car={summary?.cheapest ?? null} days={days} />
     </div>
   )
 }

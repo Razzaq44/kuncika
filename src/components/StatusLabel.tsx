@@ -1,4 +1,5 @@
 import type { Schemas } from '../api/queries'
+import { useT } from '../i18n/I18nContext'
 
 type Status = Schemas['BookingStatus']
 
@@ -38,12 +39,13 @@ const icons: Record<Status, typeof clock> = {
 }
 
 export function StatusLabel({ status }: { status: Status }) {
+  const t = useT()
   return (
     <span className={`status status-${status}`}>
       <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         {icons[status]}
       </svg>
-      {statusText[status]}
+      {t(`status.${status}`)}
     </span>
   )
 }

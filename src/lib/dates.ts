@@ -1,3 +1,6 @@
+import type { Locale } from '../i18n/locale'
+import { translate } from '../i18n/translate'
+
 const businessZone = 'Asia/Jakarta'
 const dayMs = 24 * 60 * 60 * 1000
 
@@ -5,7 +8,10 @@ export type DateRange = { start: string; end: string }
 
 const dateParts = new Intl.DateTimeFormat('en-CA', { timeZone: businessZone, year: 'numeric', month: '2-digit', day: '2-digit' })
 const clock = new Intl.DateTimeFormat('en-GB', { timeZone: businessZone, hour: '2-digit', minute: '2-digit', hour12: false })
-const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+const months: Record<Locale, string[]> = {
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  id: ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+}
 
 function toUtc(date: string): number {
   const [year, month, day] = date.split('-').map(Number)
@@ -31,22 +37,22 @@ export function daysBetween(start: string, end: string): number {
   return Math.round((toUtc(end) - toUtc(start)) / dayMs)
 }
 
-export function formatDate(date: string): string {
+export function formatDate(date: string, locale: Locale = 'en'): string {
   const [year, month, day] = date.split('-').map(Number)
-  return `${day} ${months[month - 1]} ${year}`
+  return `${day} ${months[locale][month - 1]} ${year}`
 }
 
-export function formatShortDate(date: string): string {
+export function formatShortDate(date: string, locale: Locale = 'en'): string {
   const [, month, day] = date.split('-').map(Number)
-  return `${day} ${months[month - 1]}`
+  return `${day} ${months[locale][month - 1]}`
 }
 
 export function formatClock(iso: string): string {
   return `${clock.format(new Date(iso))} WIB`
 }
 
-export function formatDays(count: number): string {
-  return count === 1 ? '1 day' : `${count} days`
+export function formatDays(count: number, locale: Locale = 'en'): string {
+  return translate(locale, 'common.days', { count })
 }
 
 export function overlaps(range: DateRange, others: { start_date: string; end_date: string }[]): boolean {
@@ -55,21 +61,21 @@ export function overlaps(range: DateRange, others: { start_date: string; end_dat
 
 export type RangeErrors = { start?: string; end?: string }
 
-export function validateRange(range: DateRange, now: Date = new Date()): RangeErrors {
+export function validateRange(range: DateRange, now: Date = new Date(), locale: Locale = 'en'): RangeErrors {
   const errors: RangeErrors = {}
-  if (!range.start) errors.start = 'Choose a pickup date.'
-  else if (!isDate(range.start)) errors.start = 'Enter the pickup date as day, month and year.'
-  else if (range.start < today(now)) errors.start = 'The pickup date cannot be in the past.'
+  if (!range.start) errors.start = translate(locale, 'check.pickupMissing')
+  else if (!isDate(range.start)) errors.start = translate(locale, 'check.pickupFormat')
+  else if (range.start < today(now)) errors.start = translate(locale, 'check.pickupPast')
 
-  if (!range.end) errors.end = 'Choose a return date.'
-  else if (!isDate(range.end)) errors.end = 'Enter the return date as day, month and year.'
-  else if (!errors.start && range.end <= range.start) errors.end = 'The return date must be after the pickup date.'
+  if (!range.end) errors.end = translate(locale, 'check.returnMissing')
+  else if (!isDate(range.end)) errors.end = translate(locale, 'check.returnFormat')
+  else if (!errors.start && range.end <= range.start) errors.end = translate(locale, 'check.returnOrder')
   return errors
 }
 
 const dateTimeParts = new Intl.DateTimeFormat('en-CA', { timeZone: businessZone, year: 'numeric', month: '2-digit', day: '2-digit' })
 
-export function formatDateTime(iso: string): string {
+export function formatDateTime(iso: string, locale: Locale = 'en'): string {
   const moment = new Date(iso)
-  return `${formatDate(dateTimeParts.format(moment))}, ${formatClock(iso)}`
+  return `${formatDate(dateTimeParts.format(moment), locale)}, ${formatClock(iso)}`
 }

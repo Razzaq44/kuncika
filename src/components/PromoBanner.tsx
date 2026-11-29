@@ -1,10 +1,12 @@
 import { Link } from '~nav'
 import type { Schemas } from '../api/queries'
+import { useT } from '../i18n/I18nContext'
 
 export type Banner = Schemas['Banner']
 
 export function PromoBanner({ banner }: { banner: Banner }) {
-  const label = banner.link_label || 'See details'
+  const t = useT()
+  const label = banner.link_label || t('common.seeDetails')
   return (
     <section className="promo" aria-labelledby="promo-title">
       <div className="stack-small">

@@ -7,16 +7,21 @@ import { asApiError } from '../api/errors'
 import { Alert } from '../components/Alert'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
+import { useLocale, useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 import { useForm } from '../lib/useForm'
 import { useTitle } from '../lib/useTitle'
 import { emailProblem } from '../lib/validation'
 
 export function ForgotPasswordPage() {
-  useTitle('Reset your password')
+  const t = useT()
+  const locale = useLocale()
+  const errorText = useErrorText()
+  useTitle(t('auth.forgotTitle'))
   const [sentTo, setSentTo] = useState<string | null>(null)
   const [failure, setFailure] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
-  const form = useForm({ email: '' }, (values) => ({ email: emailProblem(values.email) }))
+  const form = useForm({ email: '' }, (values) => ({ email: emailProblem(values.email, locale) }))
 
   const submit = form.submit(async (values) => {
     setBusy(true)
@@ -25,7 +30,7 @@ export function ForgotPasswordPage() {
       await forgotPassword(values.email.trim())
       setSentTo(values.email.trim())
     } catch (error) {
-      setFailure(asApiError(error).message)
+      setFailure(errorText(asApiError(error)))
     } finally {
       setBusy(false)
     }
@@ -33,23 +38,23 @@ export function ForgotPasswordPage() {
 
   return (
     <div className="stack form-narrow">
-      <h1>Reset your password</h1>
+      <h1>{t('auth.forgotTitle')}</h1>
       {sentTo ? (
         <Alert kind="success">
-          If {sentTo} has an account, we sent it a link to choose a new password. The link works for 1 hour. Check your spam folder if you do not see it.
+          {t('auth.forgotSent', { email: sentTo })}
         </Alert>
       ) : (
         <>
           {failure && <Alert kind="error">{failure}</Alert>}
           <form className="form-grid" onSubmit={submit} noValidate>
-            <p className="muted">Enter the email address of your account and we will send you a link.</p>
-            <TextField label="Email address" type="email" autoComplete="email" inputMode="email" {...form.bind('email')} />
-            <Button type="submit" className="btn btn-primary" busy={busy}>Send the reset link</Button>
+            <p className="muted">{t('auth.forgotNote')}</p>
+            <TextField label={t('auth.email')} type="email" autoComplete="email" inputMode="email" {...form.bind('email')} />
+            <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.forgotSend')}</Button>
           </form>
         </>
       )}
       <p>
-        <Link to="/login">Back to sign in</Link>
+        <Link to="/login">{t('auth.backToSignIn')}</Link>
       </p>
     </div>
   )

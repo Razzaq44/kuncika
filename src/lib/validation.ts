@@ -1,18 +1,21 @@
+import type { Locale } from '../i18n/locale'
+import { translate } from '../i18n/translate'
+
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export function requiredText(value: string, message: string): string | undefined {
   return value.trim() === '' ? message : undefined
 }
 
-export function emailProblem(value: string): string | undefined {
-  if (value.trim() === '') return 'Enter your email address.'
-  return emailPattern.test(value.trim()) ? undefined : 'Enter a valid email address, like name@example.com.'
+export function emailProblem(value: string, locale: Locale = 'en'): string | undefined {
+  if (value.trim() === '') return translate(locale, 'check.emailMissing')
+  return emailPattern.test(value.trim()) ? undefined : translate(locale, 'check.emailFormat')
 }
 
-export function newPasswordProblem(value: string): string | undefined {
-  if (value === '') return 'Choose a password.'
-  if (value.length < 8) return 'Use at least 8 characters.'
-  if (value.length > 72) return 'Use 72 characters or fewer.'
+export function newPasswordProblem(value: string, locale: Locale = 'en'): string | undefined {
+  if (value === '') return translate(locale, 'check.passwordMissing')
+  if (value.length < 8) return translate(locale, 'check.passwordShort')
+  if (value.length > 72) return translate(locale, 'check.passwordLong')
   return undefined
 }
 

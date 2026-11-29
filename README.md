@@ -2,7 +2,7 @@
 
 The customer storefront of the rent-car product: browse and filter cars, pick dates, book, pay through Midtrans, and manage bookings and the account. It is a Next.js (App Router) app in TypeScript. The API lives in its own repository, [go-rent](https://github.com/Razzaq44/go-rent); this repository has no backend code.
 
-The look is written down in [`DESIGN.md`](DESIGN.md) (Corporate Functional, one orange accent, light theme only) and every value in the CSS comes from it. The rules behind it are the `ui-ux-rules` skill.
+The look is written down in [`DESIGN.md`](DESIGN.md) (Corporate Functional, white and bright blue, light and dark theme) and every value in the CSS comes from it. The rules behind it are the `ui-ux-rules` skill.
 
 ## Run it
 

@@ -310,4 +310,25 @@ describe('a booking in other states', () => {
     expect(await screen.findByText('We could not find that booking')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Back to my bookings' })).toHaveAttribute('href', '/bookings')
   })
+
+  it('shows the steps with payment as the current one while the car is held', async () => {
+    openBooking()
+    await screen.findByRole('heading', { level: 1, name: 'Honda Brio' })
+    const steps = screen.getByRole('list', { name: 'Booking steps' })
+    expect(within(steps).getByText('Pay').closest('li')).toHaveAttribute('aria-current', 'step')
+    expect(within(steps).getByText(/Choose a car/).closest('li')).toHaveAttribute('data-state', 'done')
+  })
+
+  it('marks every step done once the booking is confirmed, and shows no steps for a cancelled one', async () => {
+    openBooking(booking({ status: 'confirmed', hold_expires_at: null }))
+    await screen.findByText('Payment received')
+    const steps = screen.getByRole('list', { name: 'Booking steps' })
+    expect(within(steps).getAllByRole('listitem').map((item) => item.getAttribute('data-state'))).toEqual(['done', 'done', 'done'])
+  })
+
+  it('shows no steps for a booking that was cancelled', async () => {
+    openBooking(booking({ status: 'cancelled', hold_expires_at: null }))
+    await screen.findByText('This booking was cancelled.')
+    expect(screen.queryByRole('list', { name: 'Booking steps' })).not.toBeInTheDocument()
+  })
 })

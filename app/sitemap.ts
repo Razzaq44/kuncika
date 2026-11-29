@@ -5,7 +5,7 @@ import { siteUrl } from '../src/lib/site'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const entries: MetadataRoute.Sitemap = [{ url: `${siteUrl}/` }]
+  const entries: MetadataRoute.Sitemap = [{ url: `${siteUrl}/` }, { url: `${siteUrl}/help` }]
   try {
     for (let page = 1; page <= 50; page++) {
       const result = await listCars({ page, per_page: 100 })

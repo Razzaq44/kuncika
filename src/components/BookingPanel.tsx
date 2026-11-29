@@ -5,19 +5,24 @@ import { Link, useLocation, useNavigate } from '~nav'
 import { asApiError } from '../api/errors'
 import { createBooking, resendVerification, type CarDetail, type Schemas } from '../api/queries'
 import { useAuth } from '../auth/AuthContext'
+import { useLocale, useT } from '../i18n/I18nContext'
+import { useErrorText } from '../i18n/useErrorText'
 import { daysBetween, formatShortDate, overlaps, validateRange } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
-import { priceOf, rentalTypeLabel, type RentalType } from '../lib/rental'
+import { priceOf, type RentalType } from '../lib/rental'
 import { useForm } from '../lib/useForm'
 import { Alert } from './Alert'
 import { Button } from './Button'
 import { PriceSummary } from './PriceSummary'
 import { TextField } from './TextField'
 
-type Props = { car: CarDetail; unavailable: Schemas['UnavailableRange'][]; initial: { from: string; to: string } }
+type Props = { car: CarDetail; unavailable: Schemas['UnavailableRange'][]; initial: { from: string; to: string; rental?: string } }
 
 export function BookingPanel({ car, unavailable, initial }: Props) {
   const { user } = useAuth()
+  const t = useT()
+  const locale = useLocale()
+  const errorText = useErrorText()
   const navigate = useNavigate()
   const location = useLocation()
   const [failure, setFailure] = useState<string | null>(null)
@@ -25,10 +30,10 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
   const [resent, setResent] = useState<string | null>(null)
   const idempotencyKey = useRef(crypto.randomUUID())
 
-  const form = useForm({ start: initial.from, end: initial.to, rental_type: 'self_drive' }, (values) => {
-    const problems = validateRange({ start: values.start, end: values.end })
+  const form = useForm({ start: initial.from, end: initial.to, rental_type: initial.rental === 'with_driver' ? 'with_driver' : 'self_drive' }, (values) => {
+    const problems = validateRange({ start: values.start, end: values.end }, new Date(), locale)
     if (!problems.start && !problems.end && overlaps({ start: values.start, end: values.end }, unavailable)) {
-      return { ...problems, end: 'This car is not free for part of these dates. Choose other dates.' }
+      return { ...problems, end: t('panel.overlap') }
     }
     return problems
   })
@@ -38,12 +43,12 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
     idempotencyKey.current = crypto.randomUUID()
   }, [start, end, rentalType])
 
-  const problems = validateRange({ start, end })
+  const problems = validateRange({ start, end }, new Date(), locale)
   const ready = !problems.start && !problems.end
   const days = ready ? daysBetween(start, end) : 0
   const price = ready ? priceOf(days, car.daily_rate, car.driver_daily_fee, rentalType as RentalType) : null
   const unverified = user !== null && !user.email_verified
-  const next = `${location.pathname}?${new URLSearchParams({ from: start, to: end }).toString()}`
+  const next = `${location.pathname}?${new URLSearchParams({ from: start, to: end, ...(rentalType === 'with_driver' ? { rental: rentalType } : {}) }).toString()}`
 
   const submit = form.submit(async (values) => {
     setBusy(true)
@@ -57,7 +62,7 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
       if (problem.fields.start_date) fields.start = problem.fields.start_date
       if (problem.fields.end_date) fields.end = problem.fields.end_date
       if (Object.keys(fields).length > 0) form.setServerErrors(fields)
-      else setFailure(problem.message)
+      else setFailure(errorText(problem))
     } finally {
       setBusy(false)
     }
@@ -67,76 +72,84 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
     setResent(null)
     try {
       await resendVerification()
-      setResent('We sent the link again. It can take a minute to arrive.')
+      setResent(t('panel.linkSent'))
     } catch (error) {
-      setResent(asApiError(error).message)
+      setResent(errorText(asApiError(error)))
     }
   }
 
   return (
     <form className="panel stack" onSubmit={submit} noValidate aria-labelledby="book-title">
-      <h2 id="book-title">Book this car</h2>
+      <h2 id="book-title">{t('panel.title')}</h2>
       {unavailable.length > 0 && (
         <div>
-          <p className="label">Not free on</p>
+          <p className="label">{t('panel.notFree')}</p>
           <ul>
             {unavailable.map((range) => (
               <li key={`${range.start_date}-${range.end_date}`}>
-                {formatShortDate(range.start_date)} to {formatShortDate(range.end_date)}
+                {t('common.dateRange', { from: formatShortDate(range.start_date, locale), to: formatShortDate(range.end_date, locale) })}
               </li>
             ))}
           </ul>
         </div>
       )}
-      <p className="muted">All fields are required.</p>
+      <p className="muted">{t('panel.required')}</p>
       <div className="form-row form-row-2">
-        <TextField label="Pickup date" type="date" autoComplete="off" {...form.bind('start')} />
-        <TextField label="Return date" type="date" autoComplete="off" {...form.bind('end')} />
+        <TextField label={t('catalog.pickup')} type="date" autoComplete="off" {...form.bind('start')} />
+        <TextField label={t('catalog.return')} type="date" autoComplete="off" {...form.bind('end')} />
       </div>
       <fieldset className="fieldset field">
-        <legend>Rental type</legend>
+        <legend>{t('panel.rentalType')}</legend>
         {(['self_drive', 'with_driver'] as const).map((type) => (
           <label key={type} className="choice">
             <input type="radio" name="rental_type" value={type} checked={rentalType === type} onChange={() => form.setValue('rental_type', type)} />
             <span>
-              {rentalTypeLabel[type]}
-              {type === 'with_driver' && <span className="muted"> (+ {formatRupiah(car.driver_daily_fee)} per day)</span>}
+              {t(`rental.${type}`)}
+              {type === 'with_driver' && <span className="muted"> {t('panel.driverFee', { fee: formatRupiah(car.driver_daily_fee) })}</span>}
             </span>
           </label>
         ))}
-        {rentalType === 'with_driver' && <p className="hint">Your driver&apos;s name and phone number appear after you pay.</p>}
+        {rentalType === 'with_driver' && <p className="hint">{t('panel.driverNote')}</p>}
       </fieldset>
 
       {price ? (
         <div className="stack-small">
           <PriceSummary price={price} dailyRate={car.daily_rate} driverDailyFee={car.driver_daily_fee} rentalType={rentalType as RentalType} />
-          <p className="muted">The return day is not charged.</p>
+          <p className="muted">{t('common.returnDayFree')}</p>
         </div>
       ) : (
-        <p className="muted">Choose your dates to see the price.</p>
+        <p className="muted">{t('panel.choose')}</p>
       )}
 
       {failure && <Alert kind="error">{failure}</Alert>}
       {unverified && (
-        <Alert kind="warning" title="Verify your email first">
-          <p>We sent a link to {user?.email} when you registered. Open it, then come back to book.</p>
+        <Alert kind="warning" title={t('panel.verifyTitle')}>
+          <p>{t('panel.verifyBody', { email: user?.email ?? '' })}</p>
           <button type="button" className="btn" onClick={resend}>
-            Send the link again
+            {t('panel.sendLink')}
           </button>
           {resent && <p role="status">{resent}</p>}
         </Alert>
       )}
 
-      {user ? (
-        <Button type="submit" className="btn btn-primary" busy={busy} disabled={unverified}>
-          Book for these dates
-        </Button>
-      ) : (
-        <Link className="btn btn-primary" to={`/login?next=${encodeURIComponent(next)}`}>
-          Sign in to book
-        </Link>
-      )}
-      <p className="muted">We hold the car while you pay. Nothing is charged until you pay.</p>
+      <p className="muted">{t('panel.hold')}</p>
+      <div className="book-bar">
+        {price && (
+          <p className="book-total">
+            <span className="muted">{t('common.total')}</span>
+            <span className="book-amount">{formatRupiah(price.total)}</span>
+          </p>
+        )}
+        {user ? (
+          <Button type="submit" className="btn btn-primary" busy={busy} disabled={unverified}>
+            {t('panel.book')}
+          </Button>
+        ) : (
+          <Link className="btn btn-primary" to={`/login?next=${encodeURIComponent(next)}`}>
+            {t('panel.signInToBook')}
+          </Link>
+        )}
+      </div>
     </form>
   )
 }
