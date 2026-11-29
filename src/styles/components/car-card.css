@@ -46,6 +46,15 @@
   text-decoration: none;
 }
 
+.car-card-link:focus-visible {
+  outline: none;
+}
+
+.car-card:has(.car-card-link:focus-visible) {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: 2px;
+}
+
 .car-photo {
   aspect-ratio: 16 / 10;
   overflow: hidden;

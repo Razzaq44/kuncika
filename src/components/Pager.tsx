@@ -11,8 +11,10 @@ export function Pager({ page, perPage, total, onPage }: Props) {
     <nav className="pager" aria-label={t('pager.label')}>
       <div className="pager-slot pager-prev">
         {page > 1 && (
-          <button type="button" className="btn" aria-describedby="pager-status" onClick={() => onPage(page - 1)}>
-            {t('pager.previous')}
+          <button type="button" className="btn pager-step" aria-label={t('pager.previous')} title={t('pager.previous')} aria-describedby="pager-status" onClick={() => onPage(page - 1)}>
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M15 6l-6 6 6 6" />
+            </svg>
           </button>
         )}
       </div>
@@ -36,8 +38,10 @@ export function Pager({ page, perPage, total, onPage }: Props) {
       </ol>
       <div className="pager-slot pager-next">
         {page < pages && (
-          <button type="button" className="btn" aria-describedby="pager-status" onClick={() => onPage(page + 1)}>
-            {t('pager.next')}
+          <button type="button" className="btn pager-step" aria-label={t('pager.next')} title={t('pager.next')} aria-describedby="pager-status" onClick={() => onPage(page + 1)}>
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M9 6l6 6-6 6" />
+            </svg>
           </button>
         )}
       </div>

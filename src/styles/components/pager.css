@@ -8,7 +8,11 @@
 
 .pager-slot {
   display: flex;
-  min-width: 9rem;
+  min-width: var(--control-height);
+}
+
+.pager-step {
+  padding-inline: 0;
 }
 
 .pager-prev {
