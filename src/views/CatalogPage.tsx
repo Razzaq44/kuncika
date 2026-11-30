@@ -7,7 +7,7 @@ import { Alert } from '../components/Alert'
 import { CarCard } from '../components/CarCard'
 import { CatalogInfo } from '../components/CatalogInfo'
 import { Highlights } from '../components/Highlights'
-import { PromoBanner, type Banner } from '../components/PromoBanner'
+import { PromoBanners, type Banner } from '../components/PromoBanner'
 import { PageSize, Pager } from '../components/Pager'
 import { SelectField, TextField } from '../components/TextField'
 import { FilterSheet, type SheetValues } from '../components/FilterSheet'
@@ -25,7 +25,7 @@ import { useTitle } from '../lib/useTitle'
 
 type Initial = Awaited<ReturnType<typeof listCars>>
 
-export function CatalogPage({ initial, summary, banner }: { initial?: Initial; summary?: CatalogSummary; banner?: Banner | null }) {
+export function CatalogPage({ initial, summary, banners }: { initial?: Initial; summary?: CatalogSummary; banners?: Banner[] }) {
   const [params, setParams] = useSearchParams()
   const t = useT()
   const locale = useLocale()
@@ -131,7 +131,7 @@ export function CatalogPage({ initial, summary, banner }: { initial?: Initial; s
 
   return (
     <div className="stack-large">
-      {banner && <PromoBanner banner={banner} />}
+      <PromoBanners banners={banners ?? []} />
       <section className="band" aria-labelledby="search-title">
         <div className="band-top">
           <div className="stack-small">

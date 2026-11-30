@@ -210,7 +210,7 @@ describe('the catalog', () => {
 
   it('shows the promotion banner the partner set, above the search', async () => {
     mockApi({ 'GET /cars': list([car()]) })
-    renderApp(<CatalogPage banner={{ title: 'Year-end rates', text: 'Book early.', link: '/', link_label: 'See cars' }} />)
+    renderApp(<CatalogPage banners={[{ id: 'b1', image_url: null, title: 'Year-end rates', text: 'Book early.', link: '/', link_label: 'See cars' }]} />)
     const heading = await screen.findByRole('heading', { name: 'Year-end rates' })
     const search = screen.getByRole('heading', { level: 1 })
     expect(heading.compareDocumentPosition(search) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
@@ -218,7 +218,7 @@ describe('the catalog', () => {
 
   it('shows no banner when the partner has none', async () => {
     mockApi({ 'GET /cars': list([car()]) })
-    renderApp(<CatalogPage banner={null} />)
+    renderApp(<CatalogPage banners={[]} />)
     await screen.findByText('Honda Brio 2023')
     expect(document.querySelector('.promo')).toBeNull()
   })

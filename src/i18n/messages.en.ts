@@ -327,6 +327,12 @@ export const en = {
   'auth.asideFree': 'See which cars are free on your dates.',
   'auth.asideHold': 'We hold the car for you while you pay.',
   'auth.asideCancel': 'Cancel from My bookings; any refund depends on the days left.',
+  'promo.carousel': 'Promotions',
+  'promo.slide': 'Banner {n} of {total}',
+  'promo.previous': 'Previous banner',
+  'promo.next': 'Next banner',
+  'promo.pause': 'Pause the banners',
+  'promo.play': 'Play the banners',
 
   'notFound.title': 'Page not found',
   'notFound.heading': 'We could not find that page',
