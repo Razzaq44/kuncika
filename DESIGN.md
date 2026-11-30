@@ -283,3 +283,6 @@ Car cards have no border, no blue border on hover and no lift: the white card si
 ## Back link underline, cards have a thin shadow (2026-11-30)
 - Only the back link is underlined on hover (P-04); every other hover keeps its tint or border change (menu, chips, account links, buttons).
 - Car cards, the sign-in card, panels, booking rows and the filter panel have no border; one thin shadow (`--shadow-card`) lifts them (P-11). A card's hover is the photo zoom only. This replaces the 2px blue outline.
+
+## Result count (2026-11-30)
+The count of cars is no longer shown above the list: the owner did not want it, and with it the page-size choice dropped to a row of its own under the type chips. The count stays in the page as a visually hidden live region ("37 cars", "37 mobil"), so a screen reader still hears it change after a filter, and the page size sits at the right end of the chips row. The admin lists keep their short count ("6 bookings").

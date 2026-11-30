@@ -138,7 +138,6 @@ export const id: Record<MessageKey, Message> = {
   'catalog.headlineNoDates': 'Pilih tanggal Anda',
   'catalog.leadDates': '{days}. Mobil-mobil ini kosong selama seluruh masa sewa.',
   'catalog.count': { one: '{count} mobil', other: '{count} mobil' },
-  'catalog.range': '{from}–{to} dari {total} mobil',
   'catalog.countFree': ' kosong di tanggal ini',
   'catalog.bothOrNeither': 'Isi kedua tanggal, atau kosongkan keduanya.',
   'catalog.rental': 'Jenis sewa',

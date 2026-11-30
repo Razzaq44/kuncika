@@ -190,10 +190,8 @@ export function CatalogPage({ initial, summary, banners }: { initial?: Initial; 
         </div>
         {state.status === 'ready' && state.data.data.length > 0 && (
           <div className="results-meta">
-            <p role="status" className="results-count">
-              {state.data.meta.total > state.data.meta.per_page
-                ? t('catalog.range', { from: (state.data.meta.page - 1) * state.data.meta.per_page + 1, to: Math.min(state.data.meta.page * state.data.meta.per_page, state.data.meta.total), total: state.data.meta.total })
-                : t('catalog.count', { count: state.data.meta.total })}
+            <p role="status" className="results-count visually-hidden">
+              {t('catalog.count', { count: state.data.meta.total })}
               {hasDates ? t('catalog.countFree') : ''}
             </p>
             {state.data.meta.total > pageSizes[0] && <PageSize value={state.data.meta.per_page} sizes={pageSizes} onChange={changePageSize} />}

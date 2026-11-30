@@ -304,34 +304,33 @@ describe('the catalog', () => {
     expect(await screen.findByText('Rp 500.000 / day')).toBeInTheDocument()
   })
 
-  it('says which cars are on the page when the results run to several pages, beside the type chips', async () => {
+  it('says how many cars there are when the results run to several pages, beside the type chips', async () => {
     mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 30, page: new URL(request.url).searchParams.get('page') === '2' ? 2 : 1 })), { status: 200 }) })
     renderApp(<CatalogPage />)
-    expect(await screen.findByText('1–10 of 30 cars')).toBeInTheDocument()
-    expect(screen.getByText('1–10 of 30 cars').closest('.results-head')).toContainElement(screen.getByRole('group', { name: 'Type of car' }))
+    expect(await screen.findByText('30 cars')).toBeInTheDocument()
+    expect(screen.getByText('30 cars').closest('.results-head')).toContainElement(screen.getByRole('group', { name: 'Type of car' }))
     await userEvent.click(screen.getByRole('button', { name: 'Next page' }))
-    expect(await screen.findByText('11–20 of 30 cars')).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: 'Page 2' })).toHaveAttribute('aria-current', 'page')
+    expect(screen.getByText('30 cars')).toBeInTheDocument()
   })
 
   it('offers numbered pages and jumps to the one clicked', async () => {
     const calls = mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 100, page: Number(new URL(request.url).searchParams.get('page') ?? 1) })), { status: 200 }) })
     renderApp(<CatalogPage />)
-    await screen.findByText('1–10 of 100 cars')
+    await screen.findByText('100 cars')
     const pager = within(screen.getByRole('navigation', { name: 'Pages' }))
     expect([...pager.getByRole('list').querySelectorAll('li')].map((item) => item.textContent)).toEqual(['1', '2', '3', '4', '5', '…', '10'])
     await userEvent.click(pager.getByRole('button', { name: 'Page 3' }))
-    await screen.findByText('21–30 of 100 cars')
-    expect(calls.at(-1)?.search).toContain('page=3')
+    await waitFor(() => expect(calls.at(-1)?.search).toContain('page=3'))
     expect(within(screen.getByRole('navigation', { name: 'Pages' })).getByRole('button', { name: 'Page 3' })).toHaveAttribute('aria-current', 'page')
   })
 
   it('lets the visitor choose how many cars to show and starts again from the first page', async () => {
     const calls = mockApi({ 'GET /cars': (request: Request) => new Response(JSON.stringify(list([car()], { total: 100, page: Number(new URL(request.url).searchParams.get('page') ?? 1), per_page: Number(new URL(request.url).searchParams.get('per_page') ?? 12) })), { status: 200 }) })
     renderApp(<CatalogPage />, { route: '/?page=3' })
-    await screen.findByText('25–36 of 100 cars')
+    await screen.findByText('100 cars')
     await userEvent.selectOptions(screen.getByLabelText('Per page'), '48')
-    await screen.findByText('1–48 of 100 cars')
-    expect(calls.at(-1)?.search).toContain('per_page=48')
+    await waitFor(() => expect(calls.at(-1)?.search).toContain('per_page=48'))
     expect(calls.at(-1)?.search).toContain('page=1')
   })
 })

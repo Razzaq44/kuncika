@@ -138,7 +138,6 @@ export const en = {
   'catalog.headlineNoDates': 'Choose your dates',
   'catalog.leadDates': '{days}. These cars are free for the whole rental.',
   'catalog.count': { one: '{count} car', other: '{count} cars' },
-  'catalog.range': '{from}–{to} of {total} cars',
   'catalog.countFree': ' free for these dates',
   'catalog.bothOrNeither': 'Choose both dates or neither.',
   'catalog.rental': 'Rental',
