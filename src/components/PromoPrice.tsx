@@ -26,16 +26,20 @@ export function PromoPrice({ dailyPrice, promotion, days = null, showNote = true
   )
 }
 
-export function PromoNote({ promotion, compact = false }: { promotion: Promotion; compact?: boolean }) {
+export function PromoNote({ promotion, compact = false, part = 'all' }: { promotion: Promotion; compact?: boolean; part?: 'all' | 'tag' | 'details' }) {
   const t = useT()
   const locale = useLocale()
   const details = [compact ? null : promotion.name, promotion.ends_at && t('promo.until', { when: formatDateTime(promotion.ends_at, locale) }), promotion.min_days && t('promo.minDays', { days: promotion.min_days })].filter(Boolean).join(' · ')
+  const tag = (
+    <span className="promo-tag">
+      {promotion.discount_type === 'percent' ? t('promo.percentTag', { value: promotion.discount_value }) : t('promo.fixedTag', { amount: formatRupiah(promotion.discount_value) })}
+    </span>
+  )
+  if (part === 'tag') return tag
+  if (part === 'details') return details ? <p className="promo-line muted">{details}</p> : null
   return (
     <p className="promo-line">
-      <span className="promo-tag">
-        {promotion.discount_type === 'percent' ? t('promo.percentTag', { value: promotion.discount_value }) : t('promo.fixedTag', { amount: formatRupiah(promotion.discount_value) })}
-      </span>{' '}
-      <span className="muted">{details}</span>
+      {tag} <span className="muted">{details}</span>
     </p>
   )
 }

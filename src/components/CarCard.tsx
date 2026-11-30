@@ -21,6 +21,7 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
     <li className="car-card" data-photo={car.thumbnail_url ? 'yes' : 'no'}>
       <Link className="car-card-link" to={`/cars/${car.slug}${search}`}>
         <div className="car-photo">
+          {car.promotion && <PromoNote promotion={car.promotion} compact part="tag" />}
           {car.thumbnail_url ? (
             <img className="photo" src={car.thumbnail_url} srcSet={photoSrcSet(car.thumbnail_url, [500])} sizes="(min-width: 960px) calc((100vw - 400px) / 2), (min-width: 600px) 45vw, 100vw" alt="" width="640" height="480" loading="lazy" />
           ) : (
@@ -37,7 +38,7 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
         <div className="car-card-body">
           <h2>{title}</h2>
           <Specs car={car} />
-          {car.promotion && <PromoNote promotion={car.promotion} compact />}
+          {car.promotion && <PromoNote promotion={car.promotion} compact part="details" />}
         </div>
         <div className="car-card-aside">
           <div>

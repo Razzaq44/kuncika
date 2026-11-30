@@ -124,6 +124,16 @@
   gap: var(--space-3);
 }
 
+.row-end {
+  justify-content: flex-end;
+}
+
+form > .btn {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
+
 .muted {
   color: var(--muted);
 }

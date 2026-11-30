@@ -29,13 +29,13 @@ export function ConfirmDialog({ open, title, confirmLabel, keepLabel, busy, onCo
       <div className="stack">
         <h2 id="confirm-title">{title}</h2>
         <div>{children}</div>
-        <div className="row">
-          <Button type="button" className="btn btn-danger" onClick={onConfirm} busy={busy}>
-            {confirmLabel}
-          </Button>
+        <div className="row row-end">
           <button type="button" className="btn" onClick={onClose} disabled={busy}>
             {keepLabel}
           </button>
+          <Button type="button" className="btn btn-danger" onClick={onConfirm} busy={busy}>
+            {confirmLabel}
+          </Button>
         </div>
       </div>
     </dialog>

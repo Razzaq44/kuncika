@@ -83,11 +83,11 @@ The header stays white (`surface`) so the page reads open and trustworthy; the o
 
 **Screen jobs and decisions (U-01).** Catalog: choose the dates, then a car; the one decision is the dates. Car page: decide on this car for these dates; the one decision is "book".
 
-**Signature (M-06): the road.** A dashed center line, drawn with a 3 to 4px dashed border (no gradient, C-07), runs through the product: under the blue band when there is no banner, between the photo and the price of every car card, between the steps of the booking flow and under the booking panel title. One motif, one meaning: the way from search to pickup. Reason: it comes from the subject (a road) and ties the pages together; see M-09 for the log.
+**Signature (M-06): the road.** A dashed center line, drawn with a 3 to 4px dashed border (no gradient, C-07), marks a way from one step to the next: under the blue band when there is no banner and between the steps of the booking flow. It is not used on cards or panel titles: the owner found a dashed line between a card's facts and its price read as a ticket perforation, which the product is not (2026-11-30), so those use a plain 2px tinted line. One motif, one meaning: the way from search to pickup; see M-09 for the log.
 
 **Three details from the subject (M-07).** The road center line (structure, above). The "return day is not charged" rule, shown wherever a total is shown (content). The category, seats, gearbox and fuel of the car as four spec tags on the car page (content).
 
-**Layout changes.** The promotion banner is full-bleed, flush under the header with no margin or radius, and the search card straddles its bottom edge; without a banner the same place holds a 152px blue band with a road line under it. The catalog is three columns of 4:3 cards from 1200px (two from 600px) beside a 320px filter panel; chips are pills; prices are set in the brand blue. The booking steps are round marks joined by the road, the footer has rounded top corners, and the car page shows spec tags as pills, a larger price, 72x56px thumbnails and a booking panel with a 2px edge and a road under its title.
+**Layout changes.** The promotion banner is full-bleed, flush under the header with no margin or radius, and the search card straddles its bottom edge; without a banner the same place holds a 152px blue band with a road line under it. The catalog is three columns of 4:3 cards from 1200px (two from 600px) beside a 320px filter panel; chips are pills; prices are set in the brand blue. The booking steps are round marks joined by the road, the footer has rounded top corners, and the car page shows spec tags as pills, a larger price, 72x56px thumbnails and a booking panel with a 2px edge and a plain tinted line under its title.
 
 ### Page content review, 2026-11-30
 
@@ -107,6 +107,12 @@ The owner asked whether every block on the catalog earns its place, since the pr
 | Footer | keep | currency and time zone note, help link, language |
 
 Result: from the top of the page a visitor meets a banner, the dates, the types and the cars, in that order. The measured effect: the page has one element in the action color (the search button) and 320 tests pass (11 tests for the removed blocks were deleted, one test was added to keep them out).
+
+### Car card and right-aligned actions, 2026-11-30
+
+The owner liked the banner and the filter panel and did not like the first Playful card, so only the card was redesigned. The photo is inset in the card with an 8px margin and a 12px radius (outer 20px minus 8px, D-02); the discount tag moved from the text onto the photo corner as a pill on `surface`, so the price block says only the price; the four specs sit in an aligned two-column grid instead of a wrapping line; a plain 2px tinted line separates the facts from the footer row (the dashed road was removed from cards on the owner's feedback, it read as a ticket perforation); the footer has the price at the left and the "View car" button at the right end (P-07), dropping to its own right-aligned row only when the card is too narrow. The end time of the promotion stays under the specs.
+
+P-07, reaffirmed by the owner on 2026-11-30: every form action sits at the right end of its row. A submit button that is a direct child of a form is a block at the right edge (`form > .btn`); the booking bar pushes its last item to the right; the confirmation dialog now lists the plain "keep" button first and the danger or primary button last, at the right.
 
 **Never (style Playful, this product):** thin hairlines on controls, cold gray surfaces, a third accent hue, gradients, decorative shapes that carry no meaning (the road is the only one), emoji as decoration.
 
