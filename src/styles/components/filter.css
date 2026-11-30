@@ -70,7 +70,6 @@
   background: var(--panel);
   border: var(--line-width) solid var(--panel-line);
   border-radius: var(--radius-box);
-  box-shadow: var(--shadow-1);
 }
 
 @media (min-width: 960px) {

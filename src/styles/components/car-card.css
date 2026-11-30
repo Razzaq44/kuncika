@@ -23,15 +23,14 @@
   grid-template-rows: subgrid;
   margin-bottom: var(--space-3);
   background: var(--surface);
-  border: var(--line-width) solid var(--rule);
+  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
-  box-shadow: var(--shadow-1);
   overflow: hidden;
-  transition: box-shadow var(--fade), transform var(--fade);
+  transition: border-color var(--fade), transform var(--fade);
 }
 
 .car-card:hover {
-  box-shadow: var(--shadow-2);
+  border-color: var(--brand-text);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -78,7 +77,6 @@
   padding: 2px var(--space-3);
   background: var(--surface);
   border-radius: var(--radius-tag);
-  box-shadow: var(--shadow-1);
 }
 
 .photo {

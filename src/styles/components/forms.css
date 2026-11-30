@@ -84,9 +84,8 @@
   max-width: 480px;
   padding: var(--space-5);
   background: var(--surface);
-  border: var(--line-width) solid var(--rule);
+  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
-  box-shadow: var(--shadow-1);
 }
 
 .fieldset {

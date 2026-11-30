@@ -36,7 +36,7 @@
   color: var(--text);
   border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow);
 }
 
 .datepop .rdp-root {

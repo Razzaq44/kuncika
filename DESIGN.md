@@ -36,7 +36,7 @@ What this design does not copy: their several brand colors, promo blocks and ill
 
 - **Radius (style Playful):** 12px controls, 20px cards, the search card, panels and dialogs, full (999px) only for chips, spec tags and step marks. Nested radius (D-02) is waived as before: photos are clipped by the card, and controls sit 16px or more from a container corner. Every radius is drawn as a squircle (D-04).
 - **Border:** 1px `--line` on inputs (they identify a control, 3:1); 2px `--panel-line` on chips, spec tags, the thumbnails and the booking panel; the dashed 3px `--panel-line` is the road motif below. 1px `--rule` stays on rows and the header.
-- **Elevation, two levels, each two layers tinted with the brand blue (D-01, style Playful):** `shadow-1` resting `0 2px 4px rgb(2 91 166 / 0.08), 0 6px 18px rgb(2 91 166 / 0.08)` for cards and the gallery; `shadow-2` raised `0 4px 8px rgb(2 91 166 / 0.10), 0 12px 32px rgb(2 91 166 / 0.14)` for the search card, a card under the pointer and the sticky booking summary.
+- **Elevation (changed 2026-11-30):** one neutral level, `--shadow` `0 2px 6px rgb(27 39 55 / 0.08), 0 8px 24px rgb(27 39 55 / 0.12)`, only for floating elements: the date calendar, the confirmation dialog, the search card laid over the banner and the sticky pay card. Resting cards, panels, the gallery and the booking cards have no shadow and are told apart by a 2px `panel-line` edge and the tints. The first Playful build gave every card a blue-tinted two-layer shadow; the owner called it AI slop and asked for it to go, and the audit's `shadowedStatic` now returns an empty list on the catalog, car and sign-in pages.
 - **Motion:** a shadow or background change of at most 150 ms on state changes; none under `prefers-reduced-motion`. The only loop is the spinner inside a busy button, replaced by a static ring under reduced motion (I-06, A-06).
 
 ### Layout
@@ -136,6 +136,10 @@ The owner asked for the banner to show only its dots: the pause, previous and ne
 **Content review (U-07).** Kept: status, code, car, dates, hold time left, amount, payment state, price breakdown, history, cancel. Changed: the page had no photo, so the car looked anonymous; the booking page now opens with the car's photo, status and code, name and dates in one card. The pay card moved from a full-width block above the details to a sticky card beside the car (desktop) or directly under the car card (phone), so the action and the time left are in view without scrolling; "Cancel this booking" moved into the same card, with the plain danger button first and "Pay Rp ..." last at the right end (P-07). A confirmed booking shows its message and the cancel button at the right in the same column.
 
 **Look.** The photo card uses the 2px `panel-line` edge, an inset 16:9 photo with the 12px radius, the status pill and the code on one row, and the dates under the name. The time left is set at the lead size. In My bookings the cards take the same 2px edge, a plain tinted line above the total, and the total in the brand blue; the pay button stays at the right end of the row. No dashed line is used on these pages (see the car card note).
+
+### Shadows, 2026-11-30
+
+The sign-in redesign tried a brand panel and a strong shadow on the form card; the owner preferred the previous page and named the blue shadow glow as the template look. It was reverted, and the shadow was then removed from every static card (car cards, panels, the gallery, the booking hero and rows, the filter panel, the form card), keeping it only for floating elements. Hover on a car card is now an edge in `brand-text` and a 2px lift instead of a bigger shadow.
 
 **Never (style Playful, this product):** thin hairlines on controls, cold gray surfaces, a third accent hue, gradients, decorative shapes that carry no meaning (the road is the only one), emoji as decoration.
 

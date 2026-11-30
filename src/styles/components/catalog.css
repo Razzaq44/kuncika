@@ -51,7 +51,7 @@
   background: var(--surface);
   color: var(--text);
   border-radius: var(--radius-box);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow);
 }
 
 .search-card .filters {

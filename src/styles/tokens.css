@@ -57,8 +57,7 @@
   --danger-tint: color-mix(in srgb, var(--danger) 12%, var(--surface));
   --neutral-tint: color-mix(in srgb, var(--muted) 12%, var(--surface));
 
-  --shadow-1: 0 2px 4px rgb(2 91 166 / 0.08), 0 6px 18px rgb(2 91 166 / 0.08);
-  --shadow-2: 0 4px 8px rgb(2 91 166 / 0.1), 0 12px 32px rgb(2 91 166 / 0.14);
+  --shadow: 0 2px 6px rgb(27 39 55 / 0.08), 0 8px 24px rgb(27 39 55 / 0.12);
 
   color-scheme: light;
 }
@@ -87,8 +86,7 @@
   --warning: #e7b369;
   --danger: #ffa194;
 
-  --shadow-1: 0 1px 2px rgb(3 7 18 / 0.4), 0 2px 8px rgb(3 7 18 / 0.3);
-  --shadow-2: 0 1px 2px rgb(3 7 18 / 0.5), 0 8px 24px rgb(3 7 18 / 0.5);
+  --shadow: 0 1px 2px rgb(3 7 18 / 0.5), 0 8px 24px rgb(3 7 18 / 0.5);
 
   color-scheme: dark;
 }

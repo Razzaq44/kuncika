@@ -82,7 +82,7 @@ dialog {
   color: var(--text);
   border: var(--line-width) solid var(--rule);
   border-radius: var(--radius-box);
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--shadow);
 }
 
 dialog::backdrop {
