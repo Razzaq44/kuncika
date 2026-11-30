@@ -76,8 +76,8 @@
 .panel {
   padding: var(--space-4);
   background: var(--surface);
-  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
 }
 
 .panel h2:first-child {
@@ -112,8 +112,8 @@
   display: grid;
   overflow: hidden;
   background: var(--surface);
-  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
 }
 
 .booking-hero-photo {
@@ -145,8 +145,8 @@
   gap: var(--space-2);
   padding: var(--space-4);
   background: var(--surface);
-  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
 }
 
 .slip {
@@ -304,8 +304,6 @@
   align-items: center;
   gap: var(--space-1);
   min-height: var(--control-height);
-  margin-left: calc(var(--space-2) * -1);
-  padding: 0 var(--space-3) 0 var(--space-2);
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
@@ -313,7 +311,7 @@
 }
 
 .back-link:hover {
-  background: var(--neutral-tint);
+  text-decoration: underline;
 }
 
 .booking-row {

@@ -271,3 +271,15 @@ Gradients, decorative shapes, a third shadow level, pure black shadows, solid fi
 
 ## Dropdown arrow (P-09)
 The arrow of every select sits 16px from the right edge, the same distance as the text from the left edge (`.select-wrap::after`).
+
+## Car cards are seamless (2026-11-30)
+Car cards have no border, no blue border on hover and no lift: the white card sits on the tinted page and the photo zooms a little on hover. The owner dislikes the blue outline.
+
+## Sign-in card, banner inset, promo line (2026-11-30)
+- The narrow form card (sign-in, register, reset) has no border, like the car cards (P-11).
+- Banner text keeps at least 24px from the banner's edge on a phone (P-12); on a wide screen it stays 24px inside the content column.
+- Cards and prices no longer show when a promotion ends (P-13); the tag, the name and the minimum days stay.
+
+## Hover is an underline, cards have a thin shadow (2026-11-30)
+- Hover on the top menu, back links, "Forgot your password?", account links, plain-text buttons, chips and a car card's title is an underline (P-04). Filled and bordered buttons still change their tint.
+- Car cards, the sign-in card, panels, booking rows and the filter panel have no border; one thin shadow (`--shadow-card`) lifts them (P-11). This replaces the 2px blue outline and the earlier "no shadow" note for the sign-in card.

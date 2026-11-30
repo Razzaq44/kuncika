@@ -23,21 +23,16 @@
   grid-template-rows: subgrid;
   margin-bottom: var(--space-3);
   background: var(--surface);
-  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
   overflow: hidden;
-  transition: border-color var(--fade), transform var(--fade);
 }
 
-.car-card:hover {
-  border-color: var(--brand-text);
+.car-card:hover h2 {
+  text-decoration: underline;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .car-card:hover {
-    transform: translateY(-2px);
-  }
-
   .car-card:hover .photo {
     transform: scale(1.04);
   }

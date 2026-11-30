@@ -374,14 +374,14 @@ describe('the filter sheet on a narrow screen', () => {
 describe('promotions on the cards', () => {
   const flash = { name: 'Flash sale', code: null, discount_type: 'percent' as const, discount_value: 20, ends_at: '2099-12-02T16:00:00Z', min_days: null }
 
-  it('shows the regular price struck out, the tag, the end time and the discounted total', async () => {
+  it('shows the regular price struck out, the tag and the discounted total, without the end time', async () => {
     mockApi({ 'GET /cars': list([car({ promotion: flash })]) })
     renderApp(<CatalogPage />, { route: `/?from=${start}&to=${end}` })
     await screen.findByRole('heading', { name: 'Honda Brio 2023' })
     expect(screen.getByText('Rp 350.000', { selector: 's' })).toBeInTheDocument()
     expect(screen.getByText('Rp 280.000 / day')).toBeInTheDocument()
     expect(screen.getByText('−20%')).toBeInTheDocument()
-    expect(screen.getByText('Until 2 Dec 2099, 23:00 WIB')).toBeInTheDocument()
+    expect(screen.queryByText(/Until 2 Dec/)).not.toBeInTheDocument()
     expect(screen.queryByText(/Flash sale/)).not.toBeInTheDocument()
     expect(screen.getByText('Rp 840.000 for 3 days')).toBeInTheDocument()
   })

@@ -1,5 +1,4 @@
-import { useLocale, useT } from '../i18n/I18nContext'
-import { formatDateTime } from '../lib/dates'
+import { useT } from '../i18n/I18nContext'
 import { formatRupiah } from '../lib/money'
 import { percentOff, type Promotion } from '../lib/promotion'
 
@@ -28,8 +27,7 @@ export function PromoPrice({ dailyPrice, promotion, days = null, showNote = true
 
 export function PromoNote({ promotion, compact = false, part = 'all' }: { promotion: Promotion; compact?: boolean; part?: 'all' | 'tag' | 'details' }) {
   const t = useT()
-  const locale = useLocale()
-  const details = [compact ? null : promotion.name, promotion.ends_at && t('promo.until', { when: formatDateTime(promotion.ends_at, locale) }), promotion.min_days && t('promo.minDays', { days: promotion.min_days })].filter(Boolean).join(' · ')
+  const details = [compact ? null : promotion.name, promotion.min_days && t('promo.minDays', { days: promotion.min_days })].filter(Boolean).join(' · ')
   const tag = (
     <span className="promo-tag">
       {promotion.discount_type === 'percent' ? t('promo.percentTag', { value: promotion.discount_value }) : t('promo.fixedTag', { amount: formatRupiah(promotion.discount_value) })}

@@ -78,7 +78,6 @@ export const en = {
   'promo.percentTag': '−{value}%',
   'promo.fixedTag': '−{amount}',
   'promo.was': 'Regular price',
-  'promo.until': 'Until {when}',
   'promo.minDays': '{days}+ days',
   'voucher.label': 'Voucher code',
   'voucher.apply': 'Apply code',

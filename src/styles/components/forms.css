@@ -84,8 +84,8 @@
   max-width: 480px;
   padding: var(--space-5);
   background: var(--surface);
-  border: 2px solid var(--panel-line);
   border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
 }
 
 .fieldset {
@@ -200,7 +200,7 @@
 }
 
 .auth-forgot:hover {
-  background: var(--neutral-tint);
+  text-decoration: underline;
 }
 
 .auth-foot {
@@ -260,8 +260,7 @@
   justify-content: space-between;
   gap: var(--space-3);
   min-height: var(--control-height);
-  padding: var(--space-2) var(--space-2);
-  margin-inline: calc(var(--space-2) * -1);
+  padding: var(--space-2) 0;
   color: var(--text);
   font-weight: 600;
   text-decoration: none;
@@ -269,7 +268,7 @@
 }
 
 .account-link:hover {
-  background: var(--neutral-tint);
+  text-decoration: underline;
 }
 
 .account-signout {

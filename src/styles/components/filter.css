@@ -53,7 +53,7 @@
 }
 
 .chip:hover {
-  border-color: var(--brand-text);
+  text-decoration: underline;
 }
 
 .chip[aria-pressed='true'] {
@@ -68,8 +68,8 @@
   gap: var(--space-3);
   padding: var(--space-4);
   background: var(--panel);
-  border: var(--line-width) solid var(--panel-line);
   border-radius: var(--radius-box);
+  box-shadow: var(--shadow-card);
 }
 
 @media (min-width: 960px) {

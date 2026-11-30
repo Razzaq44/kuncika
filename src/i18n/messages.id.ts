@@ -78,7 +78,6 @@ export const id: Record<MessageKey, Message> = {
   'promo.percentTag': '−{value}%',
   'promo.fixedTag': '−{amount}',
   'promo.was': 'Harga normal',
-  'promo.until': 'Sampai {when}',
   'promo.minDays': '{days}+ hari',
   'voucher.label': 'Kode voucher',
   'voucher.apply': 'Pakai kode',

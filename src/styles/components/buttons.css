@@ -105,6 +105,7 @@
 }
 
 .btn-plain:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--neutral-tint);
+  background: none;
   border-color: transparent;
+  text-decoration: underline;
 }

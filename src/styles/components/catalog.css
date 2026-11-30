@@ -11,7 +11,7 @@
 
 .hero > .promo {
   border-radius: 0;
-  padding-inline: max(var(--space-3), calc((100vw - var(--content-width)) / 2 + var(--space-4)));
+  padding-inline: max(var(--space-4), calc((100vw - var(--content-width)) / 2 + var(--space-4)));
   padding-bottom: calc(var(--space-4) + var(--space-6));
 }
 
