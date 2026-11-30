@@ -2,7 +2,7 @@
 
 The customer storefront and, later, the back office share one style so they read as one product. This file lives in the web repository; the API repository has no UI.
 
-- **Style:** Corporate Functional (family Clean and functional), chosen by the owner on 2026-11-29 after a look at how Traveloka, Tiket.com and Turo lay out car booking. Roots: Material Design and enterprise product systems [MAT]. The first build of this style on 2026-11-29 used two hues, a blue band and orange blocks, 24 accent-colored elements on the catalog, system fonts and single-layer shadows; it was rebuilt the same day against the updated ui-ux-rules (C-08 to C-11, T-05 to T-09, D-01, G-02, I-07).
+- **Style:** Playful, tempered (family Bold and expressive), chosen by the owner on 2026-11-30 because Corporate Functional read as rigid and dashboard-like. Roots: Memphis color energy softened by friendly consumer-app design and large radii; tempered here by keeping measured contrast, 44px targets and a restrained two-hue palette so the product still reads as trustworthy. History: Corporate Functional (family Clean and functional), chosen by the owner on 2026-11-29 after a look at how Traveloka, Tiket.com and Turo lay out car booking. Roots: Material Design and enterprise product systems [MAT]. The first build of this style on 2026-11-29 used two hues, a blue band and orange blocks, 24 accent-colored elements on the catalog, system fonts and single-layer shadows; it was rebuilt the same day against the updated ui-ux-rules (C-08 to C-11, T-05 to T-09, D-01, G-02, I-07).
 - **Subject:** a car-rental partner's storefront. A customer picks dates, compares the cars that are free, books one, pays through Midtrans and manages the booking. Each partner runs its own deployment, so the brand name and the API address are configuration, not design.
 - **Language:** English interface text. Money is shown in rupiah with Indonesian grouping (`Rp 350.000`), dates as `20 Dec 2026`, times in WIB because the business runs on WIB.
 - **Theme:** light and dark from the same tokens. The light theme is a pale blue-white page with white cards, a white header, a blue search band, a navy footer and an orange action color (see Color; the palette is provisional); the dark theme overrides the color tokens under `:root[data-theme='dark']`. A script in the document head sets `data-theme` before first paint from the saved choice or `prefers-color-scheme`, and the header button switches and saves it (C-06). The button is a sun or moon icon with the accessible name and tooltip "Switch to dark theme" or "Switch to light theme" and a 44px target, because the sun and moon are the conventional theme icon and a word there made the narrow header wrap [M-04, CONV]. Both themes are checked against C-03 below.
@@ -23,9 +23,9 @@ What this design does not copy: their several brand colors, promo blocks and ill
 
 ### Type (T-01, T-05 to T-09)
 
-- **Sans: Barlow**, weights 400 and 600, self-hosted from the `@fontsource/barlow` package (latin subset, `font-display: swap`). Reason (C-11, T-09): Barlow is a low-contrast, slightly rounded grotesque drawn from California road and street signage, which fits a product about driving and reads as sturdy and friendly rather than as the default stack. Fallback if the file does not load: `system-ui, "Segoe UI", Roboto, Arial, sans-serif`; the fallback was looked at with the font blocked.
+- **Sans: Nunito**, weights 400 and 600, self-hosted from the `@fontsource/nunito` package (latin subset, `font-display: swap`). Reason (C-11, T-09, style Playful): a rounded sans with friendly, open letterforms that reads as cheerful without losing legibility, replacing Barlow (2026-11-30).
 - **Mono: the system mono stack** (`ui-monospace, "Cascadia Code", Menlo, Consolas, monospace`), used only for booking codes. Reason: a code is short and a second web font for one string costs more than it gives (R-03).
-- **Scale, one ratio of 1.25 from 16px:** **14** (badge and tag text only, T-05), **16** body, helper and table text, **20** card titles and prices, **25** section headings, **31** page headings. Five sizes, no others.
+- **Scale, one ratio of 1.25 from 17px (the style's larger base):** **14** (badge and tag text only, T-05), **17** body, helper and table text, **21** card titles and prices, **27** section headings, **33** page headings. Five sizes, no others.
 - **Weights:** 400 and 600 (T-07). Line height 1.5 for text, 1.2 for headings (T-06). No all-caps, text is flush left and never justified (T-10). Text blocks are capped at 65ch on the paragraph (T-08).
 
 ### Spacing (V-03, V-08)
@@ -34,9 +34,9 @@ What this design does not copy: their several brand colors, promo blocks and ill
 
 ### Shape and elevation (the style overrides P-02 and P-03)
 
-- **Radius:** 4px controls and tags, 8px cards, the search card and dialogs. Nested radius (D-02) is waived: the only shapes near a container corner are photos, which the card clips with `overflow: hidden`, and the 4px controls sit 16px or more from any corner.
-- **Border:** 1px `--line` on inputs and chips (they identify a control, 3:1); 1px `--rule` (decorative) on cards, rows and the header.
-- **Elevation, two levels, each two layers tinted with the ink color (D-01):** `shadow-1` resting (a card or row that can be opened, the search card) `0 1px 2px rgb(27 42 65 / 0.08), 0 2px 8px rgb(27 42 65 / 0.06)`; `shadow-2` raised (a card under the pointer, the sticky booking summary, a dialog) `0 1px 2px rgb(27 42 65 / 0.10), 0 8px 24px rgb(27 42 65 / 0.12)`. Light comes from above: x is 0 and y is positive. There is no third level; the dialog uses `shadow-2` and its scrim.
+- **Radius (style Playful):** 12px controls, 20px cards, the search card, panels and dialogs, full (999px) only for chips, spec tags and step marks. Nested radius (D-02) is waived as before: photos are clipped by the card, and controls sit 16px or more from a container corner. Every radius is drawn as a squircle (D-04).
+- **Border:** 1px `--line` on inputs (they identify a control, 3:1); 2px `--panel-line` on chips, spec tags, the thumbnails and the booking panel; the dashed 3px `--panel-line` is the road motif below. 1px `--rule` stays on rows and the header.
+- **Elevation, two levels, each two layers tinted with the brand blue (D-01, style Playful):** `shadow-1` resting `0 2px 4px rgb(2 91 166 / 0.08), 0 6px 18px rgb(2 91 166 / 0.08)` for cards and the gallery; `shadow-2` raised `0 4px 8px rgb(2 91 166 / 0.10), 0 12px 32px rgb(2 91 166 / 0.14)` for the search card, a card under the pointer and the sticky booking summary.
 - **Motion:** a shadow or background change of at most 150 ms on state changes; none under `prefers-reduced-motion`. The only loop is the spinner inside a busy button, replaced by a static ring under reduced motion (I-06, A-06).
 
 ### Layout
@@ -78,6 +78,41 @@ The header stays white (`surface`) so the page reads open and trustworthy; the o
 **Deviation from the old "Never" list (Z-03, S-07):** a colored band behind the search and a second hue were allowed by the owner on 2026-11-30; gradients, a third shadow level and solid status pills stay out.
 
 **Not done yet:** color-vision simulation, a check with a few users (C-16), more real car photos against the palette (C-26), and the same palette for the back office.
+
+### Playful redesign, 2026-11-30 (plan, M-06, M-07)
+
+**Screen jobs and decisions (U-01).** Catalog: choose the dates, then a car; the one decision is the dates. Car page: decide on this car for these dates; the one decision is "book".
+
+**Signature (M-06): the road.** A dashed center line, drawn with a 3 to 4px dashed border (no gradient, C-07), runs through the product: under the blue band when there is no banner, between the photo and the price of every car card, between the steps of the booking flow and under the booking panel title. One motif, one meaning: the way from search to pickup. Reason: it comes from the subject (a road) and ties the pages together; see M-09 for the log.
+
+**Three details from the subject (M-07).** The road center line (structure, above). The "return day is not charged" rule, shown wherever a total is shown (content). The category, seats, gearbox and fuel of the car as four spec tags on the car page (content).
+
+**Layout changes.** The promotion banner is full-bleed, flush under the header with no margin or radius, and the search card straddles its bottom edge; without a banner the same place holds a 152px blue band with a road line under it. The catalog is three columns of 4:3 cards from 1200px (two from 600px) beside a 320px filter panel; chips are pills; prices are set in the brand blue. The booking steps are round marks joined by the road, the footer has rounded top corners, and the car page shows spec tags as pills, a larger price, 72x56px thumbnails and a booking panel with a 2px edge and a road under its title.
+
+### Page content review, 2026-11-30
+
+The owner asked whether every block on the catalog earns its place, since the promotion banner is now the highlight. The page is read in the order a visitor meets it; the aim is one job per screen: pick the dates, then a car.
+
+| Block | Decision | Reason |
+|---|---|---|
+| Header | keep | wayfinding, language, theme, sign in |
+| Promotion banner | keep, full-bleed | the one highlight of the page (P-06); flush under the header and as wide as the screen; text-only when there is no image |
+| "Choose your dates" headline and lead | removed (the h1 stays, visually hidden, for screen readers and the page structure) | the card's labels already ask for the dates; two lines of copy before the form delayed the one decision (U-01) |
+| "37 cars from Rp 255.000 / day" and the lowest-rate tile | removed | a second highlight competing with the banner; the count is in the results header and the price is on every card (U-03: one fact first) |
+| Search card | keep, overlapping the banner | the one decision; after a search it reads the answer back as "12 Dec to 15 Dec" with the number of days, and the "both dates or neither" hint appears only before a search |
+| Type chips, count, page size | keep | choose a type, see how many; chips wrap on desktop so none is cut off |
+| Filter panel | keep | a refinement tool, beside the results from 960px, a bottom sheet below |
+| Car cards, pager | keep | the content; three columns from 1200px |
+| "Before you book" (price example and statuses) | removed from the catalog | explanation placed after 12 cards is rarely reached; the Help page and the booking panel carry the same facts at the moment they matter (I-19: teach in context) |
+| Footer | keep | currency and time zone note, help link, language |
+
+Result: from the top of the page a visitor meets a banner, the dates, the types and the cars, in that order. The measured effect: the page has one element in the action color (the search button) and 320 tests pass (11 tests for the removed blocks were deleted, one test was added to keep them out).
+
+**Never (style Playful, this product):** thin hairlines on controls, cold gray surfaces, a third accent hue, gradients, decorative shapes that carry no meaning (the road is the only one), emoji as decoration.
+
+**Measured 2026-11-30:** no text below 4.5:1 in either theme (26 text items at 4.5 to 7:1 and 158 at 7:1 or more in light; 183 of 184 at 7:1 or more in dark); two elements in the action color; five type sizes and two weights; no off-grid spacing; 0 of 60 radius elements outside the squircle; no horizontal scrolling at 320, 375 and 1280 px (the root clips the full-bleed road line with `overflow-x: clip`, which the audit reports as `rootClipsX`); 333 tests pass.
+
+**Not done yet:** the other pages (booking, bookings, account, sign-in) only follow the tokens; no check with a few users (C-16); the signature is not yet in the skill's log (M-09) until the owner accepts it.
 
 ## Signature (M-06)
 
@@ -135,8 +170,8 @@ The header stays white (`surface`) so the page reads open and trustworthy; the o
 Everything on the catalog is either data from the API or a statement about how this system works. Promotions appear only when the API returns one (see Promotions below). There are no ratings, "best seller" labels or free-cancellation badges, because the API has none.
 
 - **Type chips** with a count per type (one API call per type with `per_page=1`, counted from `meta.total`, made on the server) filter in one click and keep the chosen dates. Types with no car are hidden unless selected [CONV].
-- **"From" price and car count** come from the cheapest car in the same results. The highlight tile shows only the lowest daily rate, because "newest car" changes nothing the customer does next [U-04].
-- **Before you book** shows the product instead of adjectives [M-10]: the real price sum for the cheapest car and the chosen dates (labelled "Example" with 3 days when no dates are chosen; the return day is not charged), beside the three real booking statuses with their own labels (Waiting for payment, Confirmed, Cancelled). The hold length is a partner setting, so no number is printed, and a refund is described only as depending on the days left before pickup.
+- **"From" price and car count (superseded 2026-11-30).** The "from Rp" line and the lowest-rate tile were removed from the catalog (see Page content review); the results header still says how many cars there are. The summary the server loads now feeds only the type chips with their counts.
+- **Before you book (removed 2026-11-30).** The block (a price example and the three booking statuses) was removed from the catalog; the same facts are in the Help page (how booking works, what the price includes, cancelling) and in the booking panel (the hold, the free return day).
 
 ## Promotions (W-04, W-05, I-11, F-10)
 

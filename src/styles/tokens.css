@@ -1,12 +1,12 @@
 :root {
-  --font-sans: 'Barlow', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-sans: 'Nunito', system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, monospace;
 
   --text-badge: 0.875rem;
-  --text-body: 1rem;
-  --text-lead: 1.25rem;
-  --text-section: 1.5625rem;
-  --text-page: 1.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.3281rem;
+  --text-section: 1.6602rem;
+  --text-page: 2.0752rem;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -16,8 +16,9 @@
   --space-6: 48px;
   --space-7: 64px;
 
-  --radius-control: 4px;
-  --radius-box: 8px;
+  --radius-control: 12px;
+  --radius-box: 20px;
+  --radius-tag: 999px;
 
   --line-width: 1px;
   --focus-width: 2px;
@@ -56,8 +57,8 @@
   --danger-tint: color-mix(in srgb, var(--danger) 12%, var(--surface));
   --neutral-tint: color-mix(in srgb, var(--muted) 12%, var(--surface));
 
-  --shadow-1: 0 1px 2px rgb(27 39 55 / 0.08), 0 2px 8px rgb(27 39 55 / 0.06);
-  --shadow-2: 0 1px 2px rgb(27 39 55 / 0.1), 0 8px 24px rgb(27 39 55 / 0.12);
+  --shadow-1: 0 2px 4px rgb(2 91 166 / 0.08), 0 6px 18px rgb(2 91 166 / 0.08);
+  --shadow-2: 0 4px 8px rgb(2 91 166 / 0.1), 0 12px 32px rgb(2 91 166 / 0.14);
 
   color-scheme: light;
 }

@@ -27,6 +27,17 @@
   scrollbar-width: none;
 }
 
+@media (min-width: 960px) {
+  .results-head {
+    flex-wrap: wrap;
+  }
+
+  .chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+}
+
 .chip {
   flex: none;
   white-space: nowrap;
@@ -34,15 +45,15 @@
   padding: var(--space-2) var(--space-3);
   background: var(--panel);
   color: var(--text);
-  border: var(--line-width) solid var(--line);
-  border-radius: var(--radius-box);
+  border: 2px solid var(--panel-line);
+  border-radius: var(--radius-tag);
   font: inherit;
   cursor: pointer;
   transition: background-color var(--fade);
 }
 
 .chip:hover {
-  border-color: var(--text);
+  border-color: var(--brand-text);
 }
 
 .chip[aria-pressed='true'] {

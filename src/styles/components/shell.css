@@ -136,6 +136,7 @@
   margin-top: var(--space-7);
   background: var(--ink);
   color: var(--on-ink);
+  border-radius: var(--radius-box) var(--radius-box) 0 0;
 }
 
 .footer-inner {

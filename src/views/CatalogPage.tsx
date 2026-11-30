@@ -5,8 +5,6 @@ import { useSearchParams } from '~nav'
 import { listCars } from '../api/queries'
 import { Alert } from '../components/Alert'
 import { CarCard } from '../components/CarCard'
-import { CatalogInfo } from '../components/CatalogInfo'
-import { Highlights } from '../components/Highlights'
 import { PromoBanners, type Banner } from '../components/PromoBanner'
 import { PageSize, Pager } from '../components/Pager'
 import { SelectField, TextField } from '../components/TextField'
@@ -131,11 +129,11 @@ export function CatalogPage({ initial, summary, banners }: { initial?: Initial; 
 
   return (
     <div className="stack-large">
-      <PromoBanners banners={banners ?? []} />
-      <section className="band" aria-labelledby="search-title">
-        <div className="band-top">
-          <div className="stack-small">
-            {hasDates ? (
+      <section className="hero" aria-labelledby="search-title" data-banner={banners && banners.length > 0 ? 'yes' : 'no'}>
+        <PromoBanners banners={banners ?? []} />
+        <form onSubmit={apply} noValidate className="search-card">
+          {hasDates ? (
+            <div className="stack-small">
               <h1 id="search-title" className="band-title" aria-label={t('catalog.headlineLabel', { from, to })}>
                 <span>{formatShortDate(from, locale)}</span>
                 <span className="arrow" aria-hidden="true">
@@ -143,27 +141,14 @@ export function CatalogPage({ initial, summary, banners }: { initial?: Initial; 
                 </span>
                 <span>{formatShortDate(to, locale)}</span>
               </h1>
-            ) : (
-              <h1 id="search-title" className="band-title">
-                {t('catalog.headlineNoDates')}
-              </h1>
-            )}
-            <p className="band-lead">
-              {hasDates && days !== null
-                ? t('catalog.leadDates', { days: formatDays(days, locale) })
-                : t('catalog.leadNoDates')}
-            </p>
-            {summary && summary.total > 0 && summary.fromPrice !== null && (
-              <p className="band-fact">
-                {t('catalog.count', { count: summary.total })}
-                {rental === 'self_drive' && t('catalog.fromPrice', { price: formatRupiah(summary.fromPrice) })}
-              </p>
-            )}
-          </div>
-          {summary && summary.total > 0 && <Highlights cheapest={summary.cheapest} search={search} rental={rental} days={days} />}
-          </div>
-        <form onSubmit={apply} noValidate className="search-card">
-          <p className="muted">{t('catalog.bothOrNeither')}</p>
+              {days !== null && <p className="band-lead">{t('catalog.leadDates', { days: formatDays(days, locale) })}</p>}
+            </div>
+          ) : (
+            <h1 id="search-title" className="visually-hidden">
+              {t('catalog.headlineNoDates')}
+            </h1>
+          )}
+          {!hasDates && <p className="muted">{t('catalog.bothOrNeither')}</p>}
           <div className="filters">
             <SelectField
               label={t('catalog.rental')}
@@ -316,7 +301,6 @@ export function CatalogPage({ initial, summary, banners }: { initial?: Initial; 
           )}
         </section>
       </div>
-      <CatalogInfo car={summary?.cheapest ?? null} days={days} />
     </div>
   )
 }
