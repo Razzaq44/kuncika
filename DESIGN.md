@@ -268,3 +268,6 @@ Gradients, decorative shapes, a third shadow level, pure black shadows, solid fi
 - `app/layout.tsx` reads them on the server for every request and writes one `<style id="site-theme">` that overrides the same custom properties for light and `:root[data-theme='dark']`, so there is no flash of the old colors. Every value must be a plain `#rrggbb`, otherwise the built-in look is used.
 - `--wash` follows `--panel`; `--primary` follows `--brand` (light) and `--brand-text` (dark), because the storefront has these two and the palette does not.
 - Success, warning and danger stay fixed (C-02); they are not part of the editable set.
+
+## Dropdown arrow (P-09)
+The arrow of every select sits 16px from the right edge, the same distance as the text from the left edge (`.select-wrap::after`).
