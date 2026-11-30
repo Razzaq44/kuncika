@@ -53,7 +53,7 @@
 }
 
 .chip:hover {
-  text-decoration: underline;
+  border-color: var(--brand-text);
 }
 
 .chip[aria-pressed='true'] {

@@ -280,6 +280,6 @@ Car cards have no border, no blue border on hover and no lift: the white card si
 - Banner text keeps at least 24px from the banner's edge on a phone (P-12); on a wide screen it stays 24px inside the content column.
 - Cards and prices no longer show when a promotion ends (P-13); the tag, the name and the minimum days stay.
 
-## Hover is an underline, cards have a thin shadow (2026-11-30)
-- Hover on the top menu, back links, "Forgot your password?", account links, plain-text buttons, chips and a car card's title is an underline (P-04). Filled and bordered buttons still change their tint.
-- Car cards, the sign-in card, panels, booking rows and the filter panel have no border; one thin shadow (`--shadow-card`) lifts them (P-11). This replaces the 2px blue outline and the earlier "no shadow" note for the sign-in card.
+## Back link underline, cards have a thin shadow (2026-11-30)
+- Only the back link is underlined on hover (P-04); every other hover keeps its tint or border change (menu, chips, account links, buttons).
+- Car cards, the sign-in card, panels, booking rows and the filter panel have no border; one thin shadow (`--shadow-card`) lifts them (P-11). A card's hover is the photo zoom only. This replaces the 2px blue outline.

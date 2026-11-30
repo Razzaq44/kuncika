@@ -28,9 +28,6 @@
   overflow: hidden;
 }
 
-.car-card:hover h2 {
-  text-decoration: underline;
-}
 
 @media (prefers-reduced-motion: no-preference) {
   .car-card:hover .photo {

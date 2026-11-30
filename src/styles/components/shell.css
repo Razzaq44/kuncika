@@ -61,7 +61,7 @@
 
 .nav a:hover,
 .nav button:hover {
-  text-decoration: underline;
+  background: var(--neutral-tint);
 }
 
 .nav a[aria-current='page'] {
@@ -79,7 +79,6 @@
 .nav a.nav-signin:hover,
 .nav a.nav-signin[aria-current='page'] {
   background: color-mix(in srgb, var(--primary) 88%, var(--text));
-  text-decoration: none;
 }
 
 .page {
