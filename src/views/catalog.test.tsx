@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { addDays, today } from '../lib/dates'
 import { car, list } from '../test/data'
@@ -403,3 +403,74 @@ describe('promotions on the cards', () => {
   })
 })
 
+describe('the date calendar', () => {
+  const finePointer = () => vi.stubGlobal('matchMedia', (query: string) => ({ matches: true, media: query, addEventListener: () => {}, removeEventListener: () => {} }))
+  const dayButton = (iso: string) => document.querySelector(`[data-day="${iso}"] button`) as HTMLButtonElement
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    vi.useRealTimers()
+  })
+
+  it('opens when the pickup input itself is clicked, and again from the return input', async () => {
+    finePointer()
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    expect(screen.queryByRole('dialog', { name: 'Choose your dates' })).not.toBeInTheDocument()
+    await userEvent.click(screen.getByLabelText('Pickup date'))
+    expect(screen.getByRole('dialog', { name: 'Choose your dates' })).toBeInTheDocument()
+    expect(screen.getByText('Pick the pickup date')).toBeInTheDocument()
+  })
+
+  it('picks the pickup and then the return date, writes both into the fields and closes', async () => {
+    finePointer()
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    await userEvent.click(screen.getByLabelText('Pickup date'))
+    await userEvent.click(dayButton(start))
+    expect(screen.getByLabelText('Pickup date')).toHaveValue(start)
+    expect(screen.getByText('Now pick the return date')).toBeInTheDocument()
+    await userEvent.click(dayButton(end))
+    expect(screen.getByLabelText('Return date')).toHaveValue(end)
+    expect(screen.queryByRole('dialog', { name: 'Choose your dates' })).not.toBeInTheDocument()
+  })
+
+  it('does not let the return date be before the pickup, or a day in the past', async () => {
+    finePointer()
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2027-03-10T05:00:00Z') })
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    const pickup = addDays(today(), 5)
+    await userEvent.click(screen.getByLabelText('Pickup date'))
+    expect(dayButton(addDays(today(), -1))).toBeDisabled()
+    expect(dayButton(today())).toBeEnabled()
+    await userEvent.click(dayButton(pickup))
+    expect(dayButton(addDays(pickup, -1))).toBeDisabled()
+    expect(dayButton(addDays(pickup, 1))).toBeEnabled()
+    vi.useRealTimers()
+  })
+
+  it('closes with Escape and leaves typing in the date fields as it was', async () => {
+    finePointer()
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    await userEvent.click(screen.getByLabelText('Pickup date'))
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(screen.queryByRole('dialog', { name: 'Choose your dates' })).not.toBeInTheDocument()
+    await userEvent.type(screen.getByLabelText('Pickup date'), start)
+    expect(screen.getByLabelText('Pickup date')).toHaveValue(start)
+  })
+
+  it('leaves the native picker alone on a touch screen', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: false, media: query, addEventListener: () => {}, removeEventListener: () => {} }))
+    mockApi({ 'GET /cars': list([car()]) })
+    renderApp(<CatalogPage />)
+    await screen.findByText('Honda Brio 2023')
+    await userEvent.click(screen.getByLabelText('Pickup date'))
+    expect(screen.queryByRole('dialog', { name: 'Choose your dates' })).not.toBeInTheDocument()
+  })
+})

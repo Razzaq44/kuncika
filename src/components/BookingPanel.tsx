@@ -15,6 +15,7 @@ import { useForm } from '../lib/useForm'
 import { useResource } from '../lib/useResource'
 import { Alert } from './Alert'
 import { Button } from './Button'
+import { DateRangeFields } from './DateRange'
 import { PriceSummary } from './PriceSummary'
 import { TextField } from './TextField'
 
@@ -116,8 +117,7 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
       )}
       <p className="muted">{t('panel.required')}</p>
       <div className="form-row form-row-2">
-        <TextField label={t('catalog.pickup')} type="date" autoComplete="off" {...form.bind('start')} />
-        <TextField label={t('catalog.return')} type="date" autoComplete="off" {...form.bind('end')} />
+        <DateRangeFields startLabel={t('catalog.pickup')} endLabel={t('catalog.return')} startField={form.bind('start')} endField={form.bind('end')} onPick={(start, end) => { form.setValue('start', start); form.setValue('end', end) }} blocked={unavailable} months={1} />
       </div>
       <fieldset className="fieldset field">
         <legend>{t('panel.rentalType')}</legend>

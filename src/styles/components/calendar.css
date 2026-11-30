@@ -1,0 +1,101 @@
+.date-wrap {
+  position: relative;
+}
+
+.date-wrap .input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.date-wrap .input {
+  padding-right: calc(var(--space-3) + 24px + var(--space-2));
+  cursor: pointer;
+}
+
+.date-icon {
+  position: absolute;
+  top: 50%;
+  right: var(--space-3);
+  translate: 0 -50%;
+  color: var(--brand-text);
+  pointer-events: none;
+}
+
+.filters,
+.form-row-2 {
+  position: relative;
+}
+
+.datepop {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + var(--space-2));
+  left: 0;
+  max-width: 100%;
+  padding: var(--space-3);
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--panel-line);
+  border-radius: var(--radius-box);
+  box-shadow: var(--shadow-2);
+}
+
+.datepop .rdp-root {
+  --rdp-accent-color: var(--brand);
+  --rdp-accent-background-color: var(--panel);
+  --rdp-day-height: 44px;
+  --rdp-day-width: 44px;
+  --rdp-day_button-height: 44px;
+  --rdp-day_button-width: 44px;
+  --rdp-day_button-border-radius: var(--radius-control);
+  --rdp-nav_button-height: 44px;
+  --rdp-nav_button-width: 44px;
+  --rdp-range_middle-background-color: var(--panel);
+  --rdp-range_middle-color: var(--text);
+  --rdp-range_start-color: var(--on-brand);
+  --rdp-range_end-color: var(--on-brand);
+  --rdp-range_start-date-background-color: var(--brand);
+  --rdp-range_end-date-background-color: var(--brand);
+  --rdp-today-color: var(--brand-text);
+  --rdp-disabled-opacity: 0.4;
+  --rdp-outside-opacity: 0.5;
+  font-family: inherit;
+  font-size: var(--text-body);
+}
+
+.datepop .rdp-month_caption {
+  font-weight: 600;
+  font-size: var(--text-lead);
+}
+
+.datepop .rdp-weekday {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.datepop .rdp-day_button:hover:not(:disabled) {
+  background: var(--panel);
+}
+
+.datepop-foot {
+  margin: var(--space-2) 0 0;
+  padding-top: var(--space-2);
+  border-top: 2px solid var(--panel);
+  color: var(--muted);
+}
+
+@media (max-width: 759px) {
+  .datepop {
+    position: fixed;
+    top: auto;
+    right: var(--space-2);
+    bottom: var(--space-2);
+    left: var(--space-2);
+    max-height: calc(100vh - var(--space-4));
+    overflow: auto;
+    box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.5);
+  }
+
+  .datepop .rdp-months {
+    justify-content: center;
+  }
+}

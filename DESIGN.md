@@ -114,6 +114,17 @@ The owner liked the banner and the filter panel and did not like the first Playf
 
 P-07, reaffirmed by the owner on 2026-11-30: every form action sits at the right end of its row. A submit button that is a direct child of a form is a block at the right edge (`form > .btn`); the booking bar pushes its last item to the right; the confirmation dialog now lists the plain "keep" button first and the danger or primary button last, at the right.
 
+### Date calendar, 2026-11-30
+
+The native date input opened its calendar only from a tiny icon and looked different on every system, so the pickup and return fields now open one shared range calendar when the input itself is clicked (`DateRangeFields`, built on `react-day-picker`). The native `<input type="date">` stays underneath, so typing, screen readers and the form state are unchanged.
+
+- Click anywhere in either field (or Alt+Down) to open it; the first day click sets the pickup, the second the return, and the calendar closes. A line under the grid names the choice ("12 Dec 2026 to 19 Dec 2026, 7 days") or says what to pick next.
+- Days before today (in Jakarta time) are disabled; after a pickup is chosen, days up to and including it are disabled for the return. On the car page, days a booking or a maintenance block already covers are disabled (the API ranges are start inclusive, end exclusive, so a return day that is the next block's start stays free), and the return cannot run past the next block.
+- Two months side by side in the catalog search, one month in the booking panel. It opens on the next month when fewer than a week is left in this one. Weeks start on Monday, and the month and weekday names follow the language.
+- Look: 44px day cells with the 12px squircle radius, the range tinted with `panel`, its two ends filled with `brand`, today in `brand-text`, a 2px `panel-line` edge, the same shadow as the search card. On a window narrower than 760px with a mouse it is a bottom sheet over a scrim (I-14).
+- On a touch screen (`pointer: coarse`) it does not open; the phone's own date picker is used, which is better there.
+- Escape and a click outside close it. The dependency adds about 30 KB.
+
 **Never (style Playful, this product):** thin hairlines on controls, cold gray surfaces, a third accent hue, gradients, decorative shapes that carry no meaning (the road is the only one), emoji as decoration.
 
 **Measured 2026-11-30:** no text below 4.5:1 in either theme (26 text items at 4.5 to 7:1 and 158 at 7:1 or more in light; 183 of 184 at 7:1 or more in dark); two elements in the action color; five type sizes and two weights; no off-grid spacing; 0 of 60 radius elements outside the squircle; no horizontal scrolling at 320, 375 and 1280 px (the root clips the full-bleed road line with `overflow-x: clip`, which the audit reports as `rootClipsX`); 333 tests pass.

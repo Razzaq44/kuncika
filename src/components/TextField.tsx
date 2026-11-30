@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, type HTMLInputTypeAttribute } from 'react'
+import { useId, type HTMLInputTypeAttribute, type KeyboardEvent } from 'react'
 import { useT } from '../i18n/I18nContext'
 
 type Props = {
@@ -17,9 +17,11 @@ type Props = {
   max?: string
   onChange: (value: string) => void
   onBlur: () => void
+  onClick?: () => void
+  onKeyDown?: (event: KeyboardEvent<HTMLInputElement>) => void
 }
 
-export function TextField({ label, name, value, error, hint, optional, type = 'text', autoComplete, inputMode, min, max, onChange, onBlur }: Props) {
+export function TextField({ label, name, value, error, hint, optional, type = 'text', autoComplete, inputMode, min, max, onChange, onBlur, onClick, onKeyDown }: Props) {
   const id = useId()
   const t = useT()
   const hintId = `${id}-hint`
@@ -31,21 +33,31 @@ export function TextField({ label, name, value, error, hint, optional, type = 't
         {label}
         {optional && <span className="muted"> {t('common.optional')}</span>}
       </label>
-      <input
-        id={id}
-        name={name}
-        className="input"
-        type={type}
-        value={value}
-        autoComplete={autoComplete}
-        inputMode={inputMode}
-        min={min}
-        max={max}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={described}
-        onChange={(event) => onChange(event.target.value)}
-        onBlur={onBlur}
-      />
+      <div className={type === 'date' ? 'date-wrap' : undefined}>
+        <input
+          id={id}
+          name={name}
+          className="input"
+          type={type}
+          value={value}
+          autoComplete={autoComplete}
+          inputMode={inputMode}
+          min={min}
+          max={max}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={described}
+          onChange={(event) => onChange(event.target.value)}
+          onBlur={onBlur}
+          onClick={onClick}
+          onKeyDown={onKeyDown}
+        />
+        {type === 'date' && (
+          <svg className="icon date-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <rect x="3" y="5" width="18" height="16" rx="3" />
+            <path d="M8 3v4M16 3v4M3 10h18" />
+          </svg>
+        )}
+      </div>
       {hint && (
         <p id={hintId} className="hint">
           {hint}

@@ -5,6 +5,7 @@ import { useSearchParams } from '~nav'
 import { listCars } from '../api/queries'
 import { Alert } from '../components/Alert'
 import { CarCard } from '../components/CarCard'
+import { DateRangeFields } from '../components/DateRange'
 import { PromoBanners, type Banner } from '../components/PromoBanner'
 import { PageSize, Pager } from '../components/Pager'
 import { SelectField, TextField } from '../components/TextField'
@@ -160,8 +161,7 @@ export function CatalogPage({ initial, summary, banners }: { initial?: Initial; 
               ]}
               onChange={(value) => form.setValue('rental', value)}
             />
-            <TextField label={t('catalog.pickup')} type="date" autoComplete="off" {...form.bind('from')} />
-            <TextField label={t('catalog.return')} type="date" autoComplete="off" {...form.bind('to')} />
+            <DateRangeFields startLabel={t('catalog.pickup')} endLabel={t('catalog.return')} startField={form.bind('from')} endField={form.bind('to')} onPick={(start, end) => { form.setValue('from', start); form.setValue('to', end) }} />
             <button type="submit" className="btn btn-primary">
               {t('catalog.search')}
             </button>
