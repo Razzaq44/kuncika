@@ -319,10 +319,6 @@ export const id: Record<MessageKey, Message> = {
   'auth.asideCancel': 'Batalkan dari Pesanan saya; refund tergantung sisa hari.',
   'promo.carousel': 'Promo',
   'promo.slide': 'Banner {n} dari {total}',
-  'promo.previous': 'Banner sebelumnya',
-  'promo.next': 'Banner berikutnya',
-  'promo.pause': 'Jeda banner',
-  'promo.play': 'Putar banner',
 
   'notFound.title': 'Halaman tidak ditemukan',
   'notFound.heading': 'Kami tidak menemukan halaman itu',

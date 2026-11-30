@@ -64,14 +64,12 @@
   gap: var(--space-2);
 }
 
-.promo-dots,
-.promo-buttons {
+.promo-dots {
   display: flex;
   align-items: center;
 }
 
-.promo-dot,
-.promo-control {
+.promo-dot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -85,8 +83,9 @@
   cursor: pointer;
 }
 
-.promo-control:hover {
-  background: color-mix(in srgb, currentColor 16%, transparent);
+
+.promo-dot:hover::before {
+  background: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 .promo-dot::before {

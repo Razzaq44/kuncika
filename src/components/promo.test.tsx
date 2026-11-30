@@ -85,30 +85,23 @@ describe('PromoBanners', () => {
     expect(screen.getByRole('button', { name: 'Banner 1 of 3' })).toHaveAttribute('aria-current', 'true')
   })
 
-  it('moves with Next, Previous and the dots, and wraps around', async () => {
+  it('moves with the dots and has no previous, next or pause buttons', async () => {
     carousel()
-    await userEvent.click(screen.getByRole('button', { name: 'Next banner' }))
-    expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Next banner|Previous banner|Pause the banners/ })).not.toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Banner 3 of 3' }))
     expect(screen.getByRole('heading', { name: 'Third' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Next banner' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Banner 1 of 3' }))
     expect(screen.getByRole('heading', { name: 'First' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Previous banner' }))
-    expect(screen.getByRole('heading', { name: 'Third' })).toBeInTheDocument()
   })
 
-  it('advances by itself and can be paused', async () => {
+  it('advances by itself and stops for good once a dot is clicked', () => {
     vi.useFakeTimers()
     carousel()
     act(() => void vi.advanceTimersByTime(6000))
     expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Pause the banners' }))
-    expect(screen.getByRole('button', { name: 'Play the banners' })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(screen.getByRole('button', { name: 'Banner 2 of 3' }))
     act(() => void vi.advanceTimersByTime(30000))
     expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument()
-    fireEvent.click(screen.getByRole('button', { name: 'Play the banners' }))
-    act(() => void vi.advanceTimersByTime(6000))
-    expect(screen.getByRole('heading', { name: 'Third' })).toBeInTheDocument()
   })
 
   it('stops while the pointer or the keyboard is on it', () => {
@@ -123,20 +116,18 @@ describe('PromoBanners', () => {
     expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument()
   })
 
-  it('does not move by itself, and has no pause button, when the visitor asked for less motion', () => {
+  it('does not move by itself when the visitor asked for less motion', () => {
     vi.useFakeTimers()
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('reduced-motion'), addEventListener: () => undefined, removeEventListener: () => undefined }))
     carousel()
     act(() => void vi.advanceTimersByTime(30000))
     expect(screen.getByRole('heading', { name: 'First' })).toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: 'Pause the banners' })).not.toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Next banner' })).toBeInTheDocument()
   })
 
   it('keeps each slide\'s own link', async () => {
     carousel()
     expect(screen.getByRole('link', { name: 'Go one' })).toHaveAttribute('href', '/')
-    await userEvent.click(screen.getByRole('button', { name: 'Next banner' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Banner 2 of 3' }))
     expect(screen.getByRole('link', { name: 'Go two' })).toHaveAttribute('href', '/?category=suv')
   })
 })

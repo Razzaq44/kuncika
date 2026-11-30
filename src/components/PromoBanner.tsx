@@ -62,34 +62,29 @@ function usePrefersReducedMotion(): boolean {
   return reduced
 }
 
-function Arrow({ path }: { path: string }) {
-  return (
-    <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d={path} />
-    </svg>
-  )
-}
-
 export function PromoBanners({ banners }: { banners: Banner[] }) {
   const t = useT()
   const [index, setIndex] = useState(0)
-  const [playing, setPlaying] = useState(true)
+  const [stopped, setStopped] = useState(false)
   const [held, setHeld] = useState(false)
   const reduced = usePrefersReducedMotion()
   const count = banners.length
   const current = Math.min(index, Math.max(count - 1, 0))
 
   useEffect(() => {
-    if (count < 2 || !playing || held || reduced) return
+    if (count < 2 || stopped || held || reduced) return
     const timer = setInterval(() => setIndex((value) => (value + 1) % count), slideMs)
     return () => clearInterval(timer)
-  }, [count, playing, held, reduced])
+  }, [count, stopped, held, reduced])
 
   if (count === 0) return null
   if (count === 1) return <PromoBanner banner={banners[0]} />
 
-  const go = (next: number) => setIndex((next + count) % count)
-  const running = playing && !held && !reduced
+  const go = (next: number) => {
+    setStopped(true)
+    setIndex(next)
+  }
+  const running = !stopped && !held && !reduced
   return (
     <section
       className="promo promo-carousel"
@@ -123,19 +118,6 @@ export function PromoBanners({ banners }: { banners: Banner[] }) {
           {banners.map((banner, position) => (
             <button key={banner.id} type="button" className="promo-dot" aria-label={t('promo.slide', { n: position + 1, total: count })} aria-current={position === current ? 'true' : undefined} onClick={() => go(position)} />
           ))}
-        </div>
-        <div className="promo-buttons">
-          {!reduced && (
-            <button type="button" className="promo-control" aria-label={playing ? t('promo.pause') : t('promo.play')} title={playing ? t('promo.pause') : t('promo.play')} aria-pressed={!playing} onClick={() => setPlaying(!playing)}>
-              <Arrow path={playing ? 'M9 5v14M15 5v14' : 'M7 4l13 8-13 8z'} />
-            </button>
-          )}
-          <button type="button" className="promo-control" aria-label={t('promo.previous')} title={t('promo.previous')} onClick={() => go(current - 1)}>
-            <Arrow path="M15 6l-6 6 6 6" />
-          </button>
-          <button type="button" className="promo-control" aria-label={t('promo.next')} title={t('promo.next')} onClick={() => go(current + 1)}>
-            <Arrow path="M9 6l6 6-6 6" />
-          </button>
         </div>
       </div>
     </section>

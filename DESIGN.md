@@ -87,7 +87,7 @@ The header stays white (`surface`) so the page reads open and trustworthy; the o
 
 **Three details from the subject (M-07).** The road center line (structure, above). The "return day is not charged" rule, shown wherever a total is shown (content). The category, seats, gearbox and fuel of the car as four spec tags on the car page (content).
 
-**Layout changes.** The promotion banner is full-bleed, flush under the header with no margin or radius, and the search card straddles its bottom edge; without a banner the same place holds a 152px blue band with a road line under it. The catalog is three columns of 4:3 cards from 1200px (two from 600px) beside a 320px filter panel; chips are pills; prices are set in the brand blue. The booking steps are round marks joined by the road, the footer has rounded top corners, and the car page shows spec tags as pills, a larger price, 72x56px thumbnails and a booking panel with a 2px edge and a plain tinted line under its title.
+**Layout changes.** The promotion banner is full-bleed and shown at its full size, flush under the header with no margin or radius, and the search card overlaps its bottom edge by 48px, about 15% of the banner's height; the banner's own dots sit above the overlap. The owner first asked for no overlap, then preferred the overlap at 10 to 20% (2026-11-30); a deeper overlap (64px on a short banner) looked like the banner was cut off. Without a banner the search card sits on a blue band with a road line under it. The catalog is three columns of 4:3 cards from 1200px (two from 600px) beside a 320px filter panel; chips are pills; prices are set in the brand blue. The booking steps are round marks joined by the road, the footer has rounded top corners, and the car page shows spec tags as pills, a larger price, 72x56px thumbnails and a booking panel with a 2px edge and a plain tinted line under its title.
 
 ### Page content review, 2026-11-30
 
@@ -99,7 +99,7 @@ The owner asked whether every block on the catalog earns its place, since the pr
 | Promotion banner | keep, full-bleed | the one highlight of the page (P-06); flush under the header and as wide as the screen; text-only when there is no image |
 | "Choose your dates" headline and lead | removed (the h1 stays, visually hidden, for screen readers and the page structure) | the card's labels already ask for the dates; two lines of copy before the form delayed the one decision (U-01) |
 | "37 cars from Rp 255.000 / day" and the lowest-rate tile | removed | a second highlight competing with the banner; the count is in the results header and the price is on every card (U-03: one fact first) |
-| Search card | keep, overlapping the banner | the one decision; after a search it reads the answer back as "12 Dec to 15 Dec" with the number of days, and the "both dates or neither" hint appears only before a search |
+| Search card | keep, overlapping the banner's bottom edge by 10 to 20% | the one decision; after a search it reads the answer back as "12 Dec to 15 Dec" with the number of days, and the "both dates or neither" hint appears only before a search |
 | Type chips, count, page size | keep | choose a type, see how many; chips wrap on desktop so none is cut off |
 | Filter panel | keep | a refinement tool, beside the results from 960px, a bottom sheet below |
 | Car cards, pager | keep | the content; three columns from 1200px |
@@ -124,6 +124,10 @@ The native date input opened its calendar only from a tiny icon and looked diffe
 - Look: 44px day cells with the 12px squircle radius, the range tinted with `panel`, its two ends filled with `brand`, today in `brand-text`, a 2px `panel-line` edge, the same shadow as the search card. On a window narrower than 760px with a mouse it is a bottom sheet over a scrim (I-14).
 - On a touch screen (`pointer: coarse`) it does not open; the phone's own date picker is used, which is better there.
 - Escape and a click outside close it. The dependency adds about 30 KB.
+
+### Banner controls, 2026-11-30
+
+The owner asked for the banner to show only its dots: the pause, previous and next buttons are removed, and the banner is shown at its full size. Deviation from A-06 (WCAG 2.2.2, pause, stop or hide for moving content over five seconds), decided by the owner (Z-03, S-07): to keep the cost small the rotation stops while the pointer or the keyboard is on the banner, stops for good as soon as a dot is clicked, and does not run at all under `prefers-reduced-motion`. A visitor who wants it still has no visible pause button; if an accessibility review asks for one, the dots row is the place to add it back.
 
 **Never (style Playful, this product):** thin hairlines on controls, cold gray surfaces, a third accent hue, gradients, decorative shapes that carry no meaning (the road is the only one), emoji as decoration.
 
