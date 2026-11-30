@@ -5,7 +5,7 @@ The customer storefront and, later, the back office share one style so they read
 - **Style:** Corporate Functional (family Clean and functional), chosen by the owner on 2026-11-29 after a look at how Traveloka, Tiket.com and Turo lay out car booking. Roots: Material Design and enterprise product systems [MAT]. The first build of this style on 2026-11-29 used two hues, a blue band and orange blocks, 24 accent-colored elements on the catalog, system fonts and single-layer shadows; it was rebuilt the same day against the updated ui-ux-rules (C-08 to C-11, T-05 to T-09, D-01, G-02, I-07).
 - **Subject:** a car-rental partner's storefront. A customer picks dates, compares the cars that are free, books one, pays through Midtrans and manages the booking. Each partner runs its own deployment, so the brand name and the API address are configuration, not design.
 - **Language:** English interface text. Money is shown in rupiah with Indonesian grouping (`Rp 350.000`), dates as `20 Dec 2026`, times in WIB because the business runs on WIB.
-- **Theme:** light and dark from the same tokens. The light theme is a pale blue-white page with white cards and a bright blue accent (the owner first asked for a pure white page; cards on white left no second zone, so C-08 was not met, and the owner chose a `bg` tinted `#F2F6FC` with white cards on 2026-11-29); the dark theme overrides the color tokens under `:root[data-theme='dark']`. A script in the document head sets `data-theme` before first paint from the saved choice or `prefers-color-scheme`, and the header button switches and saves it (C-06). The button is a sun or moon icon with the accessible name and tooltip "Switch to dark theme" or "Switch to light theme" and a 44px target, because the sun and moon are the conventional theme icon and a word there made the narrow header wrap [M-04, CONV]. Both themes are checked against C-03 below.
+- **Theme:** light and dark from the same tokens. The light theme is a pale blue-white page with white cards, a white header, a blue search band, a navy footer and an orange action color (see Color; the palette is provisional); the dark theme overrides the color tokens under `:root[data-theme='dark']`. A script in the document head sets `data-theme` before first paint from the saved choice or `prefers-color-scheme`, and the header button switches and saves it (C-06). The button is a sun or moon icon with the accessible name and tooltip "Switch to dark theme" or "Switch to light theme" and a 44px target, because the sun and moon are the conventional theme icon and a word there made the narrow header wrap [M-04, CONV]. Both themes are checked against C-03 below.
 - **Rule precedence:** the STD rules of the ui-ux-rules skill (contrast, target size, focus, reflow) win over any value here. Every value in code comes from this file (S-03); a new value is added here first, with its reason.
 
 ## What the research showed
@@ -43,35 +43,45 @@ What this design does not copy: their several brand colors, promo blocks and ill
 
 Content width at most 1200px, page margins 16 (phone), 24 (tablet), 32 (desktop). Catalog: filters in a 320px column beside the results from 960px up; below that one outline button opens a bottom sheet. Car page: gallery and facts on the left, the booking summary on the right, sticky from 1024px. Controls are at least 44x44px (A-02).
 
-### Color (C-01 to C-23, P-01)
+### Color (C-01 to C-26, P-01), provisional since 2026-11-30
 
-Blue-tinted neutrals, one accent, status colors. About 60% of a screen is `bg`, about 30% is `surface` (cards, rows, the search card, the filter panel), about 10% or less is the accent, and the accent is only the primary action (C-08, C-09). The neutrals are tinted toward the accent's blue (C-10). Measured contrast is the WCAG ratio of the color on `bg` / on `surface` (`scripts/contrast.js`).
+**Status: provisional.** The owner is still looking for a palette and asked to try existing car and travel booking sites as examples, and to drop the 60-30-10 quota. The first try (black and gold, from a Bandung car rental) was replaced the same day by this one, because the owner prefers a blue-and-white look that reads professional, trusted and cheerful.
 
-| Role | Value | Used for | On bg / on surface |
+**Example studied (S-05, C-22): tiketux.com, a shuttle and bus booking site, read 2026-11-30.** Observed: a white page with light gray and light blue sections, a white search card with soft shadow over a pale photo, dark slate headings and text, one royal blue for the buttons that move you on (sign in, "Pilih", "Salin Kode") and for prices, one orange for the search button, a small red discount badge, rounded buttons, the Satoshi typeface. Its blue and its orange are Tailwind defaults (blue-600, oklch hue about 263; orange-400, hue about 56). Principles taken: a white and light-blue ground reads trustworthy, blue is the color of "go on", one warm orange marks the single search action, the search form is a white card over a colored zone, light blue tints group the content. Not taken: its exact colors, logo, photos, layout, gradient headings and emoji. Seen and rejected: a notification prompt on arrival (I-18), and 15 sizes of small gray text (T-05).
+
+**Derivation (C-11, C-22).** Blue: start hue 263, chroma 0.245; shift to hue 252 (11 degrees toward cyan) at chroma 0.19, a visibly calmer blue that is not a library default. Orange: start hue 56; shift to hue 70 (14 degrees toward gold) at chroma 0.16, lightness 0.80. Neutrals are the blue hue 255 at chroma 0.013 to 0.035 (C-10). Scheme: complementary (blue plus a warm orange), with blue for brand and orange for the one action (C-19). Light and dark share the hues.
+
+| Role | Light | Dark | Used for |
 |---|---|---|---|
-| `bg` | `#EEF6FD` | page (about 60% of a screen) | - |
-| `wash` | `#EEF6FD` | same value as `bg`; empty photo boxes, so a missing photo reads as a box on a white card | - |
-| `surface` | `#FFFFFF` | cards, rows, inputs, dialogs | - |
-| `text` | `#162631` | body, headings, prices, links, the focus ring | 14.19 / 15.49 |
-| `muted` | `#425460` | secondary text | 7.21 / 7.87 |
-| `line` | `#808D96` | input and chip borders | 3.12 / 3.40 |
-| `rule` | `#DCE6EE` | card edges, row dividers (decorative) | - |
-| `cta` | `#0275AC` | the one primary button per screen | - |
-| `on-cta` | `#FFFFFF` | text on the primary button | 5.07 on cta |
-| `cta-border` | `#025884` | edge of the primary button | 7.04 / 7.69 |
-| `ink` | `#00243A` | the promotion banner and the footer | - |
-| `on-ink` | `#EEF6FD` | text on `ink` | 14.65 on ink |
-| `success` | `#016035` | confirmed, paid, completed | - |
-| `warning` | `#6C4701` | waiting for payment | - |
-| `danger` | `#892A24` | errors, destructive confirmation | - |
+| Background `bg` | `#F0F6FF` | `#091018` | page |
+| `surface` | `#FFFFFF` | `#131B26` | cards, rows, inputs, dialogs |
+| Text `text` | `#1B2737` (13.9 on bg) | `#E6ECF3` (16.1) | body, headings, prices, links, focus ring |
+| `muted` | `#455264` (about 7.3) | `#AFB8C4` (9.5) | secondary text |
+| `line` | `#76818F` (3.96 on surface) | `#748192` (4.37) | input and chip borders |
+| `rule` | `#DBE2EB` | `#252F3A` | card edges, dividers (decorative) |
+| Secondary `panel` / `panel-line` | `#DEEDFE` / `#A9C7EB` | `#122438` / `#224164` | filter panel, idle chips |
+| Primary `brand` / `on-brand` | `#025BA6` / `#FFFFFF` (6.89) | `#002E59` / `#EFF6FF` (12.57) | the search band (a full-bleed section) |
+| `primary` / `on-primary` | `#0664B3` / `#FFFFFF` (6.03) | `#3A9BFD` / `#08121F` (6.53) | the header "Sign in" button |
+| `brand-text` | `#025BA6` (6.89 on surface) | `#8EC2FC` (9.30) | the pressed chip fill, the forgot-password link |
+| `ink` / `on-ink` | `#091F3B` / `#F1F6FC` (15.21) | `#020713` / `#E9EFF7` (17.42) | footer, text-only promotion banner |
+| Accent and action `cta` | `#FEA92F` | `#FEA92F` | the one primary action (Search cars, Apply filters, Book); at most three elements per screen (C-09) |
+| `on-cta` | `#0C1723` (9.40 on cta) | `#08121F` (9.79) | text on the orange |
+| `cta-border` | `#8C541F` (6.17 on surface) | `#FEDFBC` (13.61) | edge of the orange button; the orange alone is 1.9 against white and needs it (C-03) |
+| `success` / `warning` / `danger` | `#016035` / `#6C4701` / `#892A24` | `#72D699` / `#E7B369` / `#FFA194` | status, always with an icon and a word (C-20); the orange is close to the warning amber |
 
-Dark theme values (measured with the same script): `bg` `#080C10`, `wash` `#080C10`, `surface` `#1D2830` (1.31 against `bg`; it was `#13191D` on `#0B1014` at 1.08, which left the cards almost invisible, owner report 2026-11-30: the cards stand out by tone, as in the light theme, not by a hard border), `text` `#E5ECF1` (16.02 / 14.86), `muted` `#ACB9C3` (9.54 / 8.85), `line` `#6B7882` (3.31 on `surface`, raised so control borders stay at 3:1 on the lighter surface), `rule` `#2F3D48` (1.35 on `surface`, close to the light theme's 1.27; a soft edge, not a frame), `cta` `#00A6F2` with `on-cta` `#090E12` (7.14), `cta-border` `#81C8F9` (10.53 on bg), `ink` `#02080E`, `on-ink` `#E5ECF1` (16.86), `success` `#72D699` (9.96), `warning` `#E7B369` (9.33), `danger` `#FFA194` (9.10); shadows use `rgb(3 7 18)` at 30 to 50%.
+The header stays white (`surface`) so the page reads open and trustworthy; the only color in it is the blue "Sign in". Status badges are a 12% tint of their hue over `surface` with the full hue as text (G-02).
 
-Status badges are a 12% tint of their hue over `surface` with the full hue as text: success 6.37, warning 6.83, danger 7.06, neutral (`muted`) 6.52 in the light theme, and 7.79, 7.46, 7.32 and 7.07 in the dark theme (G-02). The accent's reason and derivation (C-11, C-16, C-22): the owner asked for white and bright blue for a product about driving. The subject's own color is the blue of Indonesian road information signs, a color customers already read as "where to go next". The start is the "Transport, rental, navigation" row of `ui-ux-rules` `references/color.md` (oklch hue 250, accent chroma 0.17, accent `#0271C2`), and the hue was shifted by 10 degrees to 240 (C-22), which puts it 23 degrees from Tailwind blue-600 (oklch hue 263) and 20 from Bootstrap blue (260); the accent is `#0275AC` at chroma 0.16 after clamping to the display gamut, and white text on it reaches 5.07:1. A correction: the previous accent `#0868CC` was recorded as moved about 10 degrees off the library default, but that was measured in HSL; in oklch its hue was 256, only 7 degrees from Tailwind blue-600, so it was closer to a default than the record said. The neutrals carry the same hue at chroma 0.012 to 0.03 (C-10, C-19). The dark theme uses the same hue with the accent lightened to `#00A6F2` and dark text on it. The semantic colors are the fixed set of `color.md` section 4. The product has exactly one accent action per screen (C-09). Links are `text` with an underline, and the current nav item is marked by weight and an underline, so the accent stays rare.
+**Corners (D-04).** `corner-shape: squircle` on every element with a radius, inside `@supports (corner-shape: squircle)` in `base.css`; the 4px and 8px radii stay as the baseline. The audit's `corners` shows 0 non-squircle elements of 76.
+
+**Measured 2026-11-30:** no text below 4.5:1 in either theme; 173 of 184 text items at 7:1 or more in light and 183 in dark; two elements in the action color; no horizontal overflow at 320 px; 333 tests pass.
+
+**Deviation from the old "Never" list (Z-03, S-07):** a colored band behind the search and a second hue were allowed by the owner on 2026-11-30; gradients, a third shadow level and solid status pills stay out.
+
+**Not done yet:** color-vision simulation, a check with a few users (C-16), more real car photos against the palette (C-26), and the same palette for the back office.
 
 ## Signature (M-06)
 
-**One search card is both the question and the summary.** The catalog opens on a single search card (pickup and return date, one blue "Search cars"). After a search the headline reads the answer back (`20 Dec → 23 Dec`), a line under it states what was found (`5 cars from Rp 300.000 / day`, counted from the API), every row prices the whole rental next to the daily rate, and type chips with counts sit above the results. Reason: availability depends on the dates, so the dates are the one decision on that screen (U-01, U-03) [MAT]. Not logged for Corporate Functional before (M-09).
+**One search card is both the question and the summary.** The catalog opens on a single search card (pickup and return date, one orange "Search cars"). After a search the headline reads the answer back (`20 Dec → 23 Dec`), a line under it states what was found (`5 cars from Rp 300.000 / day`, counted from the API), every row prices the whole rental next to the daily rate, and type chips with counts sit above the results. Reason: availability depends on the dates, so the dates are the one decision on that screen (U-01, U-03) [MAT]. Not logged for Corporate Functional before (M-09).
 
 ## Three details from the subject (M-07)
 
@@ -166,7 +176,7 @@ The header has a "Help" link; below 480px it is hidden so the header stays on on
 
 ## Never
 
-Gradients, decorative shapes, a third shadow level, pure black shadows, a second accent hue, a colored band behind the search, solid filled status pills, centered body text, justified text, stock illustrations, invented numbers, ratings, urgency, "free cancellation" badges or discounts the API does not provide, emoji as decoration.
+Gradients, decorative shapes, a third shadow level, pure black shadows, solid filled status pills, centered body text, justified text, stock illustrations, invented numbers, ratings, urgency, "free cancellation" badges or discounts the API does not provide, emoji as decoration.
 
 - Page sizes are multiples of the card grid's column counts (the grid has 1, 2 or 3 columns by width), so every page but the last fills its rows; the owner asked for this on 2026-11-29 and 12, 24, 48, 96 replaced 10, 25, 50, 100 [P-05].
 - Filters are a vertical panel to the left of the results from 960px (not sticky), a collapsible panel above them on smaller screens: transmission, seats, a min and a max price side by side, and the order. The type chips, the count and the page size sit in one row above both, spanning the full width, so the filter panel starts level with the first card. The card grid has 2 columns from 600px. Transmission and order apply on choosing; the numbers apply with Apply filters or Enter. The native number spinners are hidden because they add noise and no value on a price.

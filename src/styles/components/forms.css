@@ -195,7 +195,7 @@
   justify-self: end;
   min-height: var(--control-height);
   margin-block: calc(var(--space-2) * -1);
-  color: var(--cta);
+  color: var(--brand-text);
   font-weight: 600;
   text-decoration: none;
 }

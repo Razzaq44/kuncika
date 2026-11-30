@@ -32,7 +32,7 @@
   white-space: nowrap;
   min-height: var(--control-height);
   padding: var(--space-2) var(--space-3);
-  background: var(--surface);
+  background: var(--panel);
   color: var(--text);
   border: var(--line-width) solid var(--line);
   border-radius: var(--radius-box);
@@ -46,8 +46,8 @@
 }
 
 .chip[aria-pressed='true'] {
-  background: var(--text);
-  border-color: var(--text);
+  background: var(--brand-text);
+  border-color: var(--brand-text);
   color: var(--surface);
   font-weight: 600;
 }
@@ -56,8 +56,8 @@
   display: grid;
   gap: var(--space-3);
   padding: var(--space-4);
-  background: var(--surface);
-  border: var(--line-width) solid var(--rule);
+  background: var(--panel);
+  border: var(--line-width) solid var(--panel-line);
   border-radius: var(--radius-box);
   box-shadow: var(--shadow-1);
 }

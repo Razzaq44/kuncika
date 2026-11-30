@@ -123,3 +123,9 @@ code,
     scroll-behavior: auto !important;
   }
 }
+
+@supports (corner-shape: squircle) {
+  * {
+    corner-shape: squircle;
+  }
+}

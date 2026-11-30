@@ -70,14 +70,15 @@
 }
 
 .nav a.nav-signin {
-  color: var(--cta);
+  background: var(--primary);
+  color: var(--on-primary);
   font-weight: 600;
-  border: var(--line-width) solid var(--cta);
+  border: var(--line-width) solid var(--primary);
 }
 
 .nav a.nav-signin:hover,
 .nav a.nav-signin[aria-current='page'] {
-  background: color-mix(in srgb, var(--cta) 10%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 88%, var(--text));
 }
 
 .page {
