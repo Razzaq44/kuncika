@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 import { getLocale } from '../src/i18n/server'
 import { translate } from '../src/i18n/translate'
 import { siteName, siteUrl } from '../src/lib/site'
+import { loadSiteTheme, themeCss } from '../src/lib/siteTheme'
 import '@fontsource/nunito/latin-400.css'
 import '@fontsource/nunito/latin-600.css'
 import 'react-day-picker/style.css'
@@ -29,9 +30,11 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale()
+  const css = themeCss(await loadSiteTheme())
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>
+        {css && <style id="site-theme" dangerouslySetInnerHTML={{ __html: css }} />}
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
