@@ -323,6 +323,10 @@ export const en = {
   'auth.verifyAccount': 'Go to your account to get a new link',
   'auth.verifySignIn': 'Sign in to get a new link',
   'auth.sessionChecking': 'Checking your session',
+  'auth.asideTitle': 'Pick your dates, choose a car, pay online.',
+  'auth.asideFree': 'See which cars are free on your dates.',
+  'auth.asideHold': 'We hold the car for you while you pay.',
+  'auth.asideCancel': 'Cancel from My bookings; any refund depends on the days left.',
 
   'notFound.title': 'Page not found',
   'notFound.heading': 'We could not find that page',

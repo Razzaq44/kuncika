@@ -323,6 +323,10 @@ export const id: Record<MessageKey, Message> = {
   'auth.verifyAccount': 'Buka akun Anda untuk mendapat tautan baru',
   'auth.verifySignIn': 'Masuk untuk mendapat tautan baru',
   'auth.sessionChecking': 'Memeriksa sesi Anda',
+  'auth.asideTitle': 'Pilih tanggal, pilih mobil, bayar online.',
+  'auth.asideFree': 'Lihat mobil yang kosong di tanggal Anda.',
+  'auth.asideHold': 'Kami menahan mobil untuk Anda selama Anda membayar.',
+  'auth.asideCancel': 'Batalkan dari Pesanan saya; refund tergantung sisa hari.',
 
   'notFound.title': 'Halaman tidak ditemukan',
   'notFound.heading': 'Kami tidak menemukan halaman itu',

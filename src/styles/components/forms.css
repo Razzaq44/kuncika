@@ -115,6 +115,65 @@
   flex: none;
 }
 
+.auth-page {
+  display: grid;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+
+.auth-aside {
+  display: none;
+}
+
+.auth-title {
+  font-size: var(--text-section);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.auth-points {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.auth-points li {
+  position: relative;
+  padding-left: var(--space-4);
+}
+
+.auth-points li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: var(--space-2);
+  height: var(--space-2);
+  background: var(--muted);
+  border-radius: 50%;
+}
+
+@media (min-width: 800px) {
+  .auth-page {
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: var(--space-7);
+    align-items: center;
+  }
+
+  .auth-aside {
+    display: block;
+  }
+
+  .auth-card {
+    margin-inline: 0;
+  }
+}
+
 .auth-card {
   width: 100%;
   max-width: 420px;

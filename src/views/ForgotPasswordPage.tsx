@@ -5,6 +5,7 @@ import { Link } from '~nav'
 import { forgotPassword } from '../api/queries'
 import { asApiError } from '../api/errors'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
 import { useLocale, useT } from '../i18n/I18nContext'
@@ -37,7 +38,7 @@ export function ForgotPasswordPage() {
   })
 
   return (
-    <div className="stack form-narrow auth-card">
+    <AuthLayout>
       <h1>{t('auth.forgotTitle')}</h1>
       {sentTo ? (
         <Alert kind="success">
@@ -56,6 +57,6 @@ export function ForgotPasswordPage() {
       <p className="auth-foot">
         <Link to="/login">{t('auth.backToSignIn')}</Link>
       </p>
-    </div>
+    </AuthLayout>
   )
 }

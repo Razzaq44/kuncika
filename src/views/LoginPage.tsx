@@ -5,6 +5,7 @@ import { Link, useNavigate, useSearchParams } from '~nav'
 import { asApiError } from '../api/errors'
 import { useAuth } from '../auth/AuthContext'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
 import { useLocale, useT } from '../i18n/I18nContext'
@@ -47,7 +48,7 @@ export function LoginPage() {
   })
 
   return (
-    <div className="stack form-narrow auth-card">
+    <AuthLayout>
       <h1>{t('auth.signInTitle')}</h1>
       {notice && <Alert kind="success">{notice}</Alert>}
       {failure && <Alert kind="error">{failure}</Alert>}
@@ -63,6 +64,6 @@ export function LoginPage() {
       <p className="auth-foot">
         <Rich text={t('auth.newHere')} />
       </p>
-    </div>
+    </AuthLayout>
   )
 }

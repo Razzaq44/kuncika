@@ -6,6 +6,7 @@ import { asApiError } from '../api/errors'
 import { verifyEmail } from '../api/queries'
 import { useAuth } from '../auth/AuthContext'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { LoadingState } from '../components/States'
 import { useT } from '../i18n/I18nContext'
 import { useErrorText } from '../i18n/useErrorText'
@@ -38,7 +39,7 @@ export function VerifyEmailPage() {
   }, [token])
 
   return (
-    <div className="stack form-narrow auth-card">
+    <AuthLayout>
       <h1>{t('auth.verifyTitle')}</h1>
       {outcome.status === 'verifying' && <LoadingState label={t('auth.verifyChecking')} />}
       {outcome.status === 'done' && (
@@ -57,6 +58,6 @@ export function VerifyEmailPage() {
           <p>{user ? <Link to="/account">{t('auth.verifyAccount')}</Link> : <Link to="/login?next=/account">{t('auth.verifySignIn')}</Link>}</p>
         </>
       )}
-    </div>
+    </AuthLayout>
   )
 }

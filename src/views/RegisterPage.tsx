@@ -5,6 +5,7 @@ import { useNavigate } from '~nav'
 import { ApiError, asApiError, describeField } from '../api/errors'
 import { useAuth } from '../auth/AuthContext'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
 import { useLocale, useT } from '../i18n/I18nContext'
@@ -48,7 +49,7 @@ export function RegisterPage() {
   })
 
   return (
-    <div className="stack form-narrow auth-card">
+    <AuthLayout>
       <h1>{t('auth.registerTitle')}</h1>
       {failure && <Alert kind="error">{failure}</Alert>}
       <form className="form-grid" onSubmit={submit} noValidate>
@@ -62,7 +63,7 @@ export function RegisterPage() {
       <p className="auth-foot">
         <Rich text={t('auth.haveAccount')} />
       </p>
-    </div>
+    </AuthLayout>
   )
 }
 

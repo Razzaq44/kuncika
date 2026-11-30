@@ -5,6 +5,7 @@ import { Link, useNavigate, useSearchParams } from '~nav'
 import { asApiError } from '../api/errors'
 import { resetPassword } from '../api/queries'
 import { Alert } from '../components/Alert'
+import { AuthLayout } from '../components/AuthLayout'
 import { Button } from '../components/Button'
 import { TextField } from '../components/TextField'
 import { useLocale, useT } from '../i18n/I18nContext'
@@ -40,18 +41,18 @@ export function ResetPasswordPage() {
 
   if (!token) {
     return (
-      <div className="stack form-narrow auth-card">
+      <AuthLayout>
         <h1>{t('auth.resetTitle')}</h1>
         <Alert kind="error">{t('auth.resetIncomplete')}</Alert>
         <p className="auth-foot">
           <Link to="/forgot-password">{t('auth.newLink')}</Link>
         </p>
-      </div>
+      </AuthLayout>
     )
   }
 
   return (
-    <div className="stack form-narrow auth-card">
+    <AuthLayout>
       <h1>{t('auth.resetTitle')}</h1>
       {failure && (
         <Alert kind="error">
@@ -62,6 +63,6 @@ export function ResetPasswordPage() {
         <TextField label={t('account.newPassword')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...form.bind('new_password')} />
         <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.resetSave')}</Button>
       </form>
-    </div>
+    </AuthLayout>
   )
 }
