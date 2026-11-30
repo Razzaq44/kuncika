@@ -33,7 +33,7 @@ export function HoldClock({ until, onExpire }: { until: string; onExpire: () => 
   }, [left, onExpire])
 
   return (
-    <p>
+    <p className="hold-clock">
       <Rich text={t('hold.until', { time: formatClock(until) })} />
       {left > 0 && (
         <>

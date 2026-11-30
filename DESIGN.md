@@ -129,6 +129,14 @@ The native date input opened its calendar only from a tiny icon and looked diffe
 
 The owner asked for the banner to show only its dots: the pause, previous and next buttons are removed, and the banner is shown at its full size. Deviation from A-06 (WCAG 2.2.2, pause, stop or hide for moving content over five seconds), decided by the owner (Z-03, S-07): to keep the cost small the rotation stops while the pointer or the keyboard is on the banner, stops for good as soon as a dot is clicked, and does not run at all under `prefers-reduced-motion`. A visitor who wants it still has no visible pause button; if an accessibility review asks for one, the dots row is the place to add it back.
 
+### Booking pages, 2026-11-30
+
+**Jobs and decisions (U-01).** Booking page: know that the car is held and pay before the time runs out (one decision: pay). My bookings: find a booking and see what needs action (one decision: open the one waiting for payment).
+
+**Content review (U-07).** Kept: status, code, car, dates, hold time left, amount, payment state, price breakdown, history, cancel. Changed: the page had no photo, so the car looked anonymous; the booking page now opens with the car's photo, status and code, name and dates in one card. The pay card moved from a full-width block above the details to a sticky card beside the car (desktop) or directly under the car card (phone), so the action and the time left are in view without scrolling; "Cancel this booking" moved into the same card, with the plain danger button first and "Pay Rp ..." last at the right end (P-07). A confirmed booking shows its message and the cancel button at the right in the same column.
+
+**Look.** The photo card uses the 2px `panel-line` edge, an inset 16:9 photo with the 12px radius, the status pill and the code on one row, and the dates under the name. The time left is set at the lead size. In My bookings the cards take the same 2px edge, a plain tinted line above the total, and the total in the brand blue; the pay button stays at the right end of the row. No dashed line is used on these pages (see the car card note).
+
 **Never (style Playful, this product):** thin hairlines on controls, cold gray surfaces, a third accent hue, gradients, decorative shapes that carry no meaning (the road is the only one), emoji as decoration.
 
 **Measured 2026-11-30:** no text below 4.5:1 in either theme (26 text items at 4.5 to 7:1 and 158 at 7:1 or more in light; 183 of 184 at 7:1 or more in dark); two elements in the action color; five type sizes and two weights; no off-grid spacing; 0 of 60 radius elements outside the squircle; no horizontal scrolling at 320, 375 and 1280 px (the root clips the full-bleed road line with `overflow-x: clip`, which the audit reports as `rootClipsX`); 333 tests pass.
