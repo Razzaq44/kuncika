@@ -64,20 +64,20 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #091018;
+  --bg: #081215;
   --wash: #122438;
-  --panel: #122438;
-  --panel-line: #224164;
+  --panel: #2e4a4f;
+  --panel-line: #44666b;
   --brand: #002e59;
   --on-brand: #eff6ff;
   --brand-text: #8ec2fc;
   --primary: #3a9bfd;
   --on-primary: #08121f;
-  --surface: #131b26;
+  --surface: #203538;
   --text: #e6ecf3;
   --muted: #afb8c4;
   --line: #748192;
-  --rule: #252f3a;
+  --rule: #34494d;
   --cta: #fea92f;
   --on-cta: #08121f;
   --cta-border: #fedfbc;
@@ -88,7 +88,7 @@
   --danger: #ffa194;
 
   --shadow: 0 1px 2px rgb(3 7 18 / 0.5), 0 8px 24px rgb(3 7 18 / 0.5);
-  --shadow-card: 0 1px 3px rgb(3 7 18 / 0.5);
+  --shadow-card: 0 1px 3px rgb(3 7 18 / 0.6), inset 0 1px 0 rgb(255 255 255 / 0.08);
 
   color-scheme: dark;
 }

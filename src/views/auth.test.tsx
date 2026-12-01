@@ -32,6 +32,37 @@ describe('notices on the sign-in page', () => {
   })
 })
 
+describe('the cards of the sign-in and create-account pages', () => {
+  it('says what signing in is for, and puts the forgotten-password link on the password label row', () => {
+    mockApi({})
+    renderApp(<LoginPage />)
+    expect(screen.getByText('Sign in to book a car and follow your bookings.')).toBeInTheDocument()
+    expect(screen.queryByText('All fields are required.')).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Forgot your password?' }).closest('.label-row')).toContainElement(screen.getByText('Password'))
+  })
+
+  it('shows and hides the password with a toggle, keeping what was typed', async () => {
+    mockApi({})
+    renderApp(<LoginPage />)
+    const field = screen.getByLabelText('Password')
+    await userEvent.type(field, 'secret-123')
+    expect(field).toHaveAttribute('type', 'password')
+    await userEvent.click(screen.getByRole('button', { name: 'Show password' }))
+    expect(field).toHaveAttribute('type', 'text')
+    expect(field).toHaveValue('secret-123')
+    await userEvent.click(screen.getByRole('button', { name: 'Hide password' }))
+    expect(field).toHaveAttribute('type', 'password')
+  })
+
+  it('marks only the optional field on the create-account page', () => {
+    mockApi({})
+    renderApp(<RegisterPage />)
+    expect(screen.getByText('You need an account to book a car. It takes about a minute.')).toBeInTheDocument()
+    expect(screen.getAllByText('(optional)')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Show password' })).toBeInTheDocument()
+  })
+})
+
 describe('the sign-in page', () => {
   it('signs in with valid details and goes where the visitor was headed', async () => {
     const calls = mockApi({ 'POST /auth/login': tokens })

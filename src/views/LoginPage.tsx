@@ -49,16 +49,26 @@ export function LoginPage() {
 
   return (
     <AuthLayout>
-      <h1>{t('auth.signInTitle')}</h1>
+      <header className="auth-head">
+        <h1>{t('auth.signInTitle')}</h1>
+        <p className="muted">{t('auth.signInNote')}</p>
+      </header>
       {notice && <Alert kind="success">{notice}</Alert>}
       {failure && <Alert kind="error">{failure}</Alert>}
       <form className="form-grid" onSubmit={submit} noValidate>
-        <p className="muted">{t('auth.required')}</p>
         <TextField label={t('auth.email')} type="email" autoComplete="email" inputMode="email" {...form.bind('email')} />
-        <TextField label={t('auth.password')} type="password" autoComplete="current-password" {...form.bind('password')} />
-        <Link className="auth-forgot" to="/forgot-password">
-          {t('auth.forgot')}
-        </Link>
+        <TextField
+          label={t('auth.password')}
+          type="password"
+          reveal
+          autoComplete="current-password"
+          labelAction={
+            <Link className="auth-forgot" to="/forgot-password">
+              {t('auth.forgot')}
+            </Link>
+          }
+          {...form.bind('password')}
+        />
         <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.signInTitle')}</Button>
       </form>
       <p className="auth-foot">

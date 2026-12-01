@@ -294,3 +294,11 @@ When the best promotion and the voucher are both marked as combinable, the price
 ## Field errors
 
 A failed submit, client or server, scrolls the first invalid field to the middle of the screen and focuses it (`useForm`, F-17).
+
+## Dark cards
+
+In the dark theme a card is `#203538` on the `#081215` page, a dark teal (1.47:1), a panel `#2e4a4f`, hairlines `#34494d`, and `--shadow-card` adds an 8% white top edge, since a dark shadow does not show on a near-black page (D-05).
+
+## Sign in and create account cards
+
+The card has 32px of padding (24px on a phone) and opens with the title and one line that says what the account is for, instead of a line that only says every field is required: sign in says what it unlocks, create account says it takes about a minute, and only the optional phone number is marked (F-02). On sign in the "Forgot your password?" link sits on the label row of the password field, where people look for it, rather than on a row of its own. A password field has a show and hide toggle (a 44px target inside the field, `aria-pressed`, named in both languages). The primary button fills the card's width, and the link to the other form sits under a hairline, centred.

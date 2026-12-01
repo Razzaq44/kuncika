@@ -50,14 +50,16 @@ export function RegisterPage() {
 
   return (
     <AuthLayout>
-      <h1>{t('auth.registerTitle')}</h1>
+      <header className="auth-head">
+        <h1>{t('auth.registerTitle')}</h1>
+        <p className="muted">{t('auth.registerNote')}</p>
+      </header>
       {failure && <Alert kind="error">{failure}</Alert>}
       <form className="form-grid" onSubmit={submit} noValidate>
-        <p className="muted">{t('auth.requiredUnlessOptional')}</p>
         <TextField label={t('account.fullName')} autoComplete="name" {...form.bind('full_name')} />
         <TextField label={t('auth.email')} type="email" autoComplete="email" inputMode="email" {...form.bind('email')} />
         <TextField label={t('account.phone')} type="tel" autoComplete="tel" inputMode="tel" optional {...form.bind('phone')} />
-        <TextField label={t('auth.password')} type="password" autoComplete="new-password" hint={t('account.passwordHint')} {...form.bind('password')} />
+        <TextField label={t('auth.password')} type="password" reveal autoComplete="new-password" hint={t('account.passwordHint')} {...form.bind('password')} />
         <Button type="submit" className="btn btn-primary" busy={busy}>{t('auth.createButton')}</Button>
       </form>
       <p className="auth-foot">
