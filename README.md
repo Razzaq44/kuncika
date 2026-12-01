@@ -22,7 +22,7 @@ npm run api:types  # regenerate src/api/schema.d.ts from the API contract
 |---|---|---|
 | `API_URL` | `http://localhost:8080` | where the server reaches the API; the browser always calls `/api/...` on the same origin and Next forwards it |
 | `SITE_URL` | `http://localhost:3000` | the public address, used in canonical links and the sitemap |
-| `BRAND_NAME` | `Kuncika` | the name in the header and the page titles; a partner sets its own business name here |
+| `BRAND_NAME` | `Kuncika` | the fallback name in the header and the page titles. The name normally comes from the API (`GET /business`, the Business name under General settings in the back office), cached for 30 seconds; this variable and then the product name are used when it is empty |
 
 The destination of the `/api` forward is fixed when the image is built (`--build-arg API_URL=...`, default `http://api:8080`, the service name in the API repository's compose files).
 

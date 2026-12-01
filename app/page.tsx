@@ -3,7 +3,7 @@ import { getStorefront, listCars } from '../src/api/queries'
 import { getLocale } from '../src/i18n/server'
 import { translate } from '../src/i18n/translate'
 import { parseCatalog } from '../src/lib/catalog'
-import { siteName } from '../src/lib/site'
+import { loadSiteName } from '../src/lib/business'
 import { loadCatalogSummary } from '../src/lib/catalogSummary'
 import { cached } from '../src/lib/ttlCache'
 import { toSearchParams } from '../src/lib/serverData'
@@ -14,6 +14,7 @@ type Props = { searchParams: Promise<Record<string, string | string[] | undefine
 export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
   const filtered = toSearchParams(await searchParams).size > 0
   const locale = await getLocale()
+  const siteName = await loadSiteName()
   return {
     title: { absolute: `${translate(locale, 'catalog.title')} · ${siteName}` },
     alternates: { canonical: '/' },

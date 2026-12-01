@@ -1,6 +1,7 @@
 import { screen, within } from '@testing-library/react'
 import { signIn } from '../test/data'
 import { mockApi, renderApp, resetApp } from '../test/helpers'
+import { BrandProvider } from '../lib/BrandContext'
 import { Layout } from './Layout'
 
 afterEach(resetApp)
@@ -43,9 +44,22 @@ describe('the header', () => {
 })
 
 describe('the footer', () => {
-  it('says whose software the storefront runs on', () => {
+  it('says whose software the storefront runs on when the header carries the partner name', () => {
+    mockApi({})
+    renderApp(
+      <BrandProvider name="Acme Rentals">
+        <Layout>
+          <p>Page</p>
+        </Layout>
+      </BrandProvider>,
+    )
+    expect(within(screen.getByRole('contentinfo')).getByText('Powered by Kuncika')).toBeInTheDocument()
+    expect(within(screen.getByRole('banner')).getByText('Acme Rentals')).toBeInTheDocument()
+  })
+
+  it('does not repeat the product name when the header already is the product name', () => {
     mockApi({})
     show()
-    expect(within(screen.getByRole('contentinfo')).getByText('Powered by Kuncika')).toBeInTheDocument()
+    expect(screen.queryByText('Powered by Kuncika')).not.toBeInTheDocument()
   })
 })

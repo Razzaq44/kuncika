@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 import { getLocale } from '../src/i18n/server'
 import { translate } from '../src/i18n/translate'
-import { siteName, siteUrl } from '../src/lib/site'
+import { loadSiteName } from '../src/lib/business'
+import { siteUrl } from '../src/lib/site'
 import { loadSiteTheme, themeCss } from '../src/lib/siteTheme'
 import '@fontsource/nunito/latin-400.css'
 import '@fontsource/nunito/latin-600.css'
@@ -14,6 +15,7 @@ import { Providers } from './providers'
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale()
+  const siteName = await loadSiteName()
   return {
     metadataBase: new URL(siteUrl),
     title: { default: siteName, template: `%s · ${siteName}` },
@@ -31,6 +33,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 }
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const locale = await getLocale()
   const css = themeCss(await loadSiteTheme())
+  const siteName = await loadSiteName()
   return (
     <html lang={locale} suppressHydrationWarning>
       <head>

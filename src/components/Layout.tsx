@@ -90,7 +90,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <p>
             <LanguageSwitch />
           </p>
-          <p className="footer-powered">{t('footer.powered', { name: productName })}</p>
+          {brandName !== productName && <p className="footer-powered">{t('footer.powered', { name: productName })}</p>}
         </div>
       </footer>
       <TabBar />

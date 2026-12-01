@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation'
 import { categoryLabel, fuelLabel, transmissionLabel } from '../../../src/lib/labels'
 import { formatRupiah } from '../../../src/lib/money'
 import { loadCar } from '../../../src/lib/serverData'
-import { siteName, siteUrl } from '../../../src/lib/site'
+import { loadSiteName } from '../../../src/lib/business'
+import { siteUrl } from '../../../src/lib/site'
 import { CarPage } from '../../../src/views/CarPage'
 
 type Props = { params: Promise<{ slug: string }> }
@@ -48,7 +49,7 @@ export default async function Page({ params }: Props) {
       priceCurrency: 'IDR',
       price: car.daily_rate,
       priceSpecification: { '@type': 'UnitPriceSpecification', price: car.daily_rate, priceCurrency: 'IDR', unitCode: 'DAY' },
-      seller: { '@type': 'Organization', name: siteName },
+      seller: { '@type': 'Organization', name: await loadSiteName() },
     },
   }
   return (

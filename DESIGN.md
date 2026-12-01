@@ -302,3 +302,7 @@ In the dark theme a card is `#203538` on the `#081215` page, a dark teal (1.47:1
 ## Sign in and create account cards
 
 The card has 32px of padding (24px on a phone) and opens with the title and one line that says what the account is for, instead of a line that only says every field is required: sign in says what it unlocks, create account says it takes about a minute, and only the optional phone number is marked (F-02). On sign in the "Forgot your password?" link sits on the label row of the password field, where people look for it, rather than on a row of its own. A password field has a show and hide toggle (a 44px target inside the field, `aria-pressed`, named in both languages). The primary button fills the card's width, and the link to the other form sits under a hairline, centred.
+
+## Partner name
+
+The name in the header, the page titles and the structured data is the Business name a partner enters under General settings (`GET /business`, cached for 30 seconds on the server). Without it the storefront uses `BRAND_NAME`, then the product name Kuncika. The footer says "Powered by Kuncika" only when the header carries a partner name, so the product name is never shown twice.
