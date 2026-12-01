@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { percentOff, promoDiscount, type Promotion } from './promotion'
 
-const percent: Promotion = { name: 'Flash', code: null, discount_type: 'percent', discount_value: 15, ends_at: null, min_days: null }
-const fixed: Promotion = { name: 'Off', code: 'OFF', discount_type: 'fixed', discount_value: 50000, ends_at: null, min_days: 3 }
+const percent: Promotion = { name: 'Flash', code: null, discount_type: 'percent', discount_value: 15, ends_at: null, min_days: null, flash_sale: false, left: null }
+const fixed: Promotion = { name: 'Off', code: 'OFF', discount_type: 'fixed', discount_value: 50000, ends_at: null, min_days: 3, flash_sale: false, left: null }
 
 describe('promoDiscount', () => {
   it('takes a percentage of the subtotal and rounds down like the server', () => {

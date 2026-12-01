@@ -25,6 +25,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
 export default async function Page({ searchParams }: Props) {
   const params = toSearchParams(await searchParams)
   const { query } = parseCatalog(params)
-  const [initial, summary, storefront] = await Promise.all([listCars(query).catch(() => undefined), loadCatalogSummary(query), cached('storefront', 60_000, () => getStorefront()).catch(() => undefined)])
-  return <CatalogPage key={params.toString()} initial={initial} summary={summary} banners={storefront?.data.banners} />
+  const [initial, summary, storefront, flash] = await Promise.all([
+    listCars(query).catch(() => undefined),
+    loadCatalogSummary(query),
+    cached('storefront', 60_000, () => getStorefront()).catch(() => undefined),
+    cached('flash-sale', 30_000, () => listCars({ flash_sale: true, per_page: 8 })).catch(() => undefined),
+  ])
+  return <CatalogPage key={params.toString()} initial={initial} summary={summary} banners={storefront?.data.banners} flash={flash?.data} />
 }

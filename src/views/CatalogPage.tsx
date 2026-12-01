@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useSearchParams } from '~nav'
-import { listCars } from '../api/queries'
+import { listCars, type CarSummary } from '../api/queries'
 import { Alert } from '../components/Alert'
 import { CarCard } from '../components/CarCard'
 import { DateRangeFields } from '../components/DateRange'
@@ -10,6 +10,7 @@ import { PromoBanners, type Banner } from '../components/PromoBanner'
 import { PageSize, Pager } from '../components/Pager'
 import { SelectField, TextField } from '../components/TextField'
 import { FilterSheet, type SheetValues } from '../components/FilterSheet'
+import { FlashSale } from '../components/FlashSale'
 import { EmptyState, ErrorState, LoadingState } from '../components/States'
 import { categories, pageSizes, parseCatalog, transmissions } from '../lib/catalog'
 import type { CatalogSummary } from '../lib/catalogSummary'
@@ -24,7 +25,7 @@ import { useTitle } from '../lib/useTitle'
 
 type Initial = Awaited<ReturnType<typeof listCars>>
 
-export function CatalogPage({ initial, summary, banners }: { initial?: Initial; summary?: CatalogSummary; banners?: Banner[] }) {
+export function CatalogPage({ initial, summary, banners, flash }: { initial?: Initial; summary?: CatalogSummary; banners?: Banner[]; flash?: CarSummary[] }) {
   const [params, setParams] = useSearchParams()
   const t = useT()
   const locale = useLocale()
@@ -170,6 +171,8 @@ export function CatalogPage({ initial, summary, banners }: { initial?: Initial; 
       </section>
 
       {params.get('from') && !hasDates && <Alert kind="warning">{t('catalog.badDates')}</Alert>}
+
+      {!hasDates && !category && flash && flash.length > 0 && <FlashSale cars={flash} search={search} rental={rental} />}
 
       <h2 id="results" className="visually-hidden">
         {t('catalog.cars')}

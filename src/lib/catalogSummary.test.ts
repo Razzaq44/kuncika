@@ -28,7 +28,7 @@ describe('loadCatalogSummary', () => {
   })
 
   it('prices the lowest car after a percentage promotion that applies to the dates', async () => {
-    const promotion = { name: 'Sale', code: null, discount_type: 'percent' as const, discount_value: 10, ends_at: null, min_days: 3 }
+    const promotion = { name: 'Sale', code: null, discount_type: 'percent' as const, discount_value: 10, ends_at: null, min_days: 3, flash_sale: false, left: null }
     mockApi({ 'GET /cars': list([car({ daily_rate: 300000, promotion })], { total: 1 }), 'GET /cars/category-counts': { data: {} } })
     const short = await loadCatalogSummary({ page: 1, per_page: 12, sort: 'newest', from: '2026-12-10', to: '2026-12-12' })
     expect(short?.fromPrice).toBe(300000)

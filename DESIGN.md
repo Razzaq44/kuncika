@@ -306,3 +306,20 @@ The card has 32px of padding (24px on a phone) and opens with the title and one 
 ## Partner name
 
 The name in the header, the page titles and the structured data is the Business name a partner enters under General settings (`GET /business`, cached for 30 seconds on the server). Without it the storefront uses `BRAND_NAME`, then the product name Kuncika. The footer says "Powered by Kuncika" only when the header carries a partner name, so the product name is never shown twice.
+
+## Outlines
+
+Information chips (the specs of a car), dialogs and skeleton rows have no outline: the specs sit on the panel tint, and a dialog and a skeleton are lifted by a shadow like every other card (P-11). Outlines stay where they carry meaning: fields, buttons and filter chips (3:1 against the surface), the colored edge of an alert, and the marks of the booking steps.
+
+## Brand color in the dark theme
+
+The dark brand fill is `#4a90d9` with `#08121f` text on it (5.6:1), not the light theme's `#002e59`, which was 1.06:1 against a card and so vanished on selected days, the current step and the hero band. The new fill is 3.9:1 against a card and 5.7:1 against the page; `brand-text` stays `#8ec2fc` for links and chips.
+
+## Flash sale label
+
+A promotion that is a flash sale carries a bolt and the words "Flash sale" in its tag on the card and on the car page, and its detail line adds when it ends ("Ends in 5 h", counted in whole minutes, hours up to 48, then days) and how many places are left ("20 left"). The time is counted when the page renders, coarsely, so it does not tick and cannot disagree with the server render by more than a rounding step. A regular promotion shows neither.
+
+## Flash sale block
+
+The catalog page has its own block for the cars on a flash sale (`GET /cars?flash_sale=true`, up to 8, cached 30 s on the server). It sits between the search card and the list, because it is a campaign and P-06 puts campaigns above the list. It is a row of borderless cards with the card shadow (P-11) that scrolls sideways and snaps, with the next card peeking so the scroll is visible (L-06). Each card shows the photo with the flash tag, the car, the discounted daily price and when the sale ends and how many places are left, and links to the car. It is hidden when no car is on a flash sale, once dates are chosen (the list below is then narrowed to those dates and a second list would contradict it) and when a category is chosen.
+
