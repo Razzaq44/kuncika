@@ -167,6 +167,7 @@ The sign-in redesign tried a brand panel and a strong shadow on the form card; t
 - Status labels carry a tint, one icon and a state word (`Waiting for payment`, `Confirmed`, `Cancelled`) [G-01 to G-04, WCAG 1.4.1].
 - A busy button keeps its width: the label stays in place (hidden), a spinner is centred, the button is disabled and `aria-busy` is set; one click sends one request [B-04, I-02].
 - Focus is a 2px outline in the text color with a 2px offset on every focusable element; the text color is used because it passes 3:1 in both themes and stays distinct from the blue fill (B-05, WCAG 1.4.11).
+- A disabled primary button keeps its fill and is faded to 45% (solid border, not dashed), so it still reads as the section's primary action; a plain button that is disabled keeps the muted text and dashed border.
 - A disabled control is described by the text next to it (`aria-describedby`): the pager's "Previous page" points at "Page 1 of 3" [B-06].
 - Lists and details load with a skeleton of the real layout; the status text stays in a live region for screen readers [I-07, A-05]. The skeleton is static, so there is no looping shimmer.
 - Native `<dialog>` for confirmation so focus handling and Escape come from the platform [A-01, STD]. The dialog states the refund consequence before the confirm button [I-04, I-11].

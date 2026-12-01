@@ -46,9 +46,11 @@
 
 .btn-primary:disabled,
 .btn-primary[aria-disabled='true'] {
-  background: var(--surface);
-  border-color: var(--line);
-  color: var(--muted);
+  background: var(--cta);
+  border-color: var(--cta-border);
+  border-style: solid;
+  color: var(--on-cta);
+  opacity: 0.45;
 }
 
 .btn-danger {
