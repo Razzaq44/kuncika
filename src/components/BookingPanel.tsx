@@ -62,10 +62,11 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
   const shownQuote = quote ?? (quoteResource.state.status === 'loading' ? lastQuote.current : null)
   const voucherError = quoteResource.state.status === 'error' ? quoteResource.state.error.fields.voucher_code : undefined
   const estimate = price ? promoDiscount(car.promotion, price.rentalSubtotal + price.driverSubtotal, days) : 0
-  const discountAmount = shownQuote ? shownQuote.discount_amount : estimate
+  const discountAmount = shownQuote ? shownQuote.promotion_discount_amount : estimate
+  const voucherAmount = shownQuote ? shownQuote.voucher_discount_amount : 0
   const discountName = shownQuote?.promotion?.name ?? car.promotion?.name ?? ''
   const total = price ? (shownQuote ? shownQuote.total_amount : price.total - estimate) : 0
-  const voucherNote = appliedCode && quote && !voucherError ? (quote.voucher_applied ? t('voucher.applied', { code: quote.promotion?.code ?? appliedCode }) : t('voucher.notUsed', { code: appliedCode, name: quote.promotion?.name ?? '' })) : null
+  const voucherNote = appliedCode && quote && !voucherError ? (quote.voucher ? t('voucher.combined', { code: quote.voucher.code ?? appliedCode, name: quote.promotion?.name ?? '' }) : quote.voucher_applied ? t('voucher.applied', { code: quote.promotion?.code ?? appliedCode }) : t('voucher.notUsed', { code: appliedCode, name: quote.promotion?.name ?? '' })) : null
   const unverified = user !== null && !user.email_verified
   const next = `${location.pathname}?${new URLSearchParams({ from: start, to: end, ...(rentalType === 'with_driver' ? { rental: rentalType } : {}) }).toString()}`
 
@@ -163,6 +164,7 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
             driverDailyFee={car.driver_daily_fee}
             rentalType={rentalType as RentalType}
             discount={{ label: t('price.discount', { name: discountName }), amount: discountAmount }}
+            voucher={shownQuote?.voucher ? { label: t('price.voucher', { code: shownQuote.voucher.code ?? appliedCode }), amount: voucherAmount } : undefined}
             total={total}
           />
           <p className="muted">{t('common.returnDayFree')}</p>

@@ -185,7 +185,8 @@ function BookingDetailView({ booking, refresh }: { booking: BookingDetail; refre
                 dailyRate={booking.daily_rate}
                 driverDailyFee={booking.driver_daily_fee}
                 rentalType={booking.rental_type}
-                discount={booking.promotion ? { label: t('price.discount', { name: booking.promotion.name }), amount: booking.discount_amount } : undefined}
+                discount={booking.promotion ? { label: t('price.discount', { name: booking.promotion.name }), amount: booking.discount_amount - booking.voucher_discount_amount } : undefined}
+                voucher={booking.voucher ? { label: t('price.voucher', { code: booking.voucher.code ?? booking.voucher.name }), amount: booking.voucher_discount_amount } : undefined}
                 total={booking.total_amount}
               />
             </div>

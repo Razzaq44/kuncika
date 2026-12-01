@@ -21,7 +21,7 @@ export function list<T>(data: T[], meta: Partial<Schemas['Meta']> = {}) {
 export function booking(overrides: Partial<Schemas['BookingDetail']> = {}): Schemas['BookingDetail'] {
   return {
     id: 'b1', code: 'RC-20261128-ABMLHR', status: 'held', car_id: 'c1', driver_id: null, rental_type: 'self_drive',
-    start_date: '2026-12-20', end_date: '2026-12-23', days: 3, daily_rate: 350000, driver_daily_fee: 150000, subtotal_amount: 1050000, discount_amount: 0, promotion: null, total_amount: 1050000,
+    start_date: '2026-12-20', end_date: '2026-12-23', days: 3, daily_rate: 350000, driver_daily_fee: 150000, subtotal_amount: 1050000, discount_amount: 0, promotion: null, voucher: null, voucher_discount_amount: 0, total_amount: 1050000,
     hold_expires_at: new Date(Date.now() + 14 * 60 * 1000).toISOString(), created_at: '2026-11-28T07:00:00Z',
     car: { slug: 'honda-brio-2023', brand: 'Honda', model: 'Brio', thumbnail_url: null }, driver: null, payment: null,
     events: [{ from_status: null, to_status: 'held', note: null, created_at: '2026-11-28T07:00:00Z' }], ...overrides,

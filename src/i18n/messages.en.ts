@@ -75,6 +75,7 @@ export const en = {
   'payment.refunded': 'Refunded',
 
   'price.discount': 'Discount: {name}',
+  'price.voucher': 'Voucher {code}',
   'promo.percentTag': '−{value}%',
   'promo.fixedTag': '−{amount}',
   'promo.was': 'Regular price',
@@ -82,6 +83,7 @@ export const en = {
   'voucher.label': 'Voucher code',
   'voucher.apply': 'Apply code',
   'voucher.applied': 'Code {code} applied.',
+  'voucher.combined': 'Code {code} applied together with {name}.',
   'voucher.notUsed': 'Code {code} was not used: {name} already gives a bigger discount.',
   'price.carDays': '{days} × {rate}',
   'price.driverDays': 'Driver, {days} × {fee}',

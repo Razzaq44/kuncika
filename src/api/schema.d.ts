@@ -200,7 +200,7 @@ export interface paths {
         };
         /**
          * Price a rental before booking
-         * @description Returns the days, the subtotal, the discount and the total for a car, dates and rental type, with the promotion that would apply. One promotion applies per booking: the one with the largest discount among the automatic promotions and a valid `voucher_code`; `voucher_applied` says whether the code was the one used. An invalid code answers 400 with the reason under `details.voucher_code`. The quote is not a reservation; the booking is priced again when it is created.
+         * @description Returns the days, the subtotal, the discount and the total for a car, dates and rental type, with the promotion that would apply. Usually one discount applies: the largest among the automatic promotions and a valid `voucher_code`. When the best automatic promotion and the voucher are both marked as combinable, they apply together, the voucher on what is left after the promotion; then `promotion` is the automatic promotion, `voucher` is the voucher, and the two discount amounts add up to `discount_amount`. `voucher_applied` says whether the code was used (alone or together). An invalid code answers 400 with the reason under `details.voucher_code`. The quote is not a reservation; the booking is priced again when it is created.
          */
         get: {
             parameters: {
@@ -1127,6 +1127,52 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/cars/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete several cars at once
+         * @description Deletes the cars no booking ever used, with their photos (the stored files too), maintenance blocks and any promotion made for that one car. The others are left alone and come back in `skipped`, together with any id that does not exist; switch those off instead.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["CarDeleteRequest"];
+                };
+            };
+            responses: {
+                /** @description What was deleted and what was left */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["CarDeleteResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/cars/{id}": {
         parameters: {
             query?: never;
@@ -1140,7 +1186,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                 };
                 cookie?: never;
             };
@@ -1162,7 +1209,35 @@ export interface paths {
         };
         put?: never;
         post?: never;
-        delete?: never;
+        /**
+         * Delete a car
+         * @description Only a car no booking ever used can be deleted (`409 car_used` otherwise; switch it off instead). Its photos, maintenance blocks and any promotion made for that one car go with it.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+            };
+        };
         options?: never;
         head?: never;
         /**
@@ -1175,7 +1250,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                 };
                 cookie?: never;
             };
@@ -1224,7 +1300,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                 };
                 cookie?: never;
             };
@@ -1282,7 +1359,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                     photo_id: components["parameters"]["PhotoId"];
                 };
                 cookie?: never;
@@ -1319,7 +1397,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                 };
                 cookie?: never;
             };
@@ -1350,7 +1429,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                 };
                 cookie?: never;
             };
@@ -1399,7 +1479,8 @@ export interface paths {
                 query?: never;
                 header?: never;
                 path: {
-                    id: components["parameters"]["Id"];
+                    /** @description The car's id or its slug, such as toyota-avanza-2022. */
+                    id: components["parameters"]["CarRef"];
                     block_id: components["parameters"]["BlockId"];
                 };
                 cookie?: never;
@@ -2057,6 +2138,346 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/theme": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The color tokens the storefront and the back office apply
+         * @description Public. `tokens` is null until a theme is saved; the apps then keep their built-in look.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The tokens */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PublicThemeResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/theme": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The saved theme with the five colors it was made from */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The theme, or null when none is saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ThemeResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /**
+         * Save the theme
+         * @description Replaces the saved theme. Every token of both themes must be a #RRGGBB color and the pairs that carry text must be readable (4.5 to 1 for text, 3 to 1 for a button edge, a field border, and the brand color against the page and against a card), otherwise 400 with the failing pairs in `details.contrast`.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["ThemeRequest"];
+                };
+            };
+            responses: {
+                /** @description Saved */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ThemeResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Go back to the built-in look */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Reset */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/access-log": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent changes to permissions and site colors
+         * @description The latest 50 changes, newest first, with who made each one. A permission change lists the keys it added and removed; a color change says whether the colors were saved or reset.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The entries */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AccessLogResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/today/fleet": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How many cars are on the road, in the workshop and free today
+         * @description Counts of active cars for today in Jakarta. A car is out when a booking of it is picked up, in the workshop when a maintenance block covers today, and available otherwise.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The counts */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TodayFleetResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/today/queues": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The pickups and returns that need work today
+         * @description Confirmed bookings whose start date is today or earlier (the late ones first) and picked-up bookings whose end date is today or earlier (the most overdue first), at most 20 of each, with the total of each.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The two queues */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TodayQueuesResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/permissions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What each staff role may do
+         * @description Every staff permission with a label and a group, and for each role the keys it holds. The superadmin row is listed last and can be edited like the others, except that it always keeps `permission.manage`.
+         */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description The matrix */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PermissionMatrixResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/permissions/{role}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Replace what a role may do
+         * @description Only the staff roles `admin`, `management` and `superadmin` can be edited (404 for any other role). The superadmin always keeps `permission.manage`, so nobody can lock themselves out. The list replaces the role's permissions and takes effect at once on this server. `permission.manage` is never grantable. A role may end up with none.
+         */
+        put: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    role: "admin" | "management" | "superadmin";
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PermissionRoleRequest"];
+                };
+            };
+            responses: {
+                /** @description The role */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PermissionRoleResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/promotions": {
         parameters: {
             query?: never;
@@ -2065,12 +2486,15 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * All promotions and vouchers, newest first
-         * @description Each item says whether it is `live` now and carries its banner, if it has one.
+         * Promotions and vouchers, newest first
+         * @description A voucher is a promotion with a code; a promotion without one applies automatically. The two are managed with two permissions: `promotion.manage` for promotions and `voucher.manage` for vouchers. Every operation here needs one of them, and what it may touch follows the permission: a list without `kind` returns what the caller may manage, one by id answers 403 for the other kind, a create is a voucher when it carries a code, and a replace may not change the kind.
+         *     Each item says whether it is `live` now, whether it is a flash sale, and carries its banner, if it has one.
          */
         get: {
             parameters: {
                 query?: {
+                    /** @description Only promotions (no code) or only vouchers (with a code); 403 when the caller may not manage that kind. */
+                    kind?: "promotion" | "voucher";
                     status?: components["schemas"]["ActiveStatus"];
                     /** @description Case-insensitive match on name or code. */
                     q?: string;
@@ -2134,6 +2558,97 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/admin/promotions/cars": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Active cars to choose from for a promotion or voucher
+         * @description Up to 30 active cars by name, matched on brand, model or plate. It needs no car permission, only one of the two that manage promotions and vouchers.
+         */
+        get: {
+            parameters: {
+                query?: {
+                    /** @description Case-insensitive match on brand, model or plate. */
+                    q?: string;
+                };
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Cars */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PromotionCarListResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/admin/promotions/delete": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete several promotions at once
+         * @description Deletes the promotions no booking ever used, banner and banner image included. The others are left alone and come back in `skipped`, together with any id that does not exist; switch those off instead.
+         */
+        post: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": components["schemas"]["PromotionDeleteRequest"];
+                };
+            };
+            responses: {
+                /** @description What was deleted and what was left */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["PromotionDeleteResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/admin/promotions/{id}": {
         parameters: {
             query?: never;
@@ -2169,7 +2684,7 @@ export interface paths {
         };
         /**
          * Replace a promotion
-         * @description Bookings that already used the promotion keep the discount they got. Set `status` to `inactive` to stop it; a promotion is never deleted.
+         * @description Bookings that already used the promotion keep the discount they got. Set `status` to `inactive` to stop it.
          */
         put: {
             parameters: {
@@ -2204,7 +2719,34 @@ export interface paths {
             };
         };
         post?: never;
-        delete?: never;
+        /**
+         * Delete a promotion that no booking used
+         * @description Removes the promotion with its banner and banner image. A promotion that any booking used is refused with 409 `promotion_used`; switch it off instead.
+         */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    id: components["parameters"]["Id"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Deleted */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorized"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+                409: components["responses"]["Conflict"];
+            };
+        };
         options?: never;
         head?: never;
         /**
@@ -3278,8 +3820,20 @@ export interface components {
             /** Format: int64 */
             total_amount: number;
             promotion: components["schemas"]["Promotion"] | null;
-            /** @description True when the code in the request is the promotion that applies; false when no code was sent or when an automatic promotion gives a larger discount. */
+            /** @description The voucher applied together with the promotion; null when the voucher applies alone (it is then `promotion`) or none was used. */
+            voucher: components["schemas"]["Promotion"] | null;
+            /** @description True when the code in the request was used, alone or together with a promotion; false when no code was sent or when an automatic promotion gives a larger discount. */
             voucher_applied: boolean;
+            /**
+             * Format: int64
+             * @description The part of the discount that comes from `promotion`.
+             */
+            promotion_discount_amount: number;
+            /**
+             * Format: int64
+             * @description The part that comes from `voucher`; 0 when there is none.
+             */
+            voucher_discount_amount: number;
         };
         QuoteResponse: {
             data: components["schemas"]["Quote"];
@@ -3341,11 +3895,20 @@ export interface components {
             ends_at: string | null;
             max_redemptions: number | null;
             min_days: number | null;
-            /** Format: uuid */
-            car_id: string | null;
-            /** @enum {string|null} */
-            category: "city" | "sedan" | "suv" | "mpv" | "luxury" | null;
+            /**
+             * @description Which cars it applies to: every car, or the selected ones, which are the cars of the listed types together with the listed cars.
+             * @enum {string}
+             */
+            scope: "all" | "selected";
+            /** @description Set when the scope is selected. */
+            categories: ("city" | "sedan" | "suv" | "mpv" | "luxury")[];
+            /** @description Set when the scope is selected. A promotion whose types and cars are all gone matches nothing. */
+            cars: components["schemas"]["PromotionCar"][];
+            /** @description True when it may be used together with the other kind: a promotion with a voucher, a voucher with a promotion. Both must say yes. */
+            combinable: boolean;
             status: components["schemas"]["ActiveStatus"];
+            /** @description A promotion for a limited time and quota; never a voucher. */
+            flash_sale: boolean;
             /** @description Bookings that currently hold or used this promotion. */
             redeemed: number;
             /** @description True when the promotion is active, started, not ended and not used up. */
@@ -3354,12 +3917,152 @@ export interface components {
             /** Format: date-time */
             created_at: string;
         };
+        PromotionCar: {
+            /** Format: uuid */
+            id: string;
+            /** @description Brand, model and year. */
+            name: string;
+            plate_number: string;
+        };
+        PromotionCarListResponse: {
+            data: components["schemas"]["PromotionCar"][];
+        };
         AdminPromotionResponse: {
             data: components["schemas"]["AdminPromotion"];
         };
         AdminPromotionListResponse: {
             data: components["schemas"]["AdminPromotion"][];
             meta: components["schemas"]["Meta"];
+        };
+        /** @description Keys bg, surface, text, muted, line, rule, panel, panel-line, brand, on-brand, brand-text, cta, on-cta, cta-border, ink and on-ink, each a #RRGGBB color. */
+        ThemeColors: {
+            [key: string]: string;
+        };
+        ThemeBase: {
+            text: string;
+            background: string;
+            primary: string;
+            secondary: string;
+            accent: string;
+        };
+        ThemeTokens: {
+            light: components["schemas"]["ThemeColors"];
+            dark: components["schemas"]["ThemeColors"];
+        };
+        ThemeRequest: {
+            /** @description The five colors chosen for the light theme. */
+            base: components["schemas"]["ThemeBase"];
+            /** @description The five colors chosen for the dark theme; left out when the dark theme was only worked out from the light one. */
+            base_dark?: components["schemas"]["ThemeBase"] | null;
+            tokens: components["schemas"]["ThemeTokens"];
+        };
+        Theme: {
+            base: components["schemas"]["ThemeBase"];
+            base_dark: components["schemas"]["ThemeBase"] | null;
+            tokens: components["schemas"]["ThemeTokens"];
+            /** Format: date-time */
+            updated_at: string;
+        };
+        ThemeResponse: {
+            data: components["schemas"]["Theme"] | null;
+        };
+        PublicThemeResponse: {
+            data: {
+                tokens: components["schemas"]["ThemeTokens"] | null;
+            };
+        };
+        PermissionInfo: {
+            key: string;
+            label: string;
+            group: string;
+        };
+        PermissionRole: {
+            /** @enum {string} */
+            role: "admin" | "management" | "superadmin";
+            name: string;
+            permissions: string[];
+        };
+        PermissionMatrixResponse: {
+            data: {
+                permissions: components["schemas"]["PermissionInfo"][];
+                roles: components["schemas"]["PermissionRole"][];
+            };
+        };
+        PermissionRoleRequest: {
+            permissions: string[];
+        };
+        PermissionRoleResponse: {
+            data: components["schemas"]["PermissionRole"];
+        };
+        AccessLogEntry: {
+            /** @enum {string} */
+            kind: "permissions" | "theme";
+            /** @description The role, or site for the colors */
+            target: string;
+            detail: {
+                [key: string]: unknown;
+            };
+            changed_by: string;
+            /** Format: date-time */
+            changed_at: string;
+        };
+        AccessLogResponse: {
+            data: components["schemas"]["AccessLogEntry"][];
+        };
+        TodayFleet: {
+            /** Format: date */
+            date: string;
+            active: number;
+            out: number;
+            maintenance: number;
+            available: number;
+        };
+        TodayFleetResponse: {
+            data: components["schemas"]["TodayFleet"];
+        };
+        TodayJob: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            car: string;
+            customer: string;
+            /** @enum {string} */
+            rental_type: "self_drive" | "with_driver";
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            days_late: number;
+        };
+        TodayQueues: {
+            /** Format: date */
+            date: string;
+            pickups: components["schemas"]["TodayJob"][];
+            pickups_total: number;
+            returns: components["schemas"]["TodayJob"][];
+            returns_total: number;
+            returns_late: number;
+        };
+        TodayQueuesResponse: {
+            data: components["schemas"]["TodayQueues"];
+        };
+        CarDeleteRequest: {
+            ids: string[];
+        };
+        CarDeleteResponse: {
+            data: {
+                deleted: string[];
+                skipped: string[];
+            };
+        };
+        PromotionDeleteRequest: {
+            ids: string[];
+        };
+        PromotionDeleteResponse: {
+            data: {
+                deleted: string[];
+                skipped: string[];
+            };
         };
         /** @description Replaces every editable field, so a field left out is cleared (the banner is not touched). */
         PromotionRequest: {
@@ -3386,13 +4089,17 @@ export interface components {
             max_redemptions?: number | null;
             min_days?: number | null;
             /**
-             * Format: uuid
-             * @description One car; not together with a category.
+             * @description Default all. All takes no types and no cars; selected needs at least one type or one car, and may have both.
+             * @enum {string}
              */
-            car_id?: string | null;
-            /** @enum {string|null} */
-            category?: "city" | "sedan" | "suv" | "mpv" | "luxury" | null;
+            scope?: "all" | "selected";
+            /** @description Default false. See the same field of a promotion. */
+            combinable?: boolean;
+            categories?: ("city" | "sedan" | "suv" | "mpv" | "luxury")[];
+            car_ids?: string[];
             status?: components["schemas"]["ActiveStatus"];
+            /** @description Default false. A flash sale needs an end time and a quota (max_redemptions) and cannot carry a code. */
+            flash_sale?: boolean;
         };
         PromotionStatusRequest: {
             status: components["schemas"]["ActiveStatus"];
@@ -3467,6 +4174,13 @@ export interface components {
              */
             total_amount: number;
             promotion: components["schemas"]["BookingPromotion"] | null;
+            /** @description The voucher used together with `promotion`; null when there is none. */
+            voucher: components["schemas"]["BookingPromotion"] | null;
+            /**
+             * Format: int64
+             * @description The part of `discount_amount` that comes from `voucher`.
+             */
+            voucher_discount_amount: number;
             /** Format: date-time */
             hold_expires_at: string | null;
             /** Format: date-time */
@@ -4157,6 +4871,8 @@ export interface components {
     };
     parameters: {
         Id: string;
+        /** @description The car's id or its slug, such as toyota-avanza-2022. */
+        CarRef: string;
         PhotoId: string;
         BlockId: string;
         Slug: string;

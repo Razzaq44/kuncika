@@ -75,6 +75,7 @@ export const id: Record<MessageKey, Message> = {
   'payment.refunded': 'Dikembalikan',
 
   'price.discount': 'Diskon: {name}',
+  'price.voucher': 'Voucher {code}',
   'promo.percentTag': '−{value}%',
   'promo.fixedTag': '−{amount}',
   'promo.was': 'Harga normal',
@@ -82,6 +83,7 @@ export const id: Record<MessageKey, Message> = {
   'voucher.label': 'Kode voucher',
   'voucher.apply': 'Pakai kode',
   'voucher.applied': 'Kode {code} dipakai.',
+  'voucher.combined': 'Kode {code} dipakai bersama {name}.',
   'voucher.notUsed': 'Kode {code} tidak dipakai: {name} sudah memberi diskon lebih besar.',
   'price.carDays': '{days} × {rate}',
   'price.driverDays': 'Sopir, {days} × {fee}',

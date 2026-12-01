@@ -286,3 +286,10 @@ Car cards have no border, no blue border on hover and no lift: the white card si
 
 ## Result count (2026-11-30)
 The count of cars is no longer shown above the list: the owner did not want it, and with it the page-size choice dropped to a row of its own under the type chips. The count stays in the page as a visually hidden live region ("37 cars", "37 mobil"), so a screen reader still hears it change after a filter, and the page size sits at the right end of the chips row. The admin lists keep their short count ("6 bookings").
+
+## A voucher together with a promotion (2026-12-01)
+When the best promotion and the voucher are both marked as combinable, the price summary shows two discount lines (the promotion, then "Voucher CODE") and the note under the code field says the code was applied together with the promotion. A booking that used both shows the same two lines.
+
+## Field errors
+
+A failed submit, client or server, scrolls the first invalid field to the middle of the screen and focuses it (`useForm`, F-17).
