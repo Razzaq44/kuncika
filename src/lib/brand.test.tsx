@@ -13,7 +13,7 @@ describe('the brand name', () => {
 
   it('falls back to a neutral name when none is set', () => {
     renderHook(() => useTitle('Find a car'))
-    expect(document.title).toBe('Find a car · Car rental')
+    expect(document.title).toBe('Find a car · Kuncika')
   })
 
   it('is the name in the header', () => {

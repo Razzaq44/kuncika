@@ -10,6 +10,7 @@ export const id: Record<MessageKey, Message> = {
   'nav.help': 'Bantuan',
   'nav.tabs': 'Bagian',
   'footer.note': 'Harga dalam rupiah. Waktu dalam WIB (Waktu Indonesia Barat).',
+  'footer.powered': 'Didukung oleh {name}',
   'footer.help': 'Ada pertanyaan soal sewa? Lihat halaman bantuan.',
   'theme.toDark': 'Ganti ke tema gelap',
   'theme.toLight': 'Ganti ke tema terang',

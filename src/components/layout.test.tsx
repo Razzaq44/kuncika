@@ -41,3 +41,11 @@ describe('the header', () => {
     expect(nav.queryByRole('link', { name: 'Account' })).not.toBeInTheDocument()
   })
 })
+
+describe('the footer', () => {
+  it('says whose software the storefront runs on', () => {
+    mockApi({})
+    show()
+    expect(within(screen.getByRole('contentinfo')).getByText('Powered by Kuncika')).toBeInTheDocument()
+  })
+})

@@ -10,6 +10,7 @@ export const en = {
   'nav.help': 'Help',
   'nav.tabs': 'Sections',
   'footer.note': 'Prices are in Indonesian rupiah. Times are in WIB (Western Indonesia Time).',
+  'footer.powered': 'Powered by {name}',
   'footer.help': 'Questions about renting? See the help page.',
   'theme.toDark': 'Switch to dark theme',
   'theme.toLight': 'Switch to light theme',

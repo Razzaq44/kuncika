@@ -162,6 +162,13 @@ form > .btn {
   }
 }
 
+.footer-powered {
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: var(--line-width) solid var(--panel-line);
+  font-weight: 600;
+}
+
 .footer a {
   display: inline-flex;
   align-items: center;

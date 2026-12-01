@@ -5,6 +5,7 @@ import { Link, useLocation } from '~nav'
 import { useAuth } from '../auth/AuthContext'
 import { useT } from '../i18n/I18nContext'
 import { useBrand } from '../lib/BrandContext'
+import { productName } from '../lib/site'
 import { LanguageSwitch } from './LanguageSwitch'
 import { TabBar, showsTabBar } from './TabBar'
 import { ThemeToggle } from './ThemeToggle'
@@ -89,6 +90,7 @@ export function Layout({ children }: { children: ReactNode }) {
           <p>
             <LanguageSwitch />
           </p>
+          <p className="footer-powered">{t('footer.powered', { name: productName })}</p>
         </div>
       </footer>
       <TabBar />
