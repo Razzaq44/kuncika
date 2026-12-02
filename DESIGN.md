@@ -62,7 +62,7 @@ Content width at most 1200px, page margins 16 (phone), 24 (tablet), 32 (desktop)
 | Secondary `panel` / `panel-line` | `#DEEDFE` / `#A9C7EB` | `#122438` / `#224164` | filter panel, idle chips |
 | Accent `brand` / `on-brand` | `#B45309` / `#FFFFFF` (5.02) | `#F0A050` / `#08121F` (9.2) | small marks and states only: the pressed chip, the calendar range, the step marks (C-05) |
 | `primary` / `on-primary` | `#0664B3` / `#FFFFFF` (6.03) | `#3A9BFD` / `#08121F` (6.53) | the header "Sign in" button |
-| `brand-text` | `#025BA6` (6.89 on surface) | `#8EC2FC` (9.30) | text in the Primary hue, unchanged by the role swap: links, the pressed filter, the forgot-password link (prices are plain `text` since 2026-12-02, at the owner's request) |
+| `brand-text` | `#025BA6` (6.89 on surface) | `#8EC2FC` (9.30) | text in the Primary hue, unchanged by the role swap: links, the forgot-password link (prices are plain `text` since 2026-12-02, at the owner's request) |
 | `ink` / `on-ink` | `#091F3B` / `#F1F6FC` (15.21) | `#020713` / `#E9EFF7` (17.42) | footer, text-only promotion banner |
 | Primary `cta` / `on-cta` | `#025BA6` / `#FFFFFF` (7.3) | `#4A90D9` / `#08121F` (5.7) | the buttons (Search cars, Apply filters, Book) and the search band when there is no banner; at most three elements per screen (C-09). Roles swapped on 2026-12-02: the button is the Primary color, the Accent only decorates |
 | `cta-border` | `#02427A` | `#BCD9F5` | not used by buttons any more: the owner asked for a thin shadow instead of an outline on primary buttons |

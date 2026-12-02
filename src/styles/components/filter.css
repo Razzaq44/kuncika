@@ -53,13 +53,13 @@
 }
 
 .chip:hover {
-  border-color: var(--brand-text);
+  border-color: var(--brand);
 }
 
 .chip[aria-pressed='true'] {
-  background: var(--brand-text);
-  border-color: var(--brand-text);
-  color: var(--surface);
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
 }
 
@@ -157,6 +157,11 @@
 @media (max-width: 719px) {
   .results-head {
     flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .stack-large > .catalog-layout {
+    margin-top: var(--space-4);
   }
 
   .results-meta {
