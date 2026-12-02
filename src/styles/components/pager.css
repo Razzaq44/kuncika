@@ -70,6 +70,10 @@
 }
 
 @media (max-width: 479px) {
+  .pager-slot:empty {
+    display: none;
+  }
+
   .pager-gap {
     min-width: var(--space-5);
   }
