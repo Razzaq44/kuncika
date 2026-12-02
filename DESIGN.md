@@ -59,7 +59,7 @@ Content width at most 1200px, page margins 16 (phone), 24 (tablet), 32 (desktop)
 | `muted` | `#455264` (about 7.3) | `#AFB8C4` (9.5) | secondary text |
 | `line` | `#76818F` (3.96 on surface) | `#748192` (4.37) | input and chip borders |
 | `rule` | `#DBE2EB` | `#252F3A` | card edges, dividers (decorative) |
-| Secondary `panel` / `panel-line` | `#DEEDFE` / `#A9C7EB` | `#122438` / `#224164` | filter panel, idle chips |
+| Secondary `panel` / `panel-line` | `#DEEDFE` / `#A9C7EB` | `#122438` / `#224164` | filter panel |
 | Accent `brand` / `on-brand` | `#B45309` / `#FFFFFF` (5.02) | `#F0A050` / `#08121F` (9.2) | small marks and states only: the pressed chip, the calendar range, the step marks (C-05) |
 | `primary` / `on-primary` | `#0664B3` / `#FFFFFF` (6.03) | `#3A9BFD` / `#08121F` (6.53) | the header "Sign in" button |
 | `brand-text` | `#025BA6` (6.89 on surface) | `#8EC2FC` (9.30) | text in the Primary hue, unchanged by the role swap: links, the forgot-password link (prices are plain `text` since 2026-12-02, at the owner's request) |
