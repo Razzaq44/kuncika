@@ -64,9 +64,9 @@ Content width at most 1200px, page margins 16 (phone), 24 (tablet), 32 (desktop)
 | `primary` / `on-primary` | `#0664B3` / `#FFFFFF` (6.03) | `#3A9BFD` / `#08121F` (6.53) | the header "Sign in" button |
 | `brand-text` | `#025BA6` (6.89 on surface) | `#8EC2FC` (9.30) | the pressed chip fill, the forgot-password link |
 | `ink` / `on-ink` | `#091F3B` / `#F1F6FC` (15.21) | `#020713` / `#E9EFF7` (17.42) | footer, text-only promotion banner |
-| Accent and action `cta` | `#FEA92F` | `#FEA92F` | the one primary action (Search cars, Apply filters, Book); at most three elements per screen (C-09) |
-| `on-cta` | `#0C1723` (9.40 on cta) | `#08121F` (9.79) | text on the orange |
-| `cta-border` | `#8C541F` (6.17 on surface) | `#FEDFBC` (13.61) | edge of the orange button; the orange alone is 1.9 against white and needs it (C-03) |
+| Accent and action `cta` | `#B45309` (5.02 against white) | `#B45309` | the one primary action (Search cars, Apply filters, Book); at most three elements per screen (C-09) |
+| `on-cta` | `#FFFFFF` (5.02 on cta) | `#FFFFFF` (5.02) | text on the burnt orange; the earlier bright orange `#FEA92F` only worked with dark text, and the owner prefers white text on the button, so the orange was darkened until white passes 4.5:1 (C-03) |
+| `cta-border` | `#8C541F` (6.17 on surface) | `#FEDFBC` (13.61) | edge of the orange button; the burnt orange alone is 5.0 against white but only 2.6 against the dark card, so the light edge in the dark theme stays (C-03) |
 | `success` / `warning` / `danger` | `#016035` / `#6C4701` / `#892A24` | `#72D699` / `#E7B369` / `#FFA194` | status, always with an icon and a word (C-20); the orange is close to the warning amber |
 
 The header stays white (`surface`) so the page reads open and trustworthy; the only color in it is the blue "Sign in". Status badges are a 12% tint of their hue over `surface` with the full hue as text (G-02).
