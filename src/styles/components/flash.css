@@ -1,5 +1,7 @@
 .flash {
   display: grid;
+  min-width: 0;
+  max-width: 100%;
   gap: var(--space-4);
 }
 
@@ -27,6 +29,7 @@
   margin: 0;
   padding: var(--space-1) var(--space-1) var(--space-3);
   list-style: none;
+  position: relative;
   overflow-x: auto;
   scroll-snap-type: x proximity;
 }
