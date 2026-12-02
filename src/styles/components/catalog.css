@@ -5,8 +5,8 @@
 
 .hero[data-banner='no'] {
   padding-block: var(--space-5);
-  background: var(--brand);
-  border-bottom: 4px dashed color-mix(in srgb, var(--on-brand) 40%, transparent);
+  background: var(--cta);
+  border-bottom: 4px dashed color-mix(in srgb, var(--on-cta) 40%, transparent);
 }
 
 .hero > .promo {

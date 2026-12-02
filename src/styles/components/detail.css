@@ -367,7 +367,6 @@
 .booking-total {
   font-size: var(--text-lead);
   font-weight: 600;
-  color: var(--brand-text);
 }
 
 @media (min-width: 600px) {

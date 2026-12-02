@@ -170,10 +170,6 @@
   color: var(--text);
 }
 
-.price-day .price-now {
-  color: var(--brand-text);
-}
-
 .price-now {
   white-space: nowrap;
 }

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { useT } from '../i18n/I18nContext'
 import { SelectField } from './TextField'
 
@@ -5,6 +6,7 @@ type Props = { page: number; perPage: number; total: number; onPage: (page: numb
 
 export function Pager({ page, perPage, total, onPage }: Props) {
   const t = useT()
+  const phone = usePhone()
   const pages = Math.max(1, Math.ceil(total / perPage))
   if (pages === 1) return null
   return (
@@ -22,7 +24,7 @@ export function Pager({ page, perPage, total, onPage }: Props) {
         {t('pager.status', { page, pages })}
       </span>
       <ol className="pager-list">
-        {pageItems(page, pages).map((item, index) =>
+        {(phone ? pageItemsPhone(page, pages) : pageItems(page, pages)).map((item, index) =>
           item === 'gap' ? (
             <li key={`gap-${index}`} className="pager-gap" aria-hidden="true">
               …
@@ -63,4 +65,24 @@ export function pageItems(page: number, pages: number): (number | 'gap')[] {
   if (page <= 4) return [1, 2, 3, 4, 5, 'gap', pages]
   if (page >= pages - 3) return [1, 'gap', pages - 4, pages - 3, pages - 2, pages - 1, pages]
   return [1, 'gap', page - 1, page, page + 1, 'gap', pages]
+}
+
+export function pageItemsPhone(page: number, pages: number): (number | 'gap')[] {
+  if (pages <= 5) return Array.from({ length: pages }, (_, index) => index + 1)
+  if (page <= 3) return [1, 2, 3, 'gap', pages]
+  if (page >= pages - 2) return [1, 'gap', pages - 2, pages - 1, pages]
+  return [1, 'gap', page, 'gap', pages]
+}
+
+function usePhone(): boolean {
+  const [phone, setPhone] = useState(false)
+  useEffect(() => {
+    if (typeof window.matchMedia !== 'function') return
+    const media = window.matchMedia('(max-width: 479px)')
+    const update = () => setPhone(media.matches)
+    update()
+    media.addEventListener('change', update)
+    return () => media.removeEventListener('change', update)
+  }, [])
+  return phone
 }

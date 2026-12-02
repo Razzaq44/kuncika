@@ -6,6 +6,10 @@
   gap: var(--space-2);
 }
 
+.pager .btn {
+  background: transparent;
+}
+
 .pager-slot {
   display: flex;
   min-width: var(--control-height);
@@ -66,19 +70,7 @@
 }
 
 @media (max-width: 479px) {
-  .pager-list {
-    display: none;
-  }
-
-  .pager-slot {
-    min-width: 0;
-  }
-
-  .pager-status {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip-path: none;
+  .pager-gap {
+    min-width: var(--space-5);
   }
 }

@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { Button } from './Button'
 import { ConfirmDialog } from './ConfirmDialog'
 import { HoldClock, formatCountdown } from './HoldClock'
-import { Pager, pageItems } from './Pager'
+import { Pager, pageItems, pageItemsPhone } from './Pager'
 import { LoadingState } from './States'
 import { StatusLabel, statusText } from './StatusLabel'
 
@@ -149,6 +149,11 @@ describe('Pager', () => {
     expect(pageItems(500, 1000)).toEqual([1, 'gap', 499, 500, 501, 'gap', 1000])
     expect(pageItems(1000, 1000)).toEqual([1, 'gap', 996, 997, 998, 999, 1000])
     expect(pageItems(3, 6)).toEqual([1, 2, 3, 4, 5, 6])
+    expect(pageItemsPhone(1, 12)).toEqual([1, 2, 3, 'gap', 12])
+    expect(pageItemsPhone(3, 12)).toEqual([1, 2, 3, 'gap', 12])
+    expect(pageItemsPhone(7, 12)).toEqual([1, 'gap', 7, 'gap', 12])
+    expect(pageItemsPhone(11, 12)).toEqual([1, 'gap', 10, 11, 12])
+    expect(pageItemsPhone(2, 4)).toEqual([1, 2, 3, 4])
   })
 
   it('asks for the neighbouring page', async () => {
