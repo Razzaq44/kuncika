@@ -130,3 +130,13 @@ code,
     corner-shape: squircle;
   }
 }
+
+@media (max-width: 899px) {
+  * {
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+  }
+}
