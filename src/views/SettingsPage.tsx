@@ -9,30 +9,35 @@ export function SettingsPage() {
   const t = useT()
   useTitle(t('settings.title'))
   const { user, restoring } = useAuth()
-  const links = [
-    ...(user ? [{ to: '/account', label: t('settings.account') }] : []),
-    ...(!user && !restoring
-      ? [
-          { to: '/login', label: t('settings.signIn') },
-          { to: '/register', label: t('settings.register') },
-        ]
-      : []),
-    { to: '/help', label: t('settings.help') },
-  ]
   return (
     <div className="stack">
+      {!restoring && (
+        <Link to={user ? '/account' : '/login'} className="profile-head">
+          <span className="profile-avatar" aria-hidden="true">
+            <svg className="icon" viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+            </svg>
+          </span>
+          <span className="profile-text">
+            <strong>{user ? user.full_name : t('settings.guest')}</strong>
+            <span className="muted">{user ? t(user.email_verified ? 'settings.verified' : 'settings.unverified') : t('settings.guestNote')}</span>
+          </span>
+          <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+        </Link>
+      )}
       <h1>{t('settings.title')}</h1>
       <ul className="settings-list">
-        {links.map((link) => (
-          <li key={link.to}>
-            <Link to={link.to}>
-              <span>{link.label}</span>
-              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <path d="m9 6 6 6-6 6" />
-              </svg>
-            </Link>
-          </li>
-        ))}
+        <li>
+          <Link to="/help">
+            <span>{t('settings.help')}</span>
+            <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="m9 6 6 6-6 6" />
+            </svg>
+          </Link>
+        </li>
       </ul>
     </div>
   )

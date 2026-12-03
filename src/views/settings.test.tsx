@@ -8,20 +8,22 @@ import { SettingsPage } from './SettingsPage'
 afterEach(resetApp)
 
 describe('the settings page', () => {
-  it('offers sign in, a new account and help to a visitor', async () => {
+  it('shows a visitor as a guest who can sign in, then the other settings', async () => {
     mockApi({})
     renderApp(<SettingsPage />)
-    expect(await screen.findByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/login')
-    expect(screen.getByRole('link', { name: 'Create an account' })).toHaveAttribute('href', '/register')
+    const profile = await screen.findByRole('link', { name: /Guest/ })
+    expect(profile).toHaveAttribute('href', '/login')
+    expect(profile).toHaveTextContent('Sign in or create an account')
     expect(screen.getByRole('link', { name: 'Help and answers about renting' })).toHaveAttribute('href', '/help')
   })
 
-  it('offers the account and help to a customer', async () => {
+  it('shows a customer by name with the member status, leading to the account', async () => {
     signIn()
     mockApi({})
     renderApp(<SettingsPage />)
-    expect(await screen.findByRole('link', { name: 'Your account' })).toHaveAttribute('href', '/account')
-    expect(screen.queryByRole('link', { name: 'Sign in' })).not.toBeInTheDocument()
+    const profile = await screen.findByRole('link', { name: /Verified member|not verified/ })
+    expect(profile).toHaveAttribute('href', '/account')
+    expect(screen.queryByRole('link', { name: 'Your account' })).not.toBeInTheDocument()
   })
 })
 

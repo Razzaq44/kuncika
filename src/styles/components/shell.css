@@ -322,3 +322,42 @@ form > .btn {
   font-weight: 600;
   text-decoration: none;
 }
+
+.profile-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: var(--measure);
+  padding-bottom: var(--space-4);
+  border-bottom: var(--line-width) solid var(--rule);
+  color: inherit;
+  text-decoration: none;
+}
+
+.profile-avatar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  background: var(--panel);
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.profile-avatar .icon {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+}
+
+.profile-text {
+  display: grid;
+  flex: 1;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-left: var(--space-3);
+  border-left: var(--line-width) solid var(--rule);
+  overflow-wrap: anywhere;
+}
