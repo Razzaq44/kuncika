@@ -49,6 +49,10 @@
   appearance: none;
 }
 
+.select::picker-icon {
+  display: none;
+}
+
 .input[aria-invalid='true'] {
   border-color: var(--danger);
 }
