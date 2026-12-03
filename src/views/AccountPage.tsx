@@ -133,6 +133,14 @@ export function AccountPage() {
 
         <ul className="panel account-links">
           <li>
+            <Link className="account-link" to="/membership">
+              {t('settings.membership')}
+              <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 6l6 6-6 6" />
+              </svg>
+            </Link>
+          </li>
+          <li>
             <Link className="account-link" to="/help">
               {t('account.help')}
               <svg className="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">

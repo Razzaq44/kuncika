@@ -330,3 +330,11 @@ The row is its own containing block (`position: relative`) so the visually hidde
 
 `/promo` lists every car with a running promotion (`GET /cars?on_promo=true`, up to 100): a Flash sale section first, then Other promotions, each shown only when it has cars. Filters (type chips, transmission, order, cheapest first by default) are kept in the address. With nothing running it says so and links to all cars; with filters that match nothing it offers to clear them.
 
+## Membership (2026-12-03)
+
+- `/membership` (signed-in only) has one job at a time. Before an application is sent, and after a rejection or revocation, it is one form: details, then documents, then one primary button, Send application. A rejection shows the reason first, as a warning next to the form. Once sent it is a status panel: what is happening now, the four stages (Submitted, Survey, Verification, Member) drawn with the booking step marks, and the details as sent; the history is under it.
+- A document row is its name, its state in words ("Uploaded" with a tick, never colour alone) and one outline button, Choose photo or Replace; the photo uploads as soon as it is picked. The proof of residence is asked only when the address lived at differs from the KTP address.
+- The deposit is told in the booking panel before the button, for self-drive only, as plain text with a link to the membership page; a member reads that no deposit is due, and nothing shows when the deposit is set to 0. The amount comes from the API.
+- The page is reached from Settings (phone) and from the account page (desktop). The settings profile line reads Member, Membership being checked or Not a member yet; it replaces "Verified member", which meant only a verified email.
+- The membership steps use a 4px gap and 8px joins so four stages fit one row at 375px.
+- Membership: the photo pickers stay at the right end even when they wrap to their own line, and so does "Send link" inside the verify notice (P-07).

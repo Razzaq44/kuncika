@@ -58,3 +58,20 @@ export const getCategoryCounts = (query: CategoryCountsQuery, signal?: AbortSign
 export type QuoteQuery = NonNullable<paths['/cars/{slug}/quote']['get']['parameters']['query']>
 
 export const getQuote = (slug: string, query: QuoteQuery, signal?: AbortSignal) => unwrap(api.GET('/cars/{slug}/quote', { params: { path: { slug }, query }, signal }))
+
+export const getBusiness = (signal?: AbortSignal) => unwrap(api.GET('/business', { signal }))
+
+export type Membership = Schemas['MyMembershipResponse']['data']
+export type MemberDocument = keyof Membership['documents']
+
+export const getMembership = (signal?: AbortSignal) => unwrap(api.GET('/me/membership', { signal }))
+
+export const saveMembership = (body: Schemas['MembershipDetailsRequest']) => unwrap(api.PUT('/me/membership', { body }))
+
+export const uploadMemberDocument = (kind: MemberDocument, file: File) => {
+  const form = new FormData()
+  form.append('file', file)
+  return unwrap(api.PUT('/me/membership/documents/{kind}', { params: { path: { kind } }, body: { file: '' }, bodySerializer: () => form }))
+}
+
+export const submitMembership = () => unwrap(api.POST('/me/membership/submit'))

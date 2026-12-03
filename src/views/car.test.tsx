@@ -273,4 +273,12 @@ describe('the car page', () => {
     expect(within(bar).getByText('Rp 1.050.000')).toBeInTheDocument()
     expect(within(bar).getByRole('link', { name: 'Sign in to book' })).toBeInTheDocument()
   })
+
+  it('tells a visitor about the deposit for self-drive only', async () => {
+    show({ 'GET /business': { data: { name: null, address: null, phone: null, email: null, member_deposit: 1000000 } } })
+    expect(await screen.findByText('Deposit at pickup: Rp 1.000.000')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Become a member' })).toHaveAttribute('href', '/membership')
+    await userEvent.click(screen.getByRole('radio', { name: /With a driver/ }))
+    expect(screen.queryByText('Deposit at pickup: Rp 1.000.000')).not.toBeInTheDocument()
+  })
 })

@@ -25,7 +25,7 @@ export function mockApi(routes: Record<string, Handler | Response | unknown>) {
       const url = new URL(request.url)
       const path = url.pathname.replace('/api/v1', '')
       const text = await request.clone().text()
-      calls.push({ method: request.method, path, search: url.search, body: text ? JSON.parse(text) : undefined, auth: request.headers.get('Authorization') })
+      calls.push({ method: request.method, path, search: url.search, body: text && request.headers.get('Content-Type')?.includes('json') ? JSON.parse(text) : undefined, auth: request.headers.get('Authorization') })
       const handler = routes[`${request.method} ${path}`]
       if (handler === undefined) return apiError(404, 'not_found', `No route ${request.method} ${path}`)
       if (typeof handler === 'function') return (handler as Handler)(request) ?? apiError(500, 'internal', 'no response')

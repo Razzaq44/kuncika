@@ -16,6 +16,7 @@ import { useResource } from '../lib/useResource'
 import { Alert } from './Alert'
 import { Button } from './Button'
 import { DateRangeFields } from './DateRange'
+import { DepositNote } from './DepositNote'
 import { PriceSummary } from './PriceSummary'
 import { TextField } from './TextField'
 
@@ -184,6 +185,7 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
         </Alert>
       )}
 
+      {rentalType === 'self_drive' && <DepositNote />}
       <p className="muted">{t('panel.hold')}</p>
       <div className="book-bar">
         {price && (

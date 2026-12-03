@@ -19,9 +19,9 @@ describe('the settings page', () => {
 
   it('shows a customer by name with the member status, leading to the account', async () => {
     signIn()
-    mockApi({})
+    mockApi({ 'GET /me/membership': { data: { status: 'active' } } })
     renderApp(<SettingsPage />)
-    const profile = await screen.findByRole('link', { name: /Verified member|not verified/ })
+    const profile = await screen.findByRole('link', { name: /Budi Santoso\s*Member$/ })
     expect(profile).toHaveAttribute('href', '/account')
     expect(screen.queryByRole('link', { name: 'Your account' })).not.toBeInTheDocument()
   })
