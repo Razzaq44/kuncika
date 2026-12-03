@@ -14,6 +14,7 @@ import { useLocale, useT } from '../i18n/I18nContext'
 import { useErrorText } from '../i18n/useErrorText'
 import { formatDateTime } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
+import { shrinkPhoto } from '../lib/photo'
 import { useForm } from '../lib/useForm'
 import { useResource } from '../lib/useResource'
 import { useTitle } from '../lib/useTitle'
@@ -115,12 +116,17 @@ function Application({ membership, onChange }: { membership: Membership; onChang
   const asked = kinds.filter((kind) => kind !== 'residence' || residenceNeeded)
 
   const upload = async (kind: MemberDocument, file: File) => {
-    const problem = !photoTypes.includes(file.type) ? t('membership.badType') : file.size > maxBytes ? t('membership.tooLarge') : undefined
+    const problem = !photoTypes.includes(file.type) ? t('membership.badType') : undefined
     setDocumentErrors((current) => ({ ...current, [kind]: problem }))
     if (problem) return
     setUploading(kind)
     try {
-      onChange((await uploadMemberDocument(kind, file)).data)
+      const photo = file.size > maxBytes ? await shrinkPhoto(file).catch(() => file) : file
+      if (photo.size > maxBytes) {
+        setDocumentErrors((current) => ({ ...current, [kind]: t('membership.tooLarge') }))
+        return
+      }
+      onChange((await uploadMemberDocument(kind, photo)).data)
     } catch (error) {
       setDocumentErrors((current) => ({ ...current, [kind]: errorText(asApiError(error)) }))
     } finally {

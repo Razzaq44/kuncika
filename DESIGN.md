@@ -338,3 +338,4 @@ The row is its own containing block (`position: relative`) so the visually hidde
 - The page is reached from Settings (phone) and from the account page (desktop). The settings profile line reads Member, Membership being checked or Not a member yet; it replaces "Verified member", which meant only a verified email.
 - The membership steps use a 4px gap and 8px joins so four stages fit one row at 375px.
 - Membership: the photo pickers stay at the right end even when they wrap to their own line, and so does "Send link" inside the verify notice (P-07).
+- A photo over 5 MB is made smaller in the browser (longest side 2000px, JPEG) instead of being refused; a photo under the limit is sent untouched so its text stays as sharp as taken.

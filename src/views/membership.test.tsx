@@ -52,6 +52,21 @@ describe('the membership page', () => {
     expect(calls.find((call) => call.method === 'PUT' && call.path === '/me/membership')?.body).toMatchObject({ domicile_address: filled.ktp_address })
   })
 
+  it('makes a photo over 5 MB smaller before sending it', async () => {
+    signIn()
+    vi.stubGlobal('createImageBitmap', async () => ({ width: 4000, height: 3000, close: () => undefined }))
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue(null)
+    vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((done) => done(new Blob(['small'], { type: 'image/jpeg' })))
+    const calls = mockApi({
+      'GET /me/membership': membership(filled),
+      'PUT /me/membership/documents/ktp': membership({ ...filled, documents: { ...none, ktp: true } }),
+    })
+    renderApp(<MembershipPage />)
+    await userEvent.upload(await screen.findByLabelText(/Choose photo for KTP/), new File([new Uint8Array(6 * 1024 * 1024)], 'ktp.jpg', { type: 'image/jpeg' }))
+    expect(await screen.findByLabelText(/Replace for KTP/)).toBeInTheDocument()
+    expect(calls.some((call) => call.method === 'PUT')).toBe(true)
+  })
+
   it('shows why an application was not approved and lets it be sent again', async () => {
     signIn()
     mockApi({ 'GET /me/membership': membership({ ...filled, status: 'rejected', reason: 'The KTP photo is blurred', documents: uploaded }) })
