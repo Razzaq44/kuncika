@@ -205,6 +205,14 @@ form > .btn {
     display: none;
   }
 
+  .footer {
+    display: none;
+  }
+
+  .page[data-tabs] {
+    padding-bottom: calc(var(--control-height) + var(--space-7) + env(safe-area-inset-bottom));
+  }
+
   .tabbar {
     position: fixed;
     right: 0;
@@ -215,6 +223,7 @@ form > .btn {
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--surface);
     border-top: var(--line-width) solid var(--rule);
+    border-radius: var(--radius-box) var(--radius-box) 0 0;
   }
 
   .tab {
@@ -232,8 +241,40 @@ form > .btn {
     border-top: var(--focus-width) solid transparent;
   }
 
+  button.tab {
+    background: none;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    font: inherit;
+    font-size: var(--text-badge);
+    cursor: pointer;
+  }
+
   .tab .icon {
     margin: 0;
+  }
+
+  .tab-center {
+    justify-content: flex-end;
+  }
+
+  .tab-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-top: calc(var(--space-6) * -1);
+    background: var(--cta);
+    color: var(--on-cta);
+    border: var(--space-1) solid var(--surface);
+    border-radius: 50%;
+    corner-shape: round;
+  }
+
+  .tab.tab-center[aria-current='page'] {
+    border-top-color: transparent;
   }
 
   .tab[aria-current='page'] {
@@ -257,4 +298,27 @@ form > .btn {
     top: 0;
     z-index: 10;
   }
+}
+
+.settings-list {
+  max-width: var(--measure);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settings-list li + li {
+  border-top: var(--line-width) solid var(--rule);
+}
+
+.settings-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--control-height);
+  padding: var(--space-2) 0;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
 }

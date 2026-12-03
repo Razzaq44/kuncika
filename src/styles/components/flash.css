@@ -10,6 +10,29 @@
   gap: var(--space-1);
 }
 
+.flash-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.flash-all {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--control-height);
+  color: var(--text);
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.flash-all .icon {
+  width: 16px;
+  height: 16px;
+}
+
 .flash-head h2 {
   display: flex;
   align-items: center;
@@ -32,6 +55,11 @@
   position: relative;
   overflow-x: auto;
   scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.flash-row::-webkit-scrollbar {
+  display: none;
 }
 
 .flash-card {

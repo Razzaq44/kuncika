@@ -29,7 +29,7 @@ export default async function Page({ searchParams }: Props) {
     listCars(query).catch(() => undefined),
     loadCatalogSummary(query),
     cached('storefront', 60_000, () => getStorefront()).catch(() => undefined),
-    cached('flash-sale', 30_000, () => listCars({ flash_sale: true, per_page: 8 })).catch(() => undefined),
+    cached('flash-sale', 30_000, () => listCars({ flash_sale: true, per_page: 100 })).catch(() => undefined),
   ])
   return <CatalogPage key={params.toString()} initial={initial} summary={summary} banners={storefront?.data.banners} flash={flash?.data} />
 }

@@ -78,7 +78,7 @@ export function Layout({ children }: { children: ReactNode }) {
           </nav>
         </div>
       </header>
-      <main id="main" className="page">
+      <main id="main" className="page" data-tabs={showsTabBar(location.pathname) || undefined}>
         {children}
       </main>
       <footer className="footer" data-tabs={showsTabBar(location.pathname) || undefined}>

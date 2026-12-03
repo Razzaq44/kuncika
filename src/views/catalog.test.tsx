@@ -394,21 +394,13 @@ describe('promotions on the cards', () => {
     expect(document.querySelector('s')).toBeNull()
   })
 
-  it('labels a flash sale, says when it ends and how many places are left', async () => {
+  it('labels a flash sale but does not say when it ends or how many places are left', async () => {
     const endsIn = (hours: number) => new Date(Date.now() + hours * 3600 * 1000 - 60_000).toISOString()
     mockApi({ 'GET /cars': list([car({ promotion: { ...flash, flash_sale: true, left: 12, ends_at: endsIn(5) } })]) })
     renderApp(<CatalogPage />)
     await screen.findByRole('heading', { name: 'Honda Brio 2023' })
     expect(screen.getByText(/Flash sale/)).toBeInTheDocument()
-    expect(screen.getByText('Ends in 5 h · 12 left')).toBeInTheDocument()
-  })
-
-  it('counts a flash sale that ends soon in minutes, and in days when it is far away, and skips a missing quota', async () => {
-    const soon = new Date(Date.now() + 25 * 60_000).toISOString()
-    mockApi({ 'GET /cars': list([car({ promotion: { ...flash, flash_sale: true, left: null, ends_at: soon } })]) })
-    renderApp(<CatalogPage />)
-    await screen.findByRole('heading', { name: 'Honda Brio 2023' })
-    expect(screen.getByText(/Ends in \d+ min$/)).toBeInTheDocument()
+    expect(screen.queryByText(/Ends in/)).not.toBeInTheDocument()
     expect(screen.queryByText(/left/)).not.toBeInTheDocument()
   })
 
@@ -428,9 +420,19 @@ describe('the flash sale block', () => {
     mockApi({ 'GET /cars': list([car()]) })
     renderApp(<CatalogPage flash={onSale} />)
     const block = await screen.findByRole('region', { name: 'Flash sale' })
-    expect(within(block).getAllByRole('link')).toHaveLength(2)
+    expect(within(block).getByRole('link', { name: 'View all' })).toHaveAttribute('href', '/promo')
+    expect(within(block).getAllByRole('link')).toHaveLength(3)
     expect(within(block).getByRole('link', { name: /Toyota Agya 2023/ })).toHaveAttribute('href', '/cars/toyota-agya-2023')
-    expect(within(block).getAllByText(/7 left/)).toHaveLength(2)
+    expect(within(block).queryByText(/left/)).not.toBeInTheDocument()
+  })
+
+  it('shows only the four cheapest cars', async () => {
+    mockApi({ 'GET /cars': list([car()]) })
+    const many = [500000, 200000, 400000, 100000, 300000].map((daily_rate, index) => car({ id: `f${index}`, slug: `f-${index}`, model: `M${daily_rate / 1000}`, daily_rate, promotion: sale }))
+    renderApp(<CatalogPage flash={many} />)
+    const block = await screen.findByRole('region', { name: 'Flash sale' })
+    expect(within(block).getAllByRole('listitem')).toHaveLength(4)
+    expect(within(block).queryByText(/M500/)).not.toBeInTheDocument()
   })
 
   it('is left out when no car is on a flash sale', async () => {

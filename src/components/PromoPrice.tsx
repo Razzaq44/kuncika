@@ -1,6 +1,6 @@
 import { useT } from '../i18n/I18nContext'
 import { formatRupiah } from '../lib/money'
-import { percentOff, timeLeft, type Promotion } from '../lib/promotion'
+import { percentOff, type Promotion } from '../lib/promotion'
 
 type Props = { dailyPrice: number; promotion: Promotion | null | undefined; days?: number | null; showNote?: boolean }
 
@@ -27,12 +27,9 @@ export function PromoPrice({ dailyPrice, promotion, days = null, showNote = true
 
 export function PromoNote({ promotion, compact = false, part = 'all' }: { promotion: Promotion; compact?: boolean; part?: 'all' | 'tag' | 'details' }) {
   const t = useT()
-  const left = promotion.flash_sale ? timeLeft(promotion.ends_at) : null
   const details = [
     compact ? null : promotion.name,
     promotion.min_days && t('promo.minDays', { days: promotion.min_days }),
-    left && t(left.key, { n: left.n }),
-    promotion.flash_sale && promotion.left !== null && t('promo.left', { n: promotion.left }),
   ]
     .filter(Boolean)
     .join(' · ')

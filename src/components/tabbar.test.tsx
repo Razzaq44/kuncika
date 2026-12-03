@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react'
+import { cleanup, screen, within } from '@testing-library/react'
 import { signIn } from '../test/data'
 import { mockApi, renderApp, resetApp } from '../test/helpers'
 import { Layout } from './Layout'
@@ -18,24 +18,24 @@ function show(route: string) {
 const tabs = () => within(screen.queryByRole('navigation', { name: 'Sections' }) as HTMLElement)
 
 describe('the tab bar', () => {
-  it('offers cars, help and sign in to a visitor', () => {
+  it('keeps the same five items for a visitor and a customer, with Cars in the middle', () => {
     mockApi({})
     show('/')
-    expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Cars', 'Help', 'Sign in'])
-  })
-
-  it('offers cars, bookings and account to a customer, with help inside the account page', () => {
+    expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Help', 'Bookings', 'Cars', 'Promo', 'Settings'])
+    expect(tabs().getByRole('link', { name: 'Cars' })).toHaveClass('tab-center')
+    cleanup()
+    resetApp()
     signIn()
     mockApi({})
     show('/')
-    expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Cars', 'My bookings', 'Account'])
+    expect(tabs().getAllByRole('link').map((link) => link.textContent)).toEqual(['Help', 'Bookings', 'Cars', 'Promo', 'Settings'])
   })
 
   it('marks the current section and gives every tab an icon with a visible word', () => {
     signIn()
     mockApi({})
     show('/bookings')
-    const current = tabs().getByRole('link', { name: 'My bookings' })
+    const current = tabs().getByRole('link', { name: 'Bookings' })
     expect(current).toHaveAttribute('aria-current', 'page')
     expect(tabs().getByRole('link', { name: 'Cars' })).not.toHaveAttribute('aria-current')
     for (const link of tabs().getAllByRole('link')) expect(link.querySelector('svg')).toHaveAttribute('aria-hidden', 'true')
