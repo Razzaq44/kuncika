@@ -84,6 +84,10 @@ code,
   outline-offset: 2px;
 }
 
+h1[tabindex='-1']:focus {
+  outline: none;
+}
+
 .visually-hidden {
   position: absolute;
   width: 1px;
