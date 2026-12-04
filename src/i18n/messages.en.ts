@@ -275,7 +275,8 @@ export const en = {
   'catalog.clearAll': 'Clear the filters',
   'catalog.badDates': 'The dates in the address are not a valid rental period, so they are ignored.',
   'catalog.viewCar': 'View car',
-  'catalog.driverIncluded': 'Driver included',
+  'catalog.driverIncluded': 'Driver included · until 23:59',
+  'catalog.selfDriveNote': 'Self-drive · 24h',
   'catalog.totalFor': '{total} for {days}',
 
 
@@ -292,8 +293,9 @@ export const en = {
   'panel.notFree': 'Not free on',
   'panel.required': 'All fields are required.',
   'panel.rentalType': 'Rental type',
-  'panel.driverFee': '(+ {fee} per day)',
-  'panel.driverNote': 'Your driver\'s name and phone number appear after you pay.',
+  'panel.selfDriveRate': '({fee} per day · 24h)',
+  'panel.driverFee': '({fee} per day · until 23:59)',
+  'panel.driverNote': 'Includes a driver (until 23:59 each day). Fuel, tolls, parking and driver meals are paid separately. Your driver\'s name and phone number appear after you pay.',
   'panel.choose': 'Choose your dates to see the price.',
   'panel.overlap': 'This car is not free for part of these dates. Choose other dates.',
   'panel.verifyTitle': 'Verify your email first',

@@ -289,7 +289,7 @@ describe('the catalog', () => {
     mockApi({ 'GET /cars': list([car()]) })
     renderApp(<CatalogPage />, { route: `/?from=${start}&to=${end}&rental=with_driver` })
     expect(await screen.findByText('Rp 500.000 / day')).toBeInTheDocument()
-    expect(screen.getByText('Driver included')).toBeInTheDocument()
+    expect(screen.getByText('Driver included · until 23:59')).toBeInTheDocument()
     expect(screen.getByText('Rp 1.500.000 for 3 days')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Honda Brio/ })).toHaveAttribute('href', `/cars/honda-brio-2023?from=${start}&to=${end}&rental=with_driver`)
   })

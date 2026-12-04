@@ -15,7 +15,7 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
   const t = useT()
   const locale = useLocale()
   const title = `${car.brand} ${car.model} ${car.year}`
-  const dailyPrice = priceOf(1, car.daily_rate, car.driver_daily_fee, rental).total
+  const dailyPrice = priceOf(1, car.daily_rate, car.driver_daily_fee, rental, (car as { with_driver_daily_rate?: number }).with_driver_daily_rate).total
   const withDriver = rental === 'with_driver'
   return (
     <li className="car-card" data-photo={car.thumbnail_url ? 'yes' : 'no'}>
@@ -43,7 +43,7 @@ export function CarCard({ car, days, search, rental = 'self_drive' }: Props) {
         <div className="car-card-aside">
           <div>
             <PromoPrice dailyPrice={dailyPrice} promotion={car.promotion} days={days} showNote={false} />
-            {withDriver && <p className="muted">{t('catalog.driverIncluded')}</p>}
+            <p className="muted">{t(withDriver ? 'catalog.driverIncluded' : 'catalog.selfDriveNote')}</p>
             {days !== null && (
               <p className="muted">
                 {t('catalog.totalFor', { total: formatRupiah(dailyPrice * days - promoDiscount(car.promotion, dailyPrice * days, days)), days: formatDays(days, locale) })}

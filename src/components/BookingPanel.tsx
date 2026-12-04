@@ -10,7 +10,7 @@ import { useErrorText } from '../i18n/useErrorText'
 import { daysBetween, formatShortDate, overlaps, validateRange } from '../lib/dates'
 import { formatRupiah } from '../lib/money'
 import { promoDiscount } from '../lib/promotion'
-import { priceOf, type RentalType } from '../lib/rental'
+import { priceOf, withDriverRate, type RentalType } from '../lib/rental'
 import { useForm } from '../lib/useForm'
 import { useResource } from '../lib/useResource'
 import { Alert } from './Alert'
@@ -52,7 +52,8 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
   const problems = validateRange({ start, end }, new Date(), locale)
   const ready = !problems.start && !problems.end
   const days = ready ? daysBetween(start, end) : 0
-  const price = ready ? priceOf(days, car.daily_rate, car.driver_daily_fee, rentalType as RentalType) : null
+  const driverRate = withDriverRate(car)
+  const price = ready ? priceOf(days, car.daily_rate, car.driver_daily_fee, rentalType as RentalType, driverRate) : null
   const quoteResource = useResource(
     (signal) =>
       ready ? getQuote(car.slug, { start_date: start, end_date: end, rental_type: rentalType as RentalType, ...(appliedCode ? { voucher_code: appliedCode } : {}) }, signal) : Promise.resolve(null),
@@ -128,7 +129,7 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
             <input type="radio" name="rental_type" value={type} checked={rentalType === type} onChange={() => form.setValue('rental_type', type)} />
             <span>
               {t(`rental.${type}`)}
-              {type === 'with_driver' && <span className="muted"> {t('panel.driverFee', { fee: formatRupiah(car.driver_daily_fee) })}</span>}
+              <span className="muted"> {type === 'with_driver' ? t('panel.driverFee', { fee: formatRupiah(driverRate) }) : t('panel.selfDriveRate', { fee: formatRupiah(car.daily_rate) })}</span>
             </span>
           </label>
         ))}
@@ -161,8 +162,8 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
         <div className="stack-small">
           <PriceSummary
             price={price}
-            dailyRate={car.daily_rate}
-            driverDailyFee={car.driver_daily_fee}
+            dailyRate={rentalType === 'with_driver' && driverRate < car.daily_rate ? driverRate : car.daily_rate}
+            driverDailyFee={rentalType === 'with_driver' && driverRate >= car.daily_rate ? driverRate - car.daily_rate : 0}
             rentalType={rentalType as RentalType}
             discount={{ label: t('price.discount', { name: discountName }), amount: discountAmount }}
             voucher={shownQuote?.voucher ? { label: t('price.voucher', { code: shownQuote.voucher.code ?? appliedCode }), amount: voucherAmount } : undefined}

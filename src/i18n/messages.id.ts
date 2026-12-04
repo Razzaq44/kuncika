@@ -275,7 +275,8 @@ export const id: Record<MessageKey, Message> = {
   'catalog.clearAll': 'Hapus filter',
   'catalog.badDates': 'Tanggal di alamat bukan masa sewa yang valid, jadi diabaikan.',
   'catalog.viewCar': 'Lihat mobil',
-  'catalog.driverIncluded': 'Sudah termasuk sopir',
+  'catalog.driverIncluded': 'Sudah termasuk sopir · s/d 23:59',
+  'catalog.selfDriveNote': 'Lepas kunci · 24 jam',
   'catalog.totalFor': '{total} untuk {days}',
 
 
@@ -292,8 +293,9 @@ export const id: Record<MessageKey, Message> = {
   'panel.notFree': 'Tidak kosong pada',
   'panel.required': 'Semua kolom wajib diisi.',
   'panel.rentalType': 'Jenis sewa',
-  'panel.driverFee': '(+ {fee} per hari)',
-  'panel.driverNote': 'Nama dan nomor telepon sopir Anda muncul setelah Anda membayar.',
+  'panel.selfDriveRate': '({fee} per hari · 24 jam)',
+  'panel.driverFee': '({fee} per hari · s/d 23:59)',
+  'panel.driverNote': 'Termasuk sopir (berakhir pukul 23:59 setiap hari). BBM, tol, parkir, dan makan sopir ditanggung penyewa. Nama dan nomor telepon sopir muncul setelah Anda membayar.',
   'panel.choose': 'Pilih tanggal Anda untuk melihat harga.',
   'panel.overlap': 'Mobil ini tidak kosong pada sebagian tanggal tersebut. Pilih tanggal lain.',
   'panel.verifyTitle': 'Verifikasi email Anda dulu',

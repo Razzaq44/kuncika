@@ -43,7 +43,7 @@ export function FlashSale({ cars, search, rental = 'self_drive' }: Props) {
                 <strong>
                   {car.brand} {car.model} {car.year}
                 </strong>
-                <PromoPrice dailyPrice={priceOf(1, car.daily_rate, car.driver_daily_fee, rental).total} promotion={car.promotion} showNote={false} />
+                <PromoPrice dailyPrice={priceOf(1, car.daily_rate, car.driver_daily_fee, rental, (car as { with_driver_daily_rate?: number }).with_driver_daily_rate).total} promotion={car.promotion} showNote={false} />
                 {car.promotion && <PromoNote promotion={car.promotion} compact part="details" />}
               </span>
             </Link>
@@ -55,6 +55,6 @@ export function FlashSale({ cars, search, rental = 'self_drive' }: Props) {
 }
 
 function shownPrice(car: CarSummary, rental: RentalType): number {
-  const daily = priceOf(1, car.daily_rate, car.driver_daily_fee, rental).total
+  const daily = priceOf(1, car.daily_rate, car.driver_daily_fee, rental, (car as { with_driver_daily_rate?: number }).with_driver_daily_rate).total
   return daily - percentOff(car.promotion, daily, null)
 }
