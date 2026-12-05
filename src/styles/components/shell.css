@@ -210,7 +210,7 @@ form > .btn {
   }
 
   .page[data-tabs] {
-    padding-bottom: calc(var(--control-height) + var(--space-8) + env(safe-area-inset-bottom));
+    padding-bottom: calc(var(--control-height) + var(--space-7) + var(--space-3) + env(safe-area-inset-bottom));
   }
 
   .tabbar {
