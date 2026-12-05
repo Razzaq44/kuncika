@@ -1,62 +1,92 @@
-# go-rent-web
+# Kuncika Storefront (`go-rent-web`)
 
-The customer storefront of the rent-car product: browse and filter cars, pick dates, book, pay through Midtrans, and manage bookings and the account. It is a Next.js (App Router) app in TypeScript. The API lives in its own repository, [go-rent](https://github.com/Razzaq44/go-rent); this repository has no backend code.
+Customer-facing storefront for the Kuncika car-rental platform: browse and filter vehicles, compare **Self-drive (`24h`)** and **With a driver (`until 23:59`)** rates, apply vouchers or flash-sale promotions, book, pay via Midtrans Snap, and manage bookings and membership. Built with **Next.js (App Router)**, **React**, **TypeScript**, and plain CSS.
 
-The look is written down in [`DESIGN.md`](DESIGN.md) (Corporate Functional, white and bright blue, light and dark theme) and every value in the CSS comes from it. The rules behind it are the `ui-ux-rules` skill.
+> **Related repositories**
+> - **Backend API:** [`go-rent`](https://github.com/Razzaq44/go-rent) (Go + Gin + PostgreSQL)
+> - **Back Office:** [`go-rent-admin`](https://github.com/Razzaq44/go-rent-admin) (Vite + React + TypeScript)
 
-## Run it
+---
 
-Requirements: Node 22 and a running API (by default `http://localhost:8080`).
+## Features
+
+- **Server-rendered catalog & SEO:** `/` and `/cars/[slug]` render on the server with Open Graph tags, canonical URLs, `schema.org/Product` metadata, `/sitemap.xml`, and `/robots.txt`.
+- **Traveloka-style daily pricing:** Supports independent **Self-drive (`24h`)** and **With a driver (`until 23:59`)** rates, reflected across catalog cards, flash sales, and the booking quote panel.
+- **Search, filters & calendar:** Filter by rental type, category, transmission, minimum seats, price range, and date availability with URL-synced state (`?category=&rental=&from=&to=...`) and a responsive mobile filter sheet.
+- **Promotions, flash sales & vouchers:** Automatic percentage/fixed promotions, flash-sale highlights, storefront banners, and stackable voucher code quotes.
+- **Checkout & Midtrans Snap:** 15-minute booking holds, live price quotes, Snap payment flow, and booking status/history tracking (`/bookings`, `/bookings/[id]`).
+- **Accounts & Membership:** Registration, sign-in, email verification, password reset, profile settings, and membership verification (`/membership`) with document uploads.
+- **Bilingual (EN / ID):** Full English and Indonesian localization in `src/i18n/`.
+
+---
+
+## Quick Start
+
+### Prerequisites
+- **Node.js 22+**
+- Running [`go-rent`](https://github.com/Razzaq44/go-rent) API (default `http://localhost:8080`)
+
+### Run locally
 
 ```bash
 npm ci
-npm run dev        # http://localhost:3000, forwards /api to API_URL
-npm test           # Vitest + Testing Library against a stubbed fetch
-npm run build      # type-check, then the production build (no API needed)
-npm run api:types  # regenerate src/api/schema.d.ts from the API contract
+npm run dev        # http://localhost:3000 (forwards /api to API_URL)
 ```
 
-## Settings (read when the server runs, so one image serves every partner)
+### Scripts
 
-| Variable | Default | What it does |
+| Command | Description |
+|---|---|
+| `npm run dev` | Start Next.js dev server on port `3000` |
+| `npm test` | Run Vitest + Testing Library suite against a stubbed fetch |
+| `npm run build` | Type-check (`tsc --noEmit`) and build production bundle |
+| `npm run api:types` | Regenerate `src/api/schema.d.ts` from `../go-rent/api/docs/openapi.yaml` |
+
+---
+
+## Environment Variables
+
+| Variable | Default | Purpose |
 |---|---|---|
-| `API_URL` | `http://localhost:8080` | where the server reaches the API; the browser always calls `/api/...` on the same origin and Next forwards it |
-| `SITE_URL` | `http://localhost:3000` | the public address, used in canonical links and the sitemap |
-| `BRAND_NAME` | `Kuncika` | the fallback name in the header and the page titles. The name normally comes from the API (`GET /business`, the Business name under General settings in the back office), cached for 30 seconds; this variable and then the product name are used when it is empty |
+| `API_URL` | `http://localhost:8080` | Server-side API base URL; the browser calls `/api/...` on the same origin and Next proxies it |
+| `SITE_URL` | `http://localhost:3000` | Public URL used for canonical links and `sitemap.xml` |
+| `BRAND_NAME` | `Kuncika` | Fallback brand name when `GET /business` (`general.partner_name`) is empty |
 
-The destination of the `/api` forward is fixed when the image is built (`--build-arg API_URL=...`, default `http://api:8080`, the service name in the API repository's compose files).
+> When building a Docker image, the `/api` proxy destination is baked at build time via `--build-arg API_URL=...` (default `http://api:8080`).
 
-## The API contract
+---
 
-`src/api/schema.d.ts` is generated from the API's `openapi.yaml`, and CI fails when the committed file differs from what the pinned API version produces.
+## The API Contract
 
-- **Pinned version:** `.api-version` holds the commit or tag of the API repository this app is built against. CI fetches `api/docs/openapi.yaml` at that ref with a read-only token stored in the repository secret `API_REPO_TOKEN` (needed because the API repository is private).
-- **Locally:** the script reads `../go-rent/api/docs/openapi.yaml`, so clone the API repository next to this one, or set `OPENAPI_PATH` to the file.
-- **When the API changes:** run `npm run api:types`, commit the new `schema.d.ts`, and update `.api-version` to the API tag or commit that includes the change. Forgetting the last step makes CI regenerate the types from the old contract and fail.
+`src/api/schema.d.ts` is generated from `openapi.yaml` in `go-rent`. CI fails if committed types diverge from the pinned ref.
 
-## Code layout
+- **Pinned ref:** `.api-version` stores the `go-rent` commit or tag. CI fetches `api/docs/openapi.yaml` at that ref using `API_REPO_TOKEN`.
+- **Locally:** `npm run api:types` reads `../go-rent/api/docs/openapi.yaml` (or `OPENAPI_PATH`).
+- **After API updates:** Run `npm run api:types`, commit `src/api/schema.d.ts`, and update `.api-version`.
 
-- `app/` holds the routes (thin files that load data on the server and render a view); `src/views/` holds the pages, `src/components/` the shared parts, `src/lib/` the helpers, `src/i18n/` the English and Indonesian messages and `src/api/` the client and the generated types.
-- **Styles are plain CSS.** `src/styles/tokens.css` and `base.css` are global; the component rules live in one file per area under `src/styles/components/` (shell, buttons, forms, feedback, catalog, filter, catalog-info, car-card, pager, detail, promo, faq), imported in a fixed order by `src/styles/components.css` so the cascade is predictable. A new rule goes into the file of its area. The decision not to use Tailwind or shadcn, and when to revisit it, is in `DESIGN.md`.
-- **Catalog filters** live in the URL (`?category=&transmission=&seats_min=&price_min=&price_max=&sort=&per_page=&page=`). Below 960px the filter button opens a modal sheet (the native `dialog` element) whose button shows the live count.
-- **API calls are kept few.** A catalog render makes one call for the list and two for the summary (`GET /cars` for the cheapest car and `GET /cars/category-counts` for the chip counts); the summary and the storefront banner are cached in server memory for 30 and 60 seconds (`src/lib/ttlCache.ts`), so paging, sorting or changing the page size costs one call.
+---
 
-## What is server-rendered
+## Architecture & Layout
 
-The catalog (`/`) and each car (`/cars/<slug>`) are rendered on the server from the API, so the HTML already holds the cars, the title, the description, Open Graph tags, a canonical link and `schema.org/Product` data. An unknown car answers a real 404. `/sitemap.xml` lists every car and `/robots.txt` keeps the account, booking and sign-in pages out of the index. A filtered catalog is `noindex`. Sign-in, bookings and the account are client pages because they need the customer's token.
+```text
+app/            Next.js App Router routes (server data loading + views)
+src/
+  api/          API client, session refresh, queries, and generated OpenAPI schema
+  components/   Shared UI (CarCard, FlashSale, BookingPanel, PromoPrice, Specs, calendars)
+  i18n/         English (messages.en.ts) and Indonesian (messages.id.ts) dictionaries
+  lib/          Pricing, promotion, date, money, photo, and TTL cache helpers
+  styles/       tokens.css, base.css, and modular area CSS under components/
+  views/        Page views and Vitest specs
+```
 
-## Sessions
+- **Styling:** Plain CSS following [`DESIGN.md`](DESIGN.md) (Corporate Functional, light & dark themes, no Tailwind).
+- **Performance:** Catalog summary and storefront banners use short in-memory server TTL caches (`src/lib/ttlCache.ts`) to keep paging and sorting fast.
+- **Sessions:** Access tokens stay in memory; single-use refresh tokens are stored in `localStorage` so reloads preserve customer sessions. Deploy with a strict `Content-Security-Policy` and no third-party scripts.
 
-The access token stays in memory. The single-use refresh token is kept in `localStorage` so a reload keeps the customer signed in; the cost is that a script injected into the page could read it. Serve the app with a strict `Content-Security-Policy` and no third-party scripts. A refresh that fails with 429, a server error or no network keeps the session; only a rejected token ends it.
+---
 
-## Release
+## Release & Known Limits
 
-A tag `vX.Y.Z` builds the image `ghcr.io/<owner>/rentcar-web:vX.Y.Z` (see `.github/workflows/release.yml`). The release workflow requires a green CI on the commit, never overwrites a published version, and starts the image once to check that it serves the login page. A manual run with publishing off builds and checks the image without pushing it.
-
-## Known limits
-
-- **The release workflow and the image build have not run on GitHub yet.** Docker is not installed on the machine this was written on.
-- **There is no end-to-end browser test.** The page and component tests run against a stubbed API.
-- **The back office and superadmin screens are not built.** The API already exposes what they need (admin, reports, settings, commission).
-- **Promotions** (vouchers and automatic discounts such as flash sales) are shown and priced by the API, but nothing in the storefront or the API can create or edit one yet; they are managed in the database until the back office exists.
-- **Car photos** come from the API; a car without one keeps a neutral "No photo yet" block of the same size so the grid rows stay level. The sample photos in the development database are from Wikimedia Commons and show the model, not the listed car.
+- **Docker release:** Pushing a `vX.Y.Z` tag runs `.github/workflows/release.yml`, verifying CI and container startup before publishing `ghcr.io/<owner>/rentcar-web:vX.Y.Z`.
+- **Tests:** Component and page tests run against a stubbed fetch; full end-to-end flows require a running `go-rent` API.
+- **Car photos:** Cars without uploaded photos fall back to a neutral placeholder of the same dimensions to keep grid alignment consistent.
