@@ -5,6 +5,7 @@ import { Link, useLocation } from '~nav'
 import { useAuth } from '../auth/AuthContext'
 import { useT } from '../i18n/I18nContext'
 import { useBrand } from '../lib/BrandContext'
+import { BrandLogo } from './BrandLogo'
 import { productName } from '../lib/site'
 import { LanguageSwitch } from './LanguageSwitch'
 import { TabBar, showsTabBar } from './TabBar'
@@ -47,7 +48,7 @@ export function Layout({ children }: { children: ReactNode }) {
       <header className="shell-header">
         <div className="shell-bar">
           <Link className="brand" to="/">
-            {brandName}
+            <BrandLogo name={brandName} />
           </Link>
           <nav className="nav" aria-label={t('nav.main')}>
             <div className="nav-group">
