@@ -259,9 +259,12 @@
   .book-bar {
     position: sticky;
     bottom: 0;
+    margin-bottom: calc(var(--space-4) * -1);
     padding-top: var(--space-3);
+    padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
     background: var(--surface);
     border-top: var(--line-width) solid var(--rule);
+    border-radius: 0 0 var(--radius-box) var(--radius-box);
   }
 }
 

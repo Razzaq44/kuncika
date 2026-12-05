@@ -295,6 +295,7 @@ export const en = {
   'panel.rentalType': 'Rental type',
   'panel.selfDriveRate': '({fee} per day · 24h)',
   'panel.driverFee': '({fee} per day · until 23:59)',
+  'panel.savePerDay': 'Save {amount}/day',
   'panel.driverNote': 'Includes a driver (until 23:59 each day). Fuel, tolls, parking and driver meals are paid separately. Your driver\'s name and phone number appear after you pay.',
   'panel.choose': 'Choose your dates to see the price.',
   'panel.overlap': 'This car is not free for part of these dates. Choose other dates.',

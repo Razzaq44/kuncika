@@ -124,15 +124,24 @@ export function BookingPanel({ car, unavailable, initial }: Props) {
       </div>
       <fieldset className="fieldset field">
         <legend>{t('panel.rentalType')}</legend>
-        {(['self_drive', 'with_driver'] as const).map((type) => (
-          <label key={type} className="choice">
-            <input type="radio" name="rental_type" value={type} checked={rentalType === type} onChange={() => form.setValue('rental_type', type)} />
-            <span>
-              {t(`rental.${type}`)}
-              <span className="muted"> {type === 'with_driver' ? t('panel.driverFee', { fee: formatRupiah(driverRate) }) : t('panel.selfDriveRate', { fee: formatRupiah(car.daily_rate) })}</span>
-            </span>
-          </label>
-        ))}
+        {(['self_drive', 'with_driver'] as const).map((type) => {
+          const savings = type === 'with_driver' ? Math.max(0, car.daily_rate - driverRate) : Math.max(0, driverRate - car.daily_rate)
+          return (
+            <label key={type} className="choice">
+              <input type="radio" name="rental_type" value={type} checked={rentalType === type} onChange={() => form.setValue('rental_type', type)} />
+              <span>
+                {t(`rental.${type}`)}
+                <span className="muted"> {type === 'with_driver' ? t('panel.driverFee', { fee: formatRupiah(driverRate) }) : t('panel.selfDriveRate', { fee: formatRupiah(car.daily_rate) })}</span>
+                {savings > 0 && (
+                  <>
+                    {' '}
+                    <span className="promo-tag">{t('panel.savePerDay', { amount: formatRupiah(savings) })}</span>
+                  </>
+                )}
+              </span>
+            </label>
+          )
+        })}
         {rentalType === 'with_driver' && <p className="hint">{t('panel.driverNote')}</p>}
       </fieldset>
 
