@@ -6,7 +6,6 @@
 .hero[data-banner='no'] {
   padding-block: var(--space-5);
   background: var(--cta);
-  border-bottom: 4px dashed color-mix(in srgb, var(--on-cta) 40%, transparent);
 }
 
 .hero > .promo {
@@ -47,6 +46,7 @@
 .search-card {
   display: grid;
   gap: var(--space-3);
+  min-width: 0;
   padding: var(--space-4);
   background: var(--surface);
   color: var(--text);
@@ -57,13 +57,13 @@
 .search-card .filters {
   display: grid;
   gap: var(--space-3);
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
 }
 
 @media (min-width: 768px) {
   .search-card .filters {
-    grid-template-columns: 1fr 1fr 1fr auto;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) auto;
   }
 
   .search-card .filters .btn {
