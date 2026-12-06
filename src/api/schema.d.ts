@@ -5412,7 +5412,7 @@ export interface components {
             notes?: string;
             /**
              * Format: int64
-             * @description Deposit received in rupiah
+             * @description Deposit received in rupiah; required, at least deposit_due, when deposit_due is above 0
              */
             deposit_amount?: number;
         };
@@ -5424,7 +5424,7 @@ export interface components {
             late_days: number;
             /**
              * Format: int64
-             * @description May not exceed what was received
+             * @description Required when a deposit was received (0 if none goes back); may not exceed it
              */
             deposit_returned?: number;
             /** @description Required when less than the received deposit is given back */
