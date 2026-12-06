@@ -52,7 +52,7 @@ npm run dev        # http://localhost:3000 (forwards /api to API_URL)
 | `SITE_URL` | `http://localhost:3000` | Public URL used for canonical links and `sitemap.xml` |
 | `BRAND_NAME` | `Kuncika` | Fallback brand name when `GET /business` (`general.partner_name`) is empty |
 
-> When building a Docker image, the `/api` proxy destination is baked at build time via `--build-arg API_URL=...` (default `http://api:8080`).
+> When building a Docker image, the `/api` proxy destination is baked at build time via `--build-arg API_URL=...` (default `http://api:8080`). For Vercel deployments, set `API_URL` and `SITE_URL` in Project Environment Variables.
 
 ---
 
