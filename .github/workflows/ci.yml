@@ -16,7 +16,7 @@ jobs:
       - name: fetch the API contract at that version
         uses: actions/checkout@v7
         with:
-          repository: Razzaq44/go-rent
+          repository: Razzaq44/kuncika-api
           ref: ${{ steps.api.outputs.ref }}
           token: ${{ secrets.API_REPO_TOKEN }}
           path: .api
