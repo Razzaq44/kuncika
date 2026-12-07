@@ -1,10 +1,10 @@
-# Kuncika Storefront (`go-rent-web`)
+# Kuncika Storefront (`kuncika`)
 
 Customer-facing storefront for the Kuncika car-rental platform: browse and filter vehicles, compare **Self-drive (`24h`)** and **With a driver (`until 23:59`)** rates, apply vouchers or flash-sale promotions, book, pay via Midtrans Snap, and manage bookings and membership. Built with **Next.js (App Router)**, **React**, **TypeScript**, and plain CSS.
 
 > **Related repositories**
-> - **Backend API:** [`go-rent`](https://github.com/Razzaq44/go-rent) (Go + Gin + PostgreSQL)
-> - **Back Office:** [`go-rent-admin`](https://github.com/Razzaq44/go-rent-admin) (Vite + React + TypeScript)
+> - **Backend API:** [`kuncika-api`](https://github.com/Razzaq44/kuncika-api) (Go + Gin + PostgreSQL)
+> - **Back Office:** [`kuncika-admin`](https://github.com/Razzaq44/kuncika-admin) (Vite + React + TypeScript)
 
 ---
 
@@ -24,7 +24,7 @@ Customer-facing storefront for the Kuncika car-rental platform: browse and filte
 
 ### Prerequisites
 - **Node.js 22+**
-- Running [`go-rent`](https://github.com/Razzaq44/go-rent) API (default `http://localhost:8080`)
+- Running [`kuncika-api`](https://github.com/Razzaq44/kuncika-api) (default `http://localhost:8080`)
 
 ### Run locally
 
